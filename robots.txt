@@ -1,4 +1,22 @@
 User-agent: *
 Allow: /
+Disallow: /assinatura
+
+# AI Search & Answer Engines (GEO/AEO)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
 
 Sitemap: https://phillipsouza.com/sitemap.xml
+# llms.txt: https://phillipsouza.com/llms.txt

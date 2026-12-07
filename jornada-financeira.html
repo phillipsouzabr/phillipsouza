@@ -794,7 +794,7 @@
           <div class="phone-dropdown-wrap">
             <div class="phone-row">
               <button type="button" class="phone-country-btn" id="phone-country-btn" aria-label="Selecionar país">
-                <span class="flag" id="phone-flag"><img src="https://flagcdn.com/w40/br.png" alt="BR" /></span>
+                <span class="flag" id="phone-flag"><img src="https://flagcdn.com/w40/br.png" alt="BR" / loading="lazy" decoding="async"></span>
                 <span class="code" id="phone-code">+55</span>
                 <span class="arrow">▾</span>
               </button>
@@ -828,6 +828,7 @@
   <p style="color:#D1D5DB;">© <span class="copy-year">2026</span> Phillip Souza</p>
   <p style="color:#4B5563;">Planejador Financeiro · Psicoterapeuta Financeiro · Palestrante</p>
   <p style="color:#374151;">CNPJ 33.577.542/0001-80</p>
+  <p class="sq41-cvm-note" style="color:#4B5563;font-size:.7rem;margin-top:.35rem;max-width:620px;margin-left:auto;margin-right:auto;">Conteúdo de caráter exclusivamente educativo e informativo; não constitui recomendação de investimento regulamentada pela CVM.</p>
   <p style="margin-top:.5rem;">
     <a href="privacidade.html">Política de Privacidade</a>
     &nbsp;·&nbsp;
@@ -978,7 +979,7 @@
   var phoneInput  = document.getElementById('j-whatsapp');
 
   function flagImg(iso) {
-    return '<img src="https://flagcdn.com/w40/' + iso + '.png" alt="' + iso.toUpperCase() + '" />';
+    return '<img src="https://flagcdn.com/w40/' + iso + '.png" alt="' + iso.toUpperCase() + '" / loading="lazy" decoding="async">';
   }
 
   function renderCountryList(filter) {

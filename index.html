@@ -1415,11 +1415,30 @@
       </div>
     </div>
 
+        <!-- Diagnósticos, Ferramentas e Programas (SQ41 Internal Link Hub) -->
+    <nav aria-label="Diagnósticos, Ferramentas e Programas" class="sq41-seo-hub border-t border-gold border-opacity-10 pt-6 mb-6 text-center">
+      <p class="text-xs tracking-widest uppercase mb-3" style="color:#6B7280;">Diagnósticos, Ferramentas e Programas</p>
+      <div class="flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs">
+        <a href="sessao-diagnostico.html" class="text-gray-500 hover:text-gold transition-colors no-underline">Diagnóstico Financeiro para Casais</a>
+        <a href="palestras.html" class="text-gray-500 hover:text-gold transition-colors no-underline">Palestras de Psicologia Financeira</a>
+        <a href="jornada-financeira.html" class="text-gray-500 hover:text-gold transition-colors no-underline">Jornada de Navegação Financeira</a>
+        <a href="scripts-financeiros.html" class="text-gray-500 hover:text-gold transition-colors no-underline">Inventário de Scripts Financeiros</a>
+        <a href="quizz-perfil-financeiro.html" class="text-gray-500 hover:text-gold transition-colors no-underline">Teste de Perfil Financeiro</a>
+        <a href="mapa.html" class="text-gray-500 hover:text-gold transition-colors no-underline">Mapa de Obstáculos Emocionais</a>
+        <a href="meusbloqueios.html" class="text-gray-500 hover:text-gold transition-colors no-underline">Ebook Bloqueios Financeiros</a>
+        <a href="simulador-juros.html" class="text-gray-500 hover:text-gold transition-colors no-underline">Simulador de Juros Compostos</a>
+        <a href="calculadora-dividas.html" class="text-gray-500 hover:text-gold transition-colors no-underline">Calculadora Bola-de-Neve vs Avalanche</a>
+        <a href="estrategico-dividas.html" class="text-gray-500 hover:text-gold transition-colors no-underline">Planilha de Juros PRICE e SAC</a>
+        <a href="tempo-dividas.html" class="text-gray-500 hover:text-gold transition-colors no-underline">Simulador de Fluxo de Caixa 60 Dias</a>
+      </div>
+    </nav>
+
     <!-- Bottom bar — 5 linhas centradas -->
     <div class="border-t border-gold border-opacity-10 pt-6 text-center" style="line-height:1.9;">
       <p class="text-xs text-gray-400 m-0">© <span class="copy-year">2026</span> Phillip Souza</p>
       <p class="text-xs m-0" style="color:#4B5563;">Todos os direitos reservados</p>
       <p class="text-xs m-0" style="color:#374151;">CNPJ 33.577.542/0001-80</p>
+      <p class="text-xs m-0 sq41-cvm-note" style="color:#374151;max-width:640px;margin:.35rem auto 0;">Conteúdo de caráter exclusivamente educativo e informativo; não constitui recomendação de investimento regulamentada pela CVM.</p>
       <p class="text-xs m-0" style="color:#374151; margin-top:.5rem;">
         <a href="privacidade.html" class="hover:text-gold transition-colors no-underline" style="color:#4B5563;">Política de Privacidade</a>
         &nbsp;·&nbsp;
@@ -1630,7 +1649,7 @@
           <div class="app-phone-dropdown-wrap">
             <div class="app-phone-row">
               <button type="button" class="app-phone-country-btn" id="app-phone-country-btn" aria-label="Selecionar país">
-                <span class="app-phone-flag" id="app-phone-flag"><img src="https://flagcdn.com/w40/br.png" alt="BR" /></span>
+                <span class="app-phone-flag" id="app-phone-flag"><img src="https://flagcdn.com/w40/br.png" alt="BR" / loading="lazy" decoding="async"></span>
                 <span class="app-phone-dial" id="app-phone-dial">+55</span>
                 <span class="app-phone-arrow">▾</span>
               </button>
@@ -1776,7 +1795,7 @@
 
   function appSelectCountry(c) {
     appSelectedCountry = c;
-    appPhoneFlag.innerHTML = '<img src="https://flagcdn.com/w40/' + c.iso + '.png" alt="' + c.iso.toUpperCase() + '" />';
+    appPhoneFlag.innerHTML = '<img src="https://flagcdn.com/w40/' + c.iso + '.png" alt="' + c.iso.toUpperCase() + '" / loading="lazy" decoding="async">';
     appPhoneDial.textContent = c.dial;
     appPhoneInput.placeholder = c.placeholder;
     appPhoneInput.value = '';
@@ -1790,7 +1809,7 @@
     APP_COUNTRIES.forEach(function(c) {
       if (f && c.name.toLowerCase().indexOf(f) === -1 && c.dial.indexOf(f) === -1) return;
       html += '<li onclick="appSelectCountry(APP_COUNTRIES[' + APP_COUNTRIES.indexOf(c) + '])">' +
-        '<img src="https://flagcdn.com/w40/' + c.iso + '.png" alt="' + c.iso.toUpperCase() + '" /> ' +
+        '<img src="https://flagcdn.com/w40/' + c.iso + '.png" alt="' + c.iso.toUpperCase() + '" / loading="lazy" decoding="async"> ' +
         '<span>' + c.name + '</span> <span style="color:#6B7280;margin-left:auto">' + c.dial + '</span></li>';
     });
     appPhoneList.innerHTML = html || '<li style="color:#6B7280">Nenhum resultado</li>';
