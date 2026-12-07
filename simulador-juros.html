@@ -126,20 +126,32 @@
       font-size: .7rem; color: #9CA3AF;
     }
     .curve-legend-item { display: inline-flex; align-items: center; gap: .35rem; }
-    .legend-line-linear { width: 14px; height: 0; border-top: 2px dashed rgba(156,163,175,.65); display: inline-block; }
+    .legend-line-linear { width: 14px; height: 2px; background: rgba(156,163,175,.65); border-radius: 2px; display: inline-block; }
     .legend-line-gold { width: 14px; height: 2px; background: #D4AF37; border-radius: 2px; display: inline-block; }
     .curve-area { opacity: 0; animation: fadeArea 1s ease-out .9s forwards; }
+    .curve-linear {
+      stroke-dasharray: 360;
+      stroke-dashoffset: 360;
+      animation: drawCompound 1.8s ease-out .2s forwards;
+    }
     .curve-exp {
       stroke-dasharray: 420;
       stroke-dashoffset: 420;
       animation: drawCompound 1.8s ease-out .2s forwards;
     }
     .curve-dot { opacity: 0; animation: dotPop .45s ease-out 1.6s forwards; }
+    .year-markers {
+      display: flex; justify-content: space-between;
+      padding: .3rem .25rem 0;
+      font-family: 'Montserrat', sans-serif;
+      font-size: .55rem; color: rgba(156,163,175,.55);
+      letter-spacing: .05em; text-transform: uppercase;
+    }
     @keyframes drawCompound { to { stroke-dashoffset: 0; } }
     @keyframes fadeArea { to { opacity: 1; } }
     @keyframes dotPop { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: scale(1); } }
     @media (prefers-reduced-motion: reduce) {
-      .curve-exp { stroke-dashoffset: 0; animation: none; }
+      .curve-exp, .curve-linear { stroke-dashoffset: 0; animation: none; }
       .curve-area, .curve-dot { opacity: 1; animation: none; }
     }
 
@@ -389,10 +401,17 @@
         <line x1="12" y1="61" x2="348" y2="61" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
         <line x1="12" y1="96" x2="348" y2="96" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
         <path class="curve-area" d="M 12 96 C 120 94, 220 76, 348 14 L 348 96 Z" fill="url(#compoundFill)"/>
-        <path d="M 12 96 L 348 58" fill="none" stroke="rgba(156,163,175,0.55)" stroke-width="1.6" stroke-dasharray="5 5"/>
+        <path class="curve-linear" d="M 12 96 L 348 58" fill="none" stroke="rgba(156,163,175,0.65)" stroke-width="1.8" stroke-linecap="round"/>
         <path class="curve-exp" d="M 12 96 C 120 94, 220 76, 348 14" fill="none" stroke="#D4AF37" stroke-width="2.5" stroke-linecap="round"/>
         <circle class="curve-dot" cx="348" cy="14" r="4.5" fill="#D4AF37" filter="url(#dotGlow)" style="transform-origin:348px 14px;"/>
       </svg>
+      <div class="year-markers">
+        <span>Ano 1</span>
+        <span>Ano 5</span>
+        <span>Ano 10</span>
+        <span>Ano 15</span>
+        <span>Ano 20</span>
+      </div>
     </div>
 
     <div class="props">
