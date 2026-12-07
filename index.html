@@ -1,17 +1,14 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZZ3QL2RJGM"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-ZZ3QL2RJGM');
   </script>
-
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
@@ -260,19 +257,8 @@
   }
   </script>
 
-  <!-- ─── FONTS — preload + non-blocking load ──────────────────── -->
-  <!-- Preconnect para reduzir latência DNS -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <!-- Carrega fontes de forma não-bloqueante (print trick) -->
-  <link rel="preload" as="style"
-    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&family=Inter:wght@300;400;500&display=swap" />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&family=Inter:wght@300;400;500&display=swap"
-    rel="stylesheet" media="print" onload="this.media='all'" />
-  <noscript>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
-  </noscript>
+  <!-- ─── FONTS — display=swap sem bloqueio tardio de LCP ────────── -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
 
   <!-- ─── TAILWIND COMPILADO (CSS purgado — ~18KB vs 400KB CDN) ── -->
   <!-- Gerado com: tailwindcss --content index.html --minify        -->
@@ -479,11 +465,10 @@
     #nav-menu { display: none; }
     #nav-menu.open { display: flex; }
 
-    /* Hero gradient blob */
+    /* Hero gradient blob (radial-gradient GPU-cheap, sem filter blur 120px) */
     .hero-glow {
       position: absolute;
       border-radius: 50%;
-      filter: blur(120px);
       pointer-events: none;
     }
 
@@ -648,14 +633,6 @@
       h1, h2 { text-wrap: balance; }
     }
   </style>
-  <!-- Microsoft Clarity -->
-  <script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "xmvs6zp648");
-  </script>
 </head>
 
 <body class="font-body">
@@ -713,8 +690,8 @@
 <section id="inicio" class="relative min-h-screen flex items-center overflow-hidden pt-16">
 
   <!-- Background glow blobs -->
-  <div class="hero-glow w-[600px] h-[600px] bg-yellow-900 opacity-10 top-[-100px] right-[-150px]"></div>
-  <div class="hero-glow w-[400px] h-[400px] bg-blue-900 opacity-10 bottom-[-80px] left-[-100px]"></div>
+  <div class="hero-glow w-[600px] h-[600px] top-[-100px] right-[-150px]" style="background:radial-gradient(circle, rgba(113,63,18,.22) 0%, transparent 70%);"></div>
+  <div class="hero-glow w-[400px] h-[400px] bottom-[-80px] left-[-100px]" style="background:radial-gradient(circle, rgba(30,58,138,.18) 0%, transparent 70%);"></div>
 
   <!-- Subtle grid pattern -->
   <div class="absolute inset-0 opacity-[.03]"
@@ -728,8 +705,7 @@
     </p>
 
     <!-- Main headline -->
-    <h1 class="font-heading font-900 leading-[1.08] text-4xl sm:text-5xl md:text-6xl lg:text-7xl mb-8 animate-fade-up"
-        style="animation-delay:.1s">
+    <h1 class="font-heading font-900 leading-[1.08] text-4xl sm:text-5xl md:text-6xl lg:text-7xl mb-8">
       O seu problema não é<br />
       <span class="text-shimmer">falta de dinheiro.</span><br />
       <span class="text-white">É a tomada de decisão</span><br />
@@ -737,13 +713,12 @@
     </h1>
 
     <!-- Subheadline -->
-    <p class="text-gray-400 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed mb-12 animate-fade-up"
-       style="animation-delay:.25s">
+    <p class="text-gray-400 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed mb-12">
       Você fatura <strong class="text-gray-200 font-500">mais de R$&nbsp;20&nbsp;mil por mês</strong>, trabalha incansavelmente — mas o patrimônio não cresce, os investimentos estão espalhados e, no final do mês, o saldo não reflete o seu esforço. O problema não está no quanto você ganha. Está em como você <em>decide</em>.
     </p>
 
     <!-- CTA Button -->
-    <div class="animate-fade-up" style="animation-delay:.4s">
+    <div class="animate-fade-up" style="animation-delay:.15s">
       <button
         onclick="openCarta()"
         class="btn-gold text-sm px-10 py-4 rounded-md"
@@ -2116,6 +2091,29 @@
     setTimeout(onDone, 5000);
   });
 })();
+</script>
+<script>
+  window.addEventListener('load', function() {
+    var loadAnalytics = function() {
+      gtag('js', new Date());
+      gtag('config', 'G-ZZ3QL2RJGM');
+      var g = document.createElement('script');
+      g.async = true;
+      g.src = 'https://www.googletagmanager.com/gtag/js?id=G-ZZ3QL2RJGM';
+      document.head.appendChild(g);
+
+      (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+      })(window, document, "clarity", "script", "xmvs6zp648");
+    };
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(loadAnalytics, { timeout: 1500 });
+    } else {
+      setTimeout(loadAnalytics, 800);
+    }
+  });
 </script>
 </body>
 </html>

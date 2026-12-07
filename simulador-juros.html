@@ -27,6 +27,12 @@
   <meta property="og:description" content="Descubra quanto seu dinheiro pode render com juros compostos. Planilha pronta no Google Sheets." />
   <meta property="og:image" content="https://phillipsouza.com/perfil.jpg" />
 
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Simulador de Juros Compostos · Planilha Gratuita" />
+  <meta name="twitter:description" content="Descubra quanto seu dinheiro pode render com juros compostos. Planilha pronta no Google Sheets." />
+  <meta name="twitter:image" content="https://phillipsouza.com/perfil.jpg" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
 
@@ -35,14 +41,42 @@
 
     body {
       font-family: 'Inter', sans-serif;
-      background: #0D0D1A;
+      background: #0A0F1A;
       color: #F0EDE8;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 2rem 1rem 3.5rem;
+      padding: 1.25rem 1rem 3.5rem;
     }
+
+    .sq41-topbar {
+      border-bottom: 1px solid rgba(212,175,55,.12);
+      padding-bottom: .9rem;
+      margin-bottom: 1.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .sq41-topbar-brand {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      letter-spacing: .16em;
+      font-size: .88rem;
+      color: #F0EDE8;
+      text-decoration: none;
+    }
+    .sq41-topbar-brand span { color: #D4AF37; }
+    .sq41-topbar-back {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      font-size: .78rem;
+      color: #9CA3AF;
+      text-decoration: none;
+      transition: color .25s;
+    }
+    .sq41-topbar-back:hover { color: #D4AF37; }
 
     .container {
       max-width: 600px; width: 100%; margin: 0 auto;
@@ -69,6 +103,45 @@
     }
     .hero h1 span { color: #D4AF37; }
     .hero p { color: #9CA3AF; font-size: .95rem; line-height: 1.7; max-width: 440px; margin: 0 auto; }
+
+    /* ── Curve Preview (Pure CSS + SVG) ───────────────── */
+    .curve-preview {
+      background: rgba(255,255,255,.025);
+      border: 1px solid rgba(212,175,55,.16);
+      border-radius: 12px;
+      padding: 1rem 1.15rem .9rem;
+      margin-bottom: 1.5rem;
+    }
+    .curve-header {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: .5rem; margin-bottom: .5rem;
+    }
+    .curve-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: .65rem; font-weight: 700; letter-spacing: .14em;
+      text-transform: uppercase; color: #9CA3AF;
+    }
+    .curve-legend {
+      display: flex; align-items: center; gap: .9rem;
+      font-size: .7rem; color: #9CA3AF;
+    }
+    .curve-legend-item { display: inline-flex; align-items: center; gap: .35rem; }
+    .legend-line-linear { width: 14px; height: 0; border-top: 2px dashed rgba(156,163,175,.65); display: inline-block; }
+    .legend-line-gold { width: 14px; height: 2px; background: #D4AF37; border-radius: 2px; display: inline-block; }
+    .curve-area { opacity: 0; animation: fadeArea 1s ease-out .9s forwards; }
+    .curve-exp {
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+      animation: drawCompound 1.8s ease-out .2s forwards;
+    }
+    .curve-dot { opacity: 0; animation: dotPop .45s ease-out 1.6s forwards; }
+    @keyframes drawCompound { to { stroke-dashoffset: 0; } }
+    @keyframes fadeArea { to { opacity: 1; } }
+    @keyframes dotPop { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: scale(1); } }
+    @media (prefers-reduced-motion: reduce) {
+      .curve-exp { stroke-dashoffset: 0; animation: none; }
+      .curve-area, .curve-dot { opacity: 1; animation: none; }
+    }
 
     /* ── Value props ──────────────────────────────────── */
     .props {
@@ -118,7 +191,7 @@
       display: flex; align-items: center; justify-content: center; gap: 8px;
       width: 100%; padding: .9rem 1.5rem;
       background: linear-gradient(135deg, #D4AF37, #B8941F);
-      color: #0D0D1A; font-weight: 700; font-size: 1rem;
+      color: #0A0F1A; font-weight: 700; font-size: 1rem;
       border: none; border-radius: 8px; cursor: pointer;
       transition: all .3s; margin-top: .5rem;
     }
@@ -155,7 +228,7 @@
       display: inline-flex; align-items: center; gap: 8px;
       padding: 1rem 2rem;
       background: linear-gradient(135deg, #D4AF37, #B8941F);
-      color: #0D0D1A; font-weight: 700; font-size: 1rem;
+      color: #0A0F1A; font-weight: 700; font-size: 1rem;
       text-decoration: none; border-radius: 8px;
       transition: all .3s;
     }
@@ -167,7 +240,7 @@
     .success-extra a { color: #D4AF37; font-size: .88rem; text-decoration: none; font-weight: 600; }
     .success-extra a:hover { text-decoration: underline; }
 
-    .spinner { display: inline-block; width: 18px; height: 18px; border: 2px solid rgba(13,13,26,.2); border-top-color: #0D0D1A; border-radius: 50%; animation: spin .7s linear infinite; }
+    .spinner { display: inline-block; width: 18px; height: 18px; border: 2px solid rgba(10,15,26,.2); border-top-color: #0A0F1A; border-radius: 50%; animation: spin .7s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
     footer {
@@ -277,6 +350,11 @@
 
 <div class="container">
 
+  <div class="sq41-topbar">
+    <a href="index.html" class="sq41-topbar-brand">PHILLIP <span>SOUZA</span></a>
+    <a href="index.html" class="sq41-topbar-back">← Voltar ao site</a>
+  </div>
+
   <!-- ══════ ESTADO 1: LANDING ══════ -->
   <div id="landing-state">
     <div class="hero">
@@ -286,6 +364,35 @@
       </div>
       <h1>Simulador de <span>Juros Compostos</span></h1>
       <p>Descubra em segundos quanto seu dinheiro pode render — e quanto tempo falta para alcançar sua meta.</p>
+    </div>
+
+    <div class="curve-preview">
+      <div class="curve-header">
+        <span class="curve-label">Efeito Exponencial · 20 Anos</span>
+        <div class="curve-legend">
+          <span class="curve-legend-item"><span class="legend-line-linear"></span> Aportes</span>
+          <span class="curve-legend-item" style="color:#D4AF37;"><span class="legend-line-gold"></span> Juros compostos</span>
+        </div>
+      </div>
+      <svg viewBox="0 0 360 110" width="100%" height="110" style="display:block;overflow:visible;" aria-hidden="true">
+        <defs>
+          <linearGradient id="compoundFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.28"/>
+            <stop offset="100%" stop-color="#D4AF37" stop-opacity="0"/>
+          </linearGradient>
+          <filter id="dotGlow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="2.5" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <line x1="12" y1="26" x2="348" y2="26" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+        <line x1="12" y1="61" x2="348" y2="61" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+        <line x1="12" y1="96" x2="348" y2="96" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+        <path class="curve-area" d="M 12 96 C 120 94, 220 76, 348 14 L 348 96 Z" fill="url(#compoundFill)"/>
+        <path d="M 12 96 L 348 58" fill="none" stroke="rgba(156,163,175,0.55)" stroke-width="1.6" stroke-dasharray="5 5"/>
+        <path class="curve-exp" d="M 12 96 C 120 94, 220 76, 348 14" fill="none" stroke="#D4AF37" stroke-width="2.5" stroke-linecap="round"/>
+        <circle class="curve-dot" cx="348" cy="14" r="4.5" fill="#D4AF37" filter="url(#dotGlow)" style="transform-origin:348px 14px;"/>
+      </svg>
     </div>
 
     <div class="props">

@@ -1,0 +1,67 @@
+﻿"Project name","Phillip Souza Inteligência Financeira"
+"Date range","11/28/2026 09:00 PM - 12/05/2026 08:59 PM"
+
+
+"Metric","Sessions"
+"","Total sessions","13"
+"","Bot sessions","21"
+
+"Metric","Pages per session"
+"","Average","1.5384615384615385"
+
+"Metric","Scroll depth"
+"","Average","31.52"
+
+"Metric","Active time spent"
+"","Active time","18"
+"","Total time","28"
+
+"Metric","Users overview"
+"","Unique users","13"
+"","Sessions with new users","13"
+"","Sessions with returning users","0"
+
+"Metric","Insights","No. of sessions","% of sessions"
+"","Rage clicks","0","0%"
+"","Dead click","1","7.69%"
+"","Excessive scrolling","0","0%"
+"","Quick back click","0","0%"
+
+"Metric","Browsers","No. of sessions","% of sessions"
+"","Chrome","10","76.92%"
+"","MobileSafari","1","7.69%"
+"","InstagramApp","1","7.69%"
+"","ChromeMobile","1","7.69%"
+
+"Metric","Top pages","No. of sessions"
+"","https://phillipsouza.com/","13"
+"","https://phillipsouza.com/sessao-diagnostico.html","1"
+
+"Metric","Smart events","No. of sessions","% of sessions"
+
+"Metric","Referrer","No. of sessions"
+"","www.google.com","3"
+"","l.instagram.com","1"
+"","www.google.com.br","1"
+"","www.serpcraft.online","1"
+
+"Metric","JavaScript errors"
+"","Sessions with JavaScript errors"
+""," total JavaScript errors","2"
+"","","No. of sessions","% of sessions"
+"","script error.","2","100%"
+
+"Metric","Performance overview"
+"","Score","74.33333333333333"
+"","LCP (Largest Contentful Paint)","4.998s"
+"","INP (Interaction to Next Paint)","204ms"
+"","CLS (Cumulative Layout Shift)","0.0155s"
+
+"Metric","Bot traffic"
+"webScraperBotSessions","3"
+"suspiciousDeviceBotSessions","14"
+"suspiciousNetworkBotSessions","9"
+"suspiciousInteractionBotSessions","20"
+"ppcAdFraudBotSessions","0"
+"otherBotsSessions","0"
+"__typename","BotTypes"

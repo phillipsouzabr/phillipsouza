@@ -21,6 +21,15 @@
   <meta property="og:site_name"   content="Phillip Souza" />
   <meta property="og:title"       content="Planilha M.E.R.D.A. Grátis · Guerra Contra as Dívidas" />
   <meta property="og:description" content="Você sabe quanto paga de juros por mês em cada dívida? A maioria não sabe. Planilha estratégica gratuita." />
+  <meta property="og:image"       content="https://phillipsouza.com/perfil.jpg" />
+  <meta property="og:image:width"  content="1080" />
+  <meta property="og:image:height" content="1080" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card"        content="summary_large_image" />
+  <meta name="twitter:title"       content="Planilha M.E.R.D.A. Grátis · Guerra Contra as Dívidas" />
+  <meta name="twitter:description" content="Você sabe quanto paga de juros por mês em cada dívida? A maioria não sabe. Planilha estratégica gratuita." />
+  <meta name="twitter:image"       content="https://phillipsouza.com/perfil.jpg" />
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZZ3QL2RJGM"></script>
@@ -355,6 +364,27 @@
       margin-top: .5rem;
       font-family: 'Montserrat', sans-serif; font-weight: 500;
     }
+    .sq41-topbar {
+      height: 52px;
+      border-bottom: 1px solid rgba(239,184,16,.14);
+      background: rgba(10,15,26,.85);
+      backdrop-filter: blur(8px);
+      position: relative;
+      z-index: 2;
+    }
+    .sq41-topbar-inner {
+      max-width: 960px; margin: 0 auto; padding: 0 1.5rem; height: 52px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .sq41-topbar-brand {
+      font-family: 'Montserrat', sans-serif; font-weight: 700;
+      letter-spacing: .16em; font-size: .88rem; color: var(--white); text-decoration: none;
+    }
+    .sq41-topbar-back {
+      min-height: 44px; display: inline-flex; align-items: center;
+      font-size: .78rem; color: var(--muted); text-decoration: none; transition: color .25s;
+    }
+    .sq41-topbar-back:hover { color: var(--gold); }
     html, body { overflow-x: hidden; }
     @media (max-width: 768px) {
       input:not([type="checkbox"]):not([type="radio"]), textarea, select { font-size: 16px !important; }
@@ -445,6 +475,13 @@
 </head>
 
 <body>
+
+<header class="sq41-topbar">
+  <div class="sq41-topbar-inner">
+    <a href="index.html" class="sq41-topbar-brand">PHILLIP <span style="color:var(--gold)">SOUZA</span></a>
+    <a href="index.html" class="sq41-topbar-back">← Voltar ao site</a>
+  </div>
+</header>
 
 <main>
 
@@ -697,14 +734,14 @@
 
 
 <footer>
-  <p>© Phillip Souza — Planejador e Psicoterapeuta Financeiro</p>
-  <div class="footer-ctas">
+  <div class="footer-ctas" style="margin-top:0;">
     <a href="dividas.html" class="btn-red">▶ Playlist Completa do Curso</a>
-    <a href="sessao-diagnostico.html" class="btn-gold">◈ Aplicação 1:1</a>
+    <a href="index.html#aplicar" class="btn-gold">◈ Aplicação 1:1</a>
   </div>
-  <p style="font-size:.75rem;color:#6B7280;margin-top:.65rem;">CNPJ 33.577.542/0001-80</p>
+  <div style="margin:1.5rem auto 1rem;max-width:560px;border-top:1px solid rgba(255,255,255,.07);"></div>
+  <p style="font-size:.75rem;color:#6B7280;margin:0;">CNPJ 33.577.542/0001-80 &nbsp;·&nbsp; <a href="privacidade.html" style="color:#9CA3AF;text-decoration:none;">Política de Privacidade</a> &nbsp;·&nbsp; <a href="termos.html" style="color:#9CA3AF;text-decoration:none;">Termos de Uso</a></p>
+  <p style="font-size:.75rem;color:#6B7280;margin:.35rem 0 0;">© 2026 Phillip Souza · Todos os direitos reservados</p>
   <p class="sq41-cvm-note" style="font-size:.7rem;color:#6B7280;max-width:620px;margin:.35rem auto 0;line-height:1.5;text-wrap:balance;">Conteúdo de caráter exclusivamente educativo e informativo.<br>Não constitui recomendação de investimento regulamentada pela CVM.</p>
-  <p style="font-size:.75rem;margin-top:.5rem;"><a href="privacidade.html" style="color:#9CA3AF;">Política de Privacidade</a> &nbsp;·&nbsp; <a href="termos.html" style="color:#9CA3AF;">Termos de Uso</a> &nbsp;·&nbsp; <a href="index.html" style="color:#9CA3AF;">Voltar ao site</a></p>
 </footer>
 
 
