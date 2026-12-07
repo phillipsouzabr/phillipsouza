@@ -365,14 +365,9 @@
       border: 1px solid rgba(212, 175, 55, .3); border-radius: 16px; padding: 34px 22px;
     }
     .final-cta p { color: #D1D5DB; max-width: 620px; margin: 0 auto 20px; }
-    footer { background: #000000; border-top: 1px solid rgba(212, 175, 55, .14); padding: 40px 20px 32px; }
+    footer { background: #000000; border-top: 1px solid rgba(212, 175, 55, .14); padding: 32px 20px; }
     .footer-inner { max-width: 960px; margin: 0 auto; text-align: center; }
-    .sq41-seo-hub { margin-bottom: 24px; }
-    .hub-title { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #6B7280; margin-bottom: 12px; }
-    .hub-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 18px; }
-    .hub-link { font-size: 12px; color: #6B7280; text-decoration: none; transition: color .2s; }
-    .hub-link:hover, .hub-link.is-current { color: var(--gold); }
-    .legal-bar { border-top: 1px solid rgba(212, 175, 55, .1); padding-top: 20px; font-size: 12px; color: #6B7280; line-height: 1.85; }
+    .legal-bar { font-size: 12px; color: #6B7280; line-height: 1.85; }
     .legal-links a { color: #9CA3AF; text-decoration: none; }
     .legal-links a:hover { color: var(--gold); }
     html, body { overflow-x: hidden; }
@@ -383,6 +378,24 @@
       .cta-row { flex-direction: column; }
       .cta-row a { width: 100%; text-align: center; min-height: 46px; display: inline-flex; align-items: center; justify-content: center; }
       h1, h2 { text-wrap: balance; }
+      .table-wrap { border: none; background: transparent; overflow-x: visible; }
+      table, thead, tbody, th, td, tr { display: block; width: 100%; }
+      thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+      tbody tr {
+        background: var(--card); border: 1px solid var(--border);
+        border-radius: 12px; padding: 14px 16px; margin-bottom: 14px;
+      }
+      tbody tr:last-child { margin-bottom: 0; }
+      tbody td { border-bottom: none; padding: 8px 0; }
+      tbody td:first-child {
+        color: #FFFFFF; font-size: 15px; padding-top: 2px; padding-bottom: 10px;
+        margin-bottom: 6px; border-bottom: 1px solid rgba(212, 175, 55, .22);
+      }
+      tbody td[data-label]::before {
+        content: attr(data-label); display: block;
+        font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 700;
+        letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-bottom: 3px;
+      }
     }
   </style>
 </head>
@@ -451,9 +464,9 @@
             <tr><th>Critério Prático</th><th>Educação Financeira Comum</th><th>Psicoterapia Convencional</th><th>Psicoterapia Financeira Aplicada</th></tr>
           </thead>
           <tbody>
-            <tr><td><strong>Foco central do trabalho</strong></td><td>Planilhas, taxas e cortes de orçamento sem olhar gatilhos emocionais.</td><td>História de vida e sintomas gerais sem conectar com caixa e patrimônio.</td><td>Integração direta entre raiz emocional, scripts financeiros e decisões reais de dinheiro.</td></tr>
-            <tr><td><strong>Tratamento da evitação e culpa</strong></td><td>Ignora o desconforto e cobra disciplina mecânica do cliente.</td><td>Explora o sentimento, mas raramente cria acordos práticos de fluxo mensal.</td><td>Dessensibiliza o medo e transforma clareza emocional em rituais semanais executáveis.</td></tr>
-            <tr><td><strong>Aplicação no patrimônio e trabalho</strong></td><td>Fórmula genérica de orçamento desconectada da sua profissão.</td><td>Sem leitura prática de pró-labore, precificação ou reservas familiares.</td><td>Atua direto em honorários, separação de contas, dívidas, reservas e acordos familiares.</td></tr>
+            <tr><td><strong>Foco central do trabalho</strong></td><td data-label="Educação Financeira Comum">Planilhas, taxas e cortes de orçamento sem olhar gatilhos emocionais.</td><td data-label="Psicoterapia Convencional">História de vida e sintomas gerais sem conectar com caixa e patrimônio.</td><td data-label="Psicoterapia Financeira Aplicada">Integração direta entre raiz emocional, scripts financeiros e decisões reais de dinheiro.</td></tr>
+            <tr><td><strong>Tratamento da evitação e culpa</strong></td><td data-label="Educação Financeira Comum">Ignora o desconforto e cobra disciplina mecânica do cliente.</td><td data-label="Psicoterapia Convencional">Explora o sentimento, mas raramente cria acordos práticos de fluxo mensal.</td><td data-label="Psicoterapia Financeira Aplicada">Dessensibiliza o medo e transforma clareza emocional em rituais semanais executáveis.</td></tr>
+            <tr><td><strong>Aplicação no patrimônio e trabalho</strong></td><td data-label="Educação Financeira Comum">Fórmula genérica de orçamento desconectada da sua profissão.</td><td data-label="Psicoterapia Convencional">Sem leitura prática de pró-labore, precificação ou reservas familiares.</td><td data-label="Psicoterapia Financeira Aplicada">Atua direto em honorários, separação de contas, dívidas, reservas e acordos familiares.</td></tr>
           </tbody>
         </table>
       </div>
@@ -527,26 +540,6 @@
 
   <footer>
     <div class="footer-inner">
-      <nav aria-label="Diagnósticos, Ferramentas e Programas" class="sq41-seo-hub">
-        <p class="hub-title">Diagnósticos, Ferramentas e Programas</p>
-        <div class="hub-links">
-        <a href="psicoterapia-financeira.html" class="hub-link is-current">Psicoterapia Financeira</a>
-        <a href="planejador-financeiro-medicos-dentistas.html" class="hub-link">Médicos e Dentistas</a>
-        <a href="financas-para-casais.html" class="hub-link">Finanças para Casais</a>
-        <a href="consultor-financeiro-belo-horizonte.html" class="hub-link">Consultor Financeiro BH</a>
-        <a href="sessao-diagnostico.html" class="hub-link">Diagnóstico Financeiro para Casais</a>
-        <a href="palestras.html" class="hub-link">Palestras de Psicologia Financeira</a>
-        <a href="jornada-financeira.html" class="hub-link">Jornada de Navegação Financeira</a>
-        <a href="scripts-financeiros.html" class="hub-link">Inventário de Scripts Financeiros</a>
-        <a href="quizz-perfil-financeiro.html" class="hub-link">Teste de Perfil Financeiro</a>
-        <a href="mapa.html" class="hub-link">Mapa de Obstáculos Emocionais</a>
-        <a href="meusbloqueios.html" class="hub-link">Ebook Bloqueios Financeiros</a>
-        <a href="simulador-juros.html" class="hub-link">Simulador de Juros Compostos</a>
-        <a href="calculadora-dividas.html" class="hub-link">Calculadora Bola-de-Neve vs Avalanche</a>
-        <a href="estrategico-dividas.html" class="hub-link">Planilha de Juros PRICE e SAC</a>
-        <a href="tempo-dividas.html" class="hub-link">Simulador de Fluxo de Caixa 60 Dias</a>
-        </div>
-      </nav>
       <div class="legal-bar">
         <p>© <span class="copy-year">2026</span> Phillip Souza · Todos os direitos reservados · CNPJ 33.577.542/0001-80</p>
         <p class="sq41-cvm-note" style="text-wrap:balance;">Conteúdo de caráter exclusivamente educativo e informativo.<br>Não constitui recomendação de investimento regulamentada pela CVM.</p>
