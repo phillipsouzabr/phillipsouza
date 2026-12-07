@@ -128,18 +128,19 @@
     .curve-legend-item { display: inline-flex; align-items: center; gap: .35rem; }
     .legend-line-linear { width: 14px; height: 2px; background: rgba(156,163,175,.65); border-radius: 2px; display: inline-block; }
     .legend-line-gold { width: 14px; height: 2px; background: #D4AF37; border-radius: 2px; display: inline-block; }
-    .curve-area { opacity: 0; animation: fadeArea 1s ease-out .9s forwards; }
+    .curve-area { opacity: 0; animation: fadeAreaLoop 6s ease-in-out infinite; }
     .curve-linear {
       stroke-dasharray: 360;
       stroke-dashoffset: 360;
-      animation: drawCompound 1.8s ease-out .2s forwards;
+      animation: drawLinearLoop 6s ease-in-out infinite;
     }
     .curve-exp {
       stroke-dasharray: 420;
       stroke-dashoffset: 420;
-      animation: drawCompound 1.8s ease-out .2s forwards;
+      animation: drawExpLoop 6s ease-in-out infinite;
     }
-    .curve-dot { opacity: 0; animation: dotPop .45s ease-out 1.6s forwards; }
+    .curve-dot { opacity: 0; animation: dotCompoundLoop 6s ease-in-out infinite; }
+    .curve-dot-ring { opacity: 0; animation: ringCompoundLoop 6s ease-out infinite; }
     .year-markers {
       display: flex; justify-content: space-between;
       padding: .3rem .25rem 0;
@@ -147,12 +148,42 @@
       font-size: .55rem; color: rgba(156,163,175,.55);
       letter-spacing: .05em; text-transform: uppercase;
     }
-    @keyframes drawCompound { to { stroke-dashoffset: 0; } }
-    @keyframes fadeArea { to { opacity: 1; } }
-    @keyframes dotPop { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: scale(1); } }
+    @keyframes drawLinearLoop {
+      0% { stroke-dashoffset: 360; opacity: 1; }
+      42%, 86% { stroke-dashoffset: 0; opacity: 1; }
+      96% { stroke-dashoffset: 0; opacity: 0; }
+      97%, 100% { stroke-dashoffset: 360; opacity: 0; }
+    }
+    @keyframes drawExpLoop {
+      0% { stroke-dashoffset: 420; opacity: 1; }
+      42%, 86% { stroke-dashoffset: 0; opacity: 1; }
+      96% { stroke-dashoffset: 0; opacity: 0; }
+      97%, 100% { stroke-dashoffset: 420; opacity: 0; }
+    }
+    @keyframes fadeAreaLoop {
+      0%, 18% { opacity: 0; }
+      42%, 86% { opacity: 1; }
+      96%, 100% { opacity: 0; }
+    }
+    @keyframes dotCompoundLoop {
+      0%, 38% { opacity: 0; transform: scale(.4); }
+      44% { opacity: 1; transform: scale(1.2); }
+      50%, 86% { opacity: 1; transform: scale(1); }
+      96%, 100% { opacity: 0; transform: scale(.4); }
+    }
+    @keyframes ringCompoundLoop {
+      0%, 40% { opacity: 0; transform: scale(1); }
+      43% { opacity: .75; transform: scale(1); }
+      63% { opacity: 0; transform: scale(2.8); }
+      64% { opacity: 0; transform: scale(1); }
+      67% { opacity: .65; transform: scale(1); }
+      85% { opacity: 0; transform: scale(2.8); }
+      86%, 100% { opacity: 0; transform: scale(1); }
+    }
     @media (prefers-reduced-motion: reduce) {
-      .curve-exp, .curve-linear { stroke-dashoffset: 0; animation: none; }
+      .curve-exp, .curve-linear { stroke-dashoffset: 0; opacity: 1; animation: none; }
       .curve-area, .curve-dot { opacity: 1; animation: none; }
+      .curve-dot-ring { display: none; }
     }
 
     /* ── Value props ──────────────────────────────────── */
@@ -403,6 +434,7 @@
         <path class="curve-area" d="M 12 96 C 120 94, 220 76, 348 14 L 348 96 Z" fill="url(#compoundFill)"/>
         <path class="curve-linear" d="M 12 96 L 348 58" fill="none" stroke="rgba(156,163,175,0.65)" stroke-width="1.8" stroke-linecap="round"/>
         <path class="curve-exp" d="M 12 96 C 120 94, 220 76, 348 14" fill="none" stroke="#D4AF37" stroke-width="2.5" stroke-linecap="round"/>
+        <circle class="curve-dot-ring" cx="348" cy="14" r="4.5" fill="none" stroke="#D4AF37" stroke-width="1.4" style="transform-origin:348px 14px;"/>
         <circle class="curve-dot" cx="348" cy="14" r="4.5" fill="#D4AF37" filter="url(#dotGlow)" style="transform-origin:348px 14px;"/>
       </svg>
       <div class="year-markers">

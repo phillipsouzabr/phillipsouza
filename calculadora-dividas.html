@@ -345,24 +345,25 @@
     .time-sweep {
       position: absolute; top: 8px; bottom: 14px; left: 2.5%; width: 2px;
       background: linear-gradient(180deg, transparent, rgba(239,184,16,.65), transparent);
-      animation: sweepTime 2.8s cubic-bezier(.22,.61,.36,1) .25s forwards;
+      animation: sweepTime 6.5s linear infinite;
       opacity: 0; pointer-events: none;
     }
     .line-min {
       stroke-dasharray: 760; stroke-dashoffset: 760;
-      animation: drawPayoff 2.8s cubic-bezier(.22,.61,.36,1) .25s forwards;
+      animation: drawMin 6.5s ease-in-out infinite;
     }
     .line-snowball {
       stroke-dasharray: 560; stroke-dashoffset: 560;
-      animation: drawPayoff 2.1s cubic-bezier(.22,.61,.36,1) .25s forwards;
+      animation: drawSnowball 6.5s ease-in-out infinite;
     }
     .line-avalanche {
       stroke-dasharray: 480; stroke-dashoffset: 480;
-      animation: drawPayoff 1.85s cubic-bezier(.22,.61,.36,1) .25s forwards;
+      animation: drawAvalanche 6.5s ease-in-out infinite;
     }
-    .savings-area { opacity: 0; animation: fadeSavings .9s ease-out 1.7s forwards; }
-    .zero-dot { opacity: 0; animation: dotPop .45s ease-out 1.85s forwards; }
-    .zero-badge { opacity: 0; animation: fadeSavings .45s ease-out 2s forwards; }
+    .savings-area { opacity: 0; animation: fadeSavingsLoop 6.5s ease-in-out infinite; }
+    .zero-dot { opacity: 0; animation: dotLoop 6.5s ease-in-out infinite; }
+    .zero-dot-ring { opacity: 0; animation: ringLoop 6.5s ease-out infinite; }
+    .zero-badge { opacity: 0; animation: fadeSavingsLoop 6.5s ease-in-out infinite; }
     .month-markers {
       display: flex; justify-content: space-between;
       padding: .25rem .25rem 0;
@@ -370,19 +371,54 @@
       font-size: .55rem; color: rgba(176,184,193,.45);
       letter-spacing: .05em; text-transform: uppercase;
     }
-    @keyframes drawPayoff { to { stroke-dashoffset: 0; } }
+    @keyframes drawMin {
+      0% { stroke-dashoffset: 760; opacity: 1; }
+      45%, 86% { stroke-dashoffset: 0; opacity: 1; }
+      96% { stroke-dashoffset: 0; opacity: 0; }
+      97%, 100% { stroke-dashoffset: 760; opacity: 0; }
+    }
+    @keyframes drawSnowball {
+      0% { stroke-dashoffset: 560; opacity: 1; }
+      35%, 86% { stroke-dashoffset: 0; opacity: 1; }
+      96% { stroke-dashoffset: 0; opacity: 0; }
+      97%, 100% { stroke-dashoffset: 560; opacity: 0; }
+    }
+    @keyframes drawAvalanche {
+      0% { stroke-dashoffset: 480; opacity: 1; }
+      29%, 86% { stroke-dashoffset: 0; opacity: 1; }
+      96% { stroke-dashoffset: 0; opacity: 0; }
+      97%, 100% { stroke-dashoffset: 480; opacity: 0; }
+    }
     @keyframes sweepTime {
       0% { left: 2.5%; opacity: 0; }
-      8% { opacity: 1; }
-      90% { opacity: .85; }
-      100% { left: 97.5%; opacity: 0; }
+      4% { opacity: 1; }
+      44% { left: 97.5%; opacity: .85; }
+      48%, 100% { left: 97.5%; opacity: 0; }
     }
-    @keyframes fadeSavings { to { opacity: 1; } }
-    @keyframes dotPop { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: scale(1); } }
+    @keyframes fadeSavingsLoop {
+      0%, 26% { opacity: 0; }
+      38%, 86% { opacity: 1; }
+      96%, 100% { opacity: 0; }
+    }
+    @keyframes dotLoop {
+      0%, 28% { opacity: 0; transform: scale(.4); }
+      34% { opacity: 1; transform: scale(1.2); }
+      40%, 86% { opacity: 1; transform: scale(1); }
+      96%, 100% { opacity: 0; transform: scale(.4); }
+    }
+    @keyframes ringLoop {
+      0%, 29% { opacity: 0; transform: scale(1); }
+      32% { opacity: .75; transform: scale(1); }
+      52% { opacity: 0; transform: scale(2.8); }
+      53% { opacity: 0; transform: scale(1); }
+      56% { opacity: .65; transform: scale(1); }
+      76% { opacity: 0; transform: scale(2.8); }
+      77%, 100% { opacity: 0; transform: scale(1); }
+    }
     @media (prefers-reduced-motion: reduce) {
-      .line-min, .line-snowball, .line-avalanche { stroke-dashoffset: 0; animation: none; }
+      .line-min, .line-snowball, .line-avalanche { stroke-dashoffset: 0; opacity: 1; animation: none; }
       .savings-area, .zero-dot, .zero-badge { opacity: 1; animation: none; }
-      .time-sweep { display: none; }
+      .time-sweep, .zero-dot-ring { display: none; }
     }
     .sq41-topbar {
       height: 52px;
@@ -531,8 +567,6 @@
           <span class="debt-graph-title">Evolução do Saldo Devedor · 120 Meses</span>
           <div class="debt-legend">
             <span class="debt-legend-item"><span class="debt-legend-swatch" style="background:var(--red);"></span> Sem método</span>
-            <span class="debt-legend-item"><span class="debt-legend-swatch" style="background:#B0B8C1;"></span> Bola-de-Neve</span>
-            <span class="debt-legend-item" style="color:var(--gold);"><span class="debt-legend-swatch" style="background:var(--gold);"></span> Avalanche</span>
           </div>
         </div>
         <div class="debt-graph-canvas">
@@ -556,8 +590,9 @@
             <path class="line-min" d="M 16 22 C 200 32, 420 62, 624 124" fill="none" stroke="#AB0000" stroke-width="2.2" stroke-linecap="round"/>
             <path class="line-snowball" d="M 16 22 C 150 42, 270 76, 396 124" fill="none" stroke="#B0B8C1" stroke-width="2" stroke-linecap="round"/>
             <path class="line-avalanche" d="M 16 22 C 130 50, 220 84, 312 124" fill="none" stroke="#EFB810" stroke-width="2.8" stroke-linecap="round"/>
+            <circle class="zero-dot-ring" cx="312" cy="124" r="5" fill="none" stroke="#EFB810" stroke-width="1.5" style="transform-origin:312px 124px;"/>
             <circle class="zero-dot" cx="312" cy="124" r="5" fill="#EFB810" filter="url(#goldDotGlow)" style="transform-origin:312px 124px;"/>
-            <text class="zero-badge" x="312" y="108" text-anchor="middle" fill="#EFB810" font-family="Montserrat,sans-serif" font-size="9" font-weight="700" letter-spacing="0.06em">QUITAÇÃO MAIS RÁPIDA</text>
+            <text class="zero-badge" x="298" y="116" text-anchor="end" fill="#EFB810" font-family="Montserrat,sans-serif" font-size="9" font-weight="700" letter-spacing="0.06em">QUITAÇÃO MAIS RÁPIDA</text>
           </svg>
         </div>
         <div class="month-markers">
