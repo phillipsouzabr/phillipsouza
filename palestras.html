@@ -1291,5 +1291,32 @@
 
 
 <script>document.querySelectorAll('.copy-year').forEach(function(e){e.textContent=new Date().getFullYear();});</script>
+
+<!-- Squad 42 Attribution Guard (UTM & Click-ID Persistence) -->
+<script id="sq42-attribution-guard">
+(function(){try{
+  var p=new URLSearchParams(window.location.search);
+  var keys=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','gclid','fbclid','ttclid','msclkid','gad_source'];
+  var s={};try{s=JSON.parse(sessionStorage.getItem('ps_ads_attr')||'{}')||{};}catch(e){}
+  var changed=false;
+  keys.forEach(function(k){var v=p.get(k);if(v){s[k]=v;changed=true;}});
+  if(changed){try{sessionStorage.setItem('ps_ads_attr',JSON.stringify(s));}catch(e){}}
+  if(!Object.keys(s).length)return;
+  var addAttr=function(href){
+    if(!href||href.indexOf('http')===0&&href.indexOf('phillipsouza.com')===-1)return href;
+    if(href.indexOf('#')===0||href.indexOf('mailto:')===0||href.indexOf('tel:')===0)return href;
+    var parts=href.split('#'),base=parts[0],hash=parts[1]?'#'+parts[1]:'';
+    if(base.indexOf('aplicar.html')===-1&&base.indexOf('sessao-diagnostico.html')===-1)return href;
+    var q=base.indexOf('?')>-1?base.split('?')[1]:'';
+    var u=new URLSearchParams(q);
+    Object.keys(s).forEach(function(k){if(!u.has(k))u.set(k,s[k]);});
+    return base.split('?')[0]+'?'+u.toString()+hash;
+  };
+  document.querySelectorAll('a[href]').forEach(function(a){
+    var nh=addAttr(a.getAttribute('href'));
+    if(nh&&nh!==a.getAttribute('href'))a.setAttribute('href',nh);
+  });
+}catch(e){}})();
+</script>
 </body>
 </html>
