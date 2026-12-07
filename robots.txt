@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /assinatura
+Disallow: /artigos/
 
 # AI Search & Answer Engines (GEO/AEO)
 User-agent: OAI-SearchBot
