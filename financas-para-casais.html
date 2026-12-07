@@ -220,24 +220,74 @@
     }
     header, main, footer { position: relative; z-index: 2; }
     a { color: inherit; }
-    .nav-blur {
-      position: sticky; top: 0; z-index: 30;
+    @keyframes pulseGold {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, .35); }
+      50% { box-shadow: 0 0 0 12px rgba(212, 175, 55, 0); }
+    }
+    .site-header.nav-blur {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50;
       backdrop-filter: blur(20px) saturate(140%);
       -webkit-backdrop-filter: blur(20px) saturate(140%);
-      background: rgba(0, 0, 0, .86);
-      border-bottom: 1px solid rgba(212, 175, 55, .14);
+      background: rgba(0, 0, 0, .82);
+      border-bottom: 1px solid rgba(212, 175, 55, .12);
     }
-    .nav-inner {
-      max-width: 1080px; margin: 0 auto; padding: 14px 20px;
-      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    .site-nav {
+      max-width: 72rem; margin: 0 auto; padding: 0 1.5rem; height: 4rem;
+      display: flex; align-items: center; justify-content: space-between;
     }
-    .brand { font-family: 'Montserrat', sans-serif; font-weight: 800; letter-spacing: .12em; font-size: 15px; text-decoration: none; color: #FFFFFF; }
-    .brand span { color: var(--gold); }
-    .nav-links { display: flex; align-items: center; gap: 18px; list-style: none; }
-    .nav-links a { font-family: 'Montserrat', sans-serif; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color .2s; }
-    .nav-links a:hover { color: var(--gold); }
-    .nav-cta { border: 1px solid var(--gold); color: var(--gold) !important; padding: 7px 14px; border-radius: 999px; font-weight: 700; }
-    .wrap { max-width: 960px; margin: 0 auto; padding: 36px 20px 64px; }
+    .site-logo {
+      font-family: 'Montserrat', sans-serif; font-weight: 700;
+      font-size: 1.125rem; line-height: 1.75rem; letter-spacing: .1em;
+      color: #FFFFFF; text-decoration: none; transition: color .3s ease;
+    }
+    .site-logo span { color: #D4AF37; }
+    .site-logo:hover { color: #D4AF37; }
+    .site-nav-list {
+      display: none; align-items: center; gap: 2rem;
+      list-style: none; margin: 0; padding: 0;
+    }
+    .site-nav-link {
+      font-family: 'Montserrat', sans-serif; font-size: .75rem; line-height: 1rem;
+      font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+      color: #9CA3AF; text-decoration: none; transition: color .3s ease;
+    }
+    .site-nav-link:hover { color: #D4AF37; }
+    .btn-gold {
+      display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+      background: linear-gradient(135deg, #D4AF37 0%, #F0CD58 50%, #D4AF37 100%);
+      background-size: 200% auto; color: #0A0000;
+      font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: .75rem; line-height: 1rem;
+      letter-spacing: .04em; text-transform: uppercase;
+      padding: .625rem 1.25rem; border-radius: .25rem; border: none;
+      text-decoration: none; cursor: pointer;
+      transition: background-position .4s ease, transform .2s ease, box-shadow .3s ease;
+      animation: pulseGold 2.5s ease-in-out infinite;
+    }
+    .btn-gold:hover {
+      background-position: right center; transform: translateY(-2px);
+      box-shadow: 0 12px 36px rgba(212, 175, 55, .4); animation: none;
+    }
+    .site-hamburger {
+      display: flex; flex-direction: column; gap: .375rem; padding: .5rem;
+      background: transparent; border: none; cursor: pointer;
+    }
+    .h-bar {
+      width: 1.25rem; height: 1px; background: #D4AF37;
+      display: block; transition: all .3s ease;
+    }
+    #nav-menu {
+      display: none; flex-direction: column;
+      border-top: 1px solid rgba(212, 175, 55, .1);
+      padding: 1rem 1.5rem 1.5rem; gap: 1.25rem;
+    }
+    #nav-menu.open { display: flex; }
+    #nav-menu .site-nav-link { display: block; }
+    .btn-gold-mobile { width: 100%; padding: .75rem 1.5rem; text-align: center; }
+    @media (min-width: 768px) {
+      .site-nav-list { display: flex; }
+      .site-hamburger, #nav-menu { display: none !important; }
+    }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 100px 20px 64px; }
     .breadcrumb { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
     .breadcrumb a { text-decoration: none; color: var(--muted); }
     .breadcrumb a:hover { color: var(--gold); }
@@ -327,24 +377,39 @@
     .legal-links a:hover { color: var(--gold); }
     @media (max-width: 768px) {
       .steps-grid, .fit-grid, .tools-grid { grid-template-columns: 1fr; }
-      .nav-links { display: none; }
       .author-box { flex-direction: column; text-align: center; }
-      .wrap { padding: 24px 16px 48px; }
+      .wrap { padding: 88px 16px 48px; }
     }
   </style>
 </head>
 <body>
-  <header class="nav-blur">
-    <nav class="nav-inner" aria-label="Navegação Principal">
-      <a href="index.html" class="brand">PHILLIP <span>SOUZA</span></a>
-      <ul class="nav-links">
-        <li><a href="index.html#metodo">Método</a></li>
-        <li><a href="psicoterapia-financeira.html">Psicoterapia</a></li>
-        <li><a href="financas-para-casais.html">Casais</a></li>
-        <li><a href="palestras.html">Palestras</a></li>
-        <li><a href="sessao-diagnostico.html" class="nav-cta">Agendar / Aplicar</a></li>
+  <header class="site-header nav-blur">
+    <nav class="site-nav" role="navigation" aria-label="Navegação principal">
+      <a href="index.html" class="site-logo" aria-label="Phillip Souza — Página inicial">PHILLIP <span>SOUZA</span></a>
+      <ul class="site-nav-list">
+        <li><a href="index.html" class="site-nav-link">Início</a></li>
+        <li><a href="index.html#metodo" class="site-nav-link">Método</a></li>
+        <li><a href="index.html#cursos" class="site-nav-link">Cursos</a></li>
+        <li><a href="index.html#livro" class="site-nav-link">Livro</a></li>
+        <li><a href="palestras.html" class="site-nav-link">Palestras</a></li>
+        <li>
+          <a href="index.html#aplicar" class="btn-gold" data-track-cta="header_aplicar_financas-para-casais.html" aria-label="Aplicar para Mentoria Premium">Aplicar</a>
+        </li>
       </ul>
+      <button id="hamburger" class="site-hamburger" aria-label="Abrir menu" aria-expanded="false" onclick="toggleNav()">
+        <span class="h-bar" id="h1"></span>
+        <span class="h-bar" id="h2"></span>
+        <span class="h-bar" id="h3"></span>
+      </button>
     </nav>
+    <div id="nav-menu" aria-label="Menu mobile">
+      <a href="index.html" onclick="toggleNav()" class="site-nav-link">Início</a>
+      <a href="index.html#metodo" onclick="toggleNav()" class="site-nav-link">Método</a>
+      <a href="index.html#cursos" onclick="toggleNav()" class="site-nav-link">Cursos</a>
+      <a href="index.html#livro" onclick="toggleNav()" class="site-nav-link">Livro</a>
+      <a href="palestras.html" onclick="toggleNav()" class="site-nav-link">Palestras</a>
+      <a href="index.html#aplicar" onclick="toggleNav()" class="btn-gold btn-gold-mobile" data-track-cta="header_mobile_aplicar_financas-para-casais.html">Aplicar para Mentoria</a>
+    </div>
   </header>
 
   <main class="wrap">
@@ -451,8 +516,11 @@
 
     <section class="final-cta">
       <h2>Pronto para alinhar clareza patrimonial e tranquilidade prática?</h2>
-      <p>Dê o próximo passo agora: preencha sua aplicação ou escolha o diagnóstico ideal para sua fase atual.</p>
-      <a href="sessao-diagnostico.html" class="btn-primary" data-track-cta="bottom_financas-para-casais.html">Agendar Diagnóstico de Parceria Financeira</a>
+      <p>Dê o próximo passo agora: agende a Sessão de Diagnóstico de Parceria Financeira ou aplique para o acompanhamento individual 1:1.</p>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:14px;">
+        <a href="sessao-diagnostico.html" class="btn-primary" data-track-cta="bottom_financas-para-casais.html">Agendar Diagnóstico de Parceria Financeira</a>
+        <a href="index.html#aplicar" class="btn-secondary" data-track-cta="bottom_1a1_financas-para-casais.html">Aplicar para Mentoria Individual</a>
+      </div>
     </section>
   </main>
 
@@ -492,6 +560,29 @@
   </footer>
 
   <script>
+    var navMenu = document.getElementById('nav-menu');
+    var hamburgerBtn = document.getElementById('hamburger');
+    var h1 = document.getElementById('h1');
+    var h2 = document.getElementById('h2');
+    var h3 = document.getElementById('h3');
+    var navOpen = false;
+    function toggleNav() {
+      navOpen = !navOpen;
+      if (navMenu) navMenu.classList.toggle('open', navOpen);
+      if (hamburgerBtn) hamburgerBtn.setAttribute('aria-expanded', String(navOpen));
+      if (navOpen) {
+        if (h1) h1.style.transform = 'translateY(6px) rotate(45deg)';
+        if (h2) h2.style.opacity = '0';
+        if (h3) h3.style.transform = 'translateY(-6px) rotate(-45deg)';
+      } else {
+        if (h1) h1.style.transform = '';
+        if (h2) h2.style.opacity = '1';
+        if (h3) h3.style.transform = '';
+      }
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && navOpen) toggleNav();
+    });
     (function () {
       document.querySelectorAll('.copy-year').forEach(function (el) {
         el.textContent = new Date().getFullYear();
