@@ -434,6 +434,12 @@
 
     .spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid rgba(10,10,0,.3); border-top-color: #0A0000; border-radius: 50%; animation: spin .7s linear infinite; margin-right: 8px; vertical-align: -2px; }
     @keyframes spin { to { transform: rotate(360deg); } }
+    html, body { overflow-x: hidden; }
+    @media (max-width: 768px) {
+      input:not([type="checkbox"]):not([type="radio"]), textarea, select { font-size: 16px !important; }
+      h1, h2 { text-wrap: balance; }
+      .btn-gold { min-height: 44px; }
+    }
   </style>
   <!-- Microsoft Clarity -->
   <script type="text/javascript">

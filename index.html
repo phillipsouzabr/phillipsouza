@@ -640,6 +640,13 @@
     /* ── Modal de formulário — sem overflow para não sobrepor carta */
     #modal-overlay { z-index: 9999; }
     #carta-overlay { z-index: 9998; }
+
+    /* ── Mobile-First Guard (SQ41) */
+    html, body { overflow-x: hidden; }
+    @media (max-width: 768px) {
+      input:not([type="checkbox"]):not([type="radio"]), textarea, select { font-size: 16px !important; }
+      h1, h2 { text-wrap: balance; }
+    }
   </style>
   <!-- Microsoft Clarity -->
   <script type="text/javascript">

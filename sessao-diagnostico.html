@@ -213,6 +213,12 @@
     footer a { color: #9CA3AF; text-decoration: none; }
     footer a:hover { color: #D4AF37; }
 
+    html, body { overflow-x: hidden; }
+    @media (max-width: 768px) {
+      input:not([type="checkbox"]):not([type="radio"]), textarea, select { font-size: 16px !important; }
+      h1, h2 { text-wrap: balance; }
+      .btn-gold, .btn-back { min-height: 44px; }
+    }
     @media (max-width: 480px) {
       body { padding: 1rem .75rem 2.5rem; }
       .radio-card, .check-card { padding: .65rem .7rem; }

@@ -382,6 +382,12 @@
     .footer-ctas .btn-gold {
       font-size: .75rem; padding: .8rem 1.6rem;
     }
+    html, body { overflow-x: hidden; }
+    @media (max-width: 768px) {
+      input:not([type="checkbox"]):not([type="radio"]), textarea, select { font-size: 16px !important; }
+      h1, h2 { text-wrap: balance; }
+      .btn-gold, .btn-red { min-height: 44px; }
+    }
   </style>
   <!-- Microsoft Clarity -->
   <script type="text/javascript">

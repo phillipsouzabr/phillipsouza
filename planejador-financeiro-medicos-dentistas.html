@@ -375,10 +375,14 @@
     .legal-bar { border-top: 1px solid rgba(212, 175, 55, .1); padding-top: 20px; font-size: 12px; color: #6B7280; line-height: 1.85; }
     .legal-links a { color: #9CA3AF; text-decoration: none; }
     .legal-links a:hover { color: var(--gold); }
+    html, body { overflow-x: hidden; }
     @media (max-width: 768px) {
       .steps-grid, .fit-grid, .tools-grid { grid-template-columns: 1fr; }
       .author-box { flex-direction: column; text-align: center; }
       .wrap { padding: 88px 16px 48px; }
+      .cta-row { flex-direction: column; }
+      .cta-row a { width: 100%; text-align: center; min-height: 46px; display: inline-flex; align-items: center; justify-content: center; }
+      h1, h2 { text-wrap: balance; }
     }
   </style>
 </head>
