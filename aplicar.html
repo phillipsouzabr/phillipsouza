@@ -243,11 +243,12 @@
 
   <!-- STEP 2: Renda -->
   <div class="step" data-step="2">
-    <p class="step-question">Em qual faixa está a sua renda mensal líquida?</p>
+    <p class="step-question">Em qual faixa está a sua renda mensal líquida (individual ou combinada do casal)?</p>
     <div class="option-list">
       <label class="option-card"><input type="radio" name="renda" value="Até R$ 10.000" /><span class="option-label"><strong>A)</strong> Até R$ 10.000</span></label>
-      <label class="option-card"><input type="radio" name="renda" value="R$ 10.000 — R$ 20.000" /><span class="option-label"><strong>B)</strong> Entre R$ 10.000 e R$ 20.000</span></label>
-      <label class="option-card"><input type="radio" name="renda" value="Acima de R$ 20.000" /><span class="option-label"><strong>C)</strong> Acima de R$ 20.000</span></label>
+      <label class="option-card"><input type="radio" name="renda" value="R$ 10.000 - R$ 15.000" /><span class="option-label"><strong>B)</strong> Entre R$ 10.000 e R$ 15.000</span></label>
+      <label class="option-card"><input type="radio" name="renda" value="R$ 15.000 - R$ 25.000" /><span class="option-label"><strong>C)</strong> Entre R$ 15.000 e R$ 25.000</span></label>
+      <label class="option-card"><input type="radio" name="renda" value="Acima de R$ 25.000" /><span class="option-label"><strong>D)</strong> Acima de R$ 25.000</span></label>
     </div>
     <p class="step-error" id="err-2">Selecione uma opção para continuar.</p>
     <div class="btn-row">
@@ -258,12 +259,12 @@
 
   <!-- STEP 3: Patrimônio -->
   <div class="step" data-step="3">
-    <p class="step-question">Considerando investimentos, imóveis e outros bens, como você avalia seu patrimônio acumulado hoje?</p>
+    <p class="step-question">Considerando reservas, investimentos, bens ou herança recente, como está seu patrimônio hoje?</p>
     <div class="option-list">
-      <label class="option-card"><input type="radio" name="patrimonio" value="Praticamente zero" /><span class="option-label"><strong>A)</strong> Praticamente zero — minha renda não sobra</span></label>
-      <label class="option-card"><input type="radio" name="patrimonio" value="Algo guardado, sem certeza" /><span class="option-label"><strong>B)</strong> Tenho algo guardado, mas não sei se está no lugar certo</span></label>
-      <label class="option-card"><input type="radio" name="patrimonio" value="Relevante, mal gerido" /><span class="option-label"><strong>C)</strong> Tenho patrimônio relevante, mas mal gerido ou sem estratégia</span></label>
-      <label class="option-card"><input type="radio" name="patrimonio" value="Estruturado, busca aprofundar" /><span class="option-label"><strong>D)</strong> Tenho patrimônio estruturado e busco aprofundar</span></label>
+      <label class="option-card"><input type="radio" name="patrimonio" value="Praticamente zero" /><span class="option-label"><strong>A)</strong> Praticamente zero (minha renda não sobra)</span></label>
+      <label class="option-card"><input type="radio" name="patrimonio" value="Abaixo de R$ 100 mil" /><span class="option-label"><strong>B)</strong> Tenho alguma reserva (abaixo de R$ 100 mil)</span></label>
+      <label class="option-card"><input type="radio" name="patrimonio" value="Acima de R$ 100 mil ou herança (sem estratégia)" /><span class="option-label"><strong>C)</strong> Tenho acima de R$ 100 mil para investir, bens ou herança recente, sem estratégia clara</span></label>
+      <label class="option-card"><input type="radio" name="patrimonio" value="Acima de R$ 100 mil estruturado" /><span class="option-label"><strong>D)</strong> Tenho patrimônio acima de R$ 100 mil estruturado e busco aprofundar</span></label>
     </div>
     <p class="step-error" id="err-3">Selecione uma opção para continuar.</p>
     <div class="btn-row">
@@ -358,15 +359,8 @@
       </p>
       <p>
         Se o seu perfil for compatível com o processo, entrarei em contato pelo
-        <strong style="color:#fff;">WhatsApp em até 48 horas úteis</strong>.
+        <strong style="color:#fff;">WhatsApp em até 48 horas úteis</strong>. Caso faça mais sentido outro caminho para o seu momento atual, enviarei uma recomendação por e-mail.
       </p>
-
-      <p style="font-size:.8rem;color:#6B7280;margin-top:1.5rem;margin-bottom:.75rem;">
-        Se quiser adiantar a conversa:
-      </p>
-      <a href="https://wa.me/5531980260779?text=Ol%C3%A1%20Phillip%2C%20acabei%20de%20enviar%20minha%20aplica%C3%A7%C3%A3o%20para%20a%20Mentoria%20Premium." target="_blank" rel="noopener" class="cta-link" style="background:rgba(37,211,102,.08);border-color:rgba(37,211,102,.3);color:#25D366;">
-        💬 &nbsp;Falar direto no WhatsApp
-      </a>
 
       <p style="font-size:.75rem;color:#4B5563;margin-top:1.5rem;margin-bottom:.5rem;">
         Enquanto isso, conheça meu trabalho:
@@ -399,10 +393,14 @@
   var TOTAL_STEPS = 8;
   var currentStep = 1;
 
-  // Captura nome e email da URL (passados pelo modal do index.html)
+  // Captura nome, email e whatsapp da URL (passados pelo modal do index.html)
   var params = new URLSearchParams(window.location.search);
   var leadNome  = params.get('nome') || '';
   var leadEmail = params.get('email') || '';
+  var leadWhatsapp = params.get('whatsapp') || '';
+  if (!leadWhatsapp) {
+    try { leadWhatsapp = sessionStorage.getItem('ps_lead_whatsapp') || ''; } catch(e) {}
+  }
 
   // Ano dinâmico
   document.querySelectorAll('.copy-year').forEach(function(e){ e.textContent = new Date().getFullYear(); });
@@ -500,6 +498,7 @@
     var payload = {
       nome: leadNome,
       email: leadEmail,
+      whatsapp: leadWhatsapp,
       ocupacao: (function() {
         var v = getRadioValue('ocupacao');
         if (v === 'Outro') {

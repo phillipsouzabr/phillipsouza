@@ -1405,7 +1405,7 @@
         <a href="planejador-financeiro-medicos-dentistas.html" class="text-gray-500 hover:text-gold transition-colors no-underline">Planejamento para Médicos e Dentistas</a>
         <a href="financas-para-casais.html" class="text-gray-500 hover:text-gold transition-colors no-underline">Finanças para Casais</a>
         <a href="consultor-financeiro-belo-horizonte.html" class="text-gray-500 hover:text-gold transition-colors no-underline">Consultor Financeiro BH</a>
-        <a href="sessao-diagnostico.html" class="text-gray-500 hover:text-gold transition-colors no-underline">Diagnóstico Financeiro para Casais</a>
+        <a href="#aplicar" onclick="openCarta();return false;" class="text-gray-500 hover:text-gold transition-colors no-underline">Aplicação para Diagnóstico Financeiro</a>
         <a href="palestras.html" class="text-gray-500 hover:text-gold transition-colors no-underline">Palestras de Psicologia Financeira</a>
         <a href="jornada-financeira.html" class="text-gray-500 hover:text-gold transition-colors no-underline">Jornada de Navegação Financeira</a>
         <a href="scripts-financeiros.html" class="text-gray-500 hover:text-gold transition-colors no-underline">Inventário de Scripts Financeiros</a>
@@ -1890,21 +1890,24 @@
     var ddi = appSelectedCountry.dial.replace('+','');
     var phoneNum = tel.value.trim().replace(/\D/g, '');
 
+    var waFull = ddi + phoneNum;
     var payload = {
       nome: nome.value.trim(),
       email: email.value.trim(),
-      whatsapp: ddi + phoneNum,
+      whatsapp: waFull,
       lgpd_privacidade: lgpd1.checked,
       lgpd_contato: lgpd2.checked,
       funil: 'aplicacao-premium'
     };
+
+    try { sessionStorage.setItem('ps_lead_whatsapp', waFull); } catch(e) {}
 
     var done = false;
     function onCaptureDone() {
       if (done) return;
       done = true;
       // Lead capturado — redireciona para o formulário completo
-      window.location.href = 'aplicar.html?nome=' + encodeURIComponent(nome.value.trim()) + '&email=' + encodeURIComponent(email.value.trim());
+      window.location.href = 'aplicar.html?nome=' + encodeURIComponent(nome.value.trim()) + '&email=' + encodeURIComponent(email.value.trim()) + '&whatsapp=' + encodeURIComponent(waFull);
     }
 
     fetch(APLICACAO_SCRIPT_URL, { method: 'POST', body: JSON.stringify(payload) })
