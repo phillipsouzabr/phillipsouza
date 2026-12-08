@@ -223,6 +223,54 @@
       body { padding: 1rem .75rem 2.5rem; }
       .radio-card, .check-card { padding: .65rem .7rem; }
     }
+
+    /* ── Phone field com DDI customizado (flagcdn) ─────── */
+    .phone-wrapper { display: flex; gap: 0; width: 100%; }
+    .app-phone-dropdown-wrap { position: relative; width: 100%; }
+    .app-phone-row { display: flex; gap: 0; width: 100%; }
+    .app-phone-country-btn {
+      display: flex; align-items: center; gap: .38rem;
+      background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1);
+      border-right: none; border-radius: 10px 0 0 10px;
+      color: #F0EDE8; font-family: 'Inter', sans-serif; font-size: .88rem;
+      padding: .75rem .7rem; cursor: pointer; flex-shrink: 0;
+      transition: border-color .2s;
+    }
+    .app-phone-country-btn:hover,
+    .app-phone-country-btn:focus { border-color: #D4AF37; outline: none; }
+    .app-phone-flag img { width: 20px; height: 14px; object-fit: cover; border-radius: 2px; vertical-align: middle; }
+    .app-phone-dial { font-weight: 500; }
+    .app-phone-arrow { font-size: .6rem; color: #D4AF37; margin-left: 2px; }
+    .app-phone-dropdown {
+      display: none; position: absolute; top: 100%; left: 0; right: 0;
+      max-height: 220px; overflow-y: auto; z-index: 999;
+      background: #0D0D1A; border: 1px solid rgba(212,175,55,.28);
+      border-radius: 0 0 10px 10px; box-shadow: 0 12px 40px rgba(0,0,0,.6);
+    }
+    .app-phone-dropdown.open { display: block; }
+    .app-phone-search {
+      width: 100%; padding: .6rem .85rem; border: none; border-bottom: 1px solid rgba(212,175,55,.15);
+      background: transparent; color: #F0EDE8; font-size: .84rem; outline: none;
+    }
+    .app-phone-search::placeholder { color: rgba(240,237,232,.35); }
+    .app-phone-list { list-style: none; padding: 0; margin: 0; }
+    .app-phone-list li {
+      display: flex; align-items: center; gap: .6rem;
+      padding: .55rem .85rem; cursor: pointer; font-size: .85rem;
+      color: #D1D5DB; transition: background .15s;
+    }
+    .app-phone-list li:hover { background: rgba(212,175,55,.1); }
+    .app-phone-list li img { width: 20px; height: 14px; object-fit: cover; border-radius: 2px; }
+    .phone-number {
+      flex: 1; min-width: 0;
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 0 10px 10px 0;
+      color: #F0EDE8; font-family: 'Inter', sans-serif; font-size: .95rem;
+      padding: .75rem 1rem; outline: none; transition: border-color .2s;
+    }
+    .phone-number:focus { border-color: #D4AF37; }
+    .phone-number::placeholder { color: #4B5563; }
   </style>
   <!-- Microsoft Clarity -->
   <script type="text/javascript">
@@ -576,8 +624,23 @@
       <label class="q-label" for="d8-whatsapp">WhatsApp (com DDD)
         <span class="q-hint">Usado exclusivamente para agendamento. Sem grupos ou listas.</span>
       </label>
-      <input type="tel" class="text-input" id="d8-whatsapp" placeholder="(31) 99999-9999" autocomplete="tel" />
-      <p class="field-error" id="err-d8w">Preencha seu WhatsApp.</p>
+      <div class="phone-wrapper">
+        <div class="app-phone-dropdown-wrap">
+          <div class="app-phone-row">
+            <button type="button" class="app-phone-country-btn" id="d8-phone-country-btn" aria-label="Selecionar país">
+              <span class="app-phone-flag" id="d8-phone-flag"><img src="https://flagcdn.com/w40/br.png" alt="BR" loading="lazy" decoding="async"></span>
+              <span class="app-phone-dial" id="d8-phone-dial">+55</span>
+              <span class="app-phone-arrow">▾</span>
+            </button>
+            <input type="tel" class="phone-number" id="d8-whatsapp" placeholder="(31) 99999-9999" inputmode="tel" autocomplete="tel" />
+          </div>
+          <div class="app-phone-dropdown" id="d8-phone-dropdown">
+            <input type="text" class="app-phone-search" id="d8-phone-search" placeholder="Buscar país..." />
+            <ul class="app-phone-list" id="d8-phone-list"></ul>
+          </div>
+        </div>
+      </div>
+      <p class="field-error" id="err-d8w">Preencha seu WhatsApp com DDD.</p>
     </div>
     <div class="field-group" id="d8-parceiro-group">
       <label class="q-label" for="d8-parceiro">Nome do parceiro(a) <span class="q-hint">(opcional)</span></label>
@@ -763,6 +826,153 @@ function getChecked(name) {
   return vals;
 }
 
+// ── Seletor DDI (flagcdn) + Máscara automática WhatsApp ──
+var D8_COUNTRIES = [
+  { name: 'Brasil',             iso: 'br', dial: '+55',  placeholder: '(31) 99999-9999' },
+  { name: 'Portugal',           iso: 'pt', dial: '+351', placeholder: '900 000 000' },
+  { name: 'Estados Unidos',     iso: 'us', dial: '+1',   placeholder: '(000) 000-0000' },
+  { name: 'Canadá',             iso: 'ca', dial: '+1',   placeholder: '(000) 000-0000' },
+  { name: 'Angola',             iso: 'ao', dial: '+244', placeholder: '900 000 000' },
+  { name: 'Moçambique',         iso: 'mz', dial: '+258', placeholder: '84 000 0000' },
+  { name: 'Cabo Verde',         iso: 'cv', dial: '+238', placeholder: '000 00 00' },
+  { name: 'São Tomé e Príncipe',iso: 'st', dial: '+239', placeholder: '990 0000' },
+  { name: 'Guiné-Bissau',       iso: 'gw', dial: '+245', placeholder: '955 000 000' },
+  { name: 'Guiné Equatorial',   iso: 'gq', dial: '+240', placeholder: '222 000 000' },
+  { name: 'Timor-Leste',        iso: 'tl', dial: '+670', placeholder: '7700 0000' },
+  { name: 'Espanha',            iso: 'es', dial: '+34',  placeholder: '600 00 00 00' },
+  { name: 'Reino Unido',        iso: 'gb', dial: '+44',  placeholder: '07400 000000' },
+  { name: 'Alemanha',           iso: 'de', dial: '+49',  placeholder: '0151 00000000' },
+  { name: 'França',             iso: 'fr', dial: '+33',  placeholder: '06 00 00 00 00' },
+  { name: 'Itália',             iso: 'it', dial: '+39',  placeholder: '312 000 0000' },
+  { name: 'Suíça',              iso: 'ch', dial: '+41',  placeholder: '078 000 00 00' },
+  { name: 'Países Baixos',      iso: 'nl', dial: '+31',  placeholder: '06 00000000' },
+  { name: 'Irlanda',            iso: 'ie', dial: '+353', placeholder: '085 000 0000' },
+  { name: 'Argentina',          iso: 'ar', dial: '+54',  placeholder: '11 0000-0000' },
+  { name: 'Chile',              iso: 'cl', dial: '+56',  placeholder: '9 0000 0000' },
+  { name: 'Colômbia',           iso: 'co', dial: '+57',  placeholder: '300 000 0000' },
+  { name: 'Uruguai',            iso: 'uy', dial: '+598', placeholder: '094 000 000' },
+  { name: 'Paraguai',           iso: 'py', dial: '+595', placeholder: '0961 000000' },
+  { name: 'Bolívia',            iso: 'bo', dial: '+591', placeholder: '71234567' },
+  { name: 'Peru',               iso: 'pe', dial: '+51',  placeholder: '912 345 678' },
+  { name: 'Venezuela',          iso: 've', dial: '+58',  placeholder: '0412-0000000' },
+  { name: 'México',             iso: 'mx', dial: '+52',  placeholder: '55 0000 0000' },
+  { name: 'Japão',              iso: 'jp', dial: '+81',  placeholder: '090-0000-0000' },
+  { name: 'China',              iso: 'cn', dial: '+86',  placeholder: '131 0000 0000' },
+  { name: 'Coreia do Sul',      iso: 'kr', dial: '+82',  placeholder: '010-0000-0000' },
+  { name: 'Índia',              iso: 'in', dial: '+91',  placeholder: '90000 00000' },
+  { name: 'Emirados Árabes',    iso: 'ae', dial: '+971', placeholder: '050 000 0000' },
+  { name: 'Israel',             iso: 'il', dial: '+972', placeholder: '050-000-0000' },
+  { name: 'Austrália',          iso: 'au', dial: '+61',  placeholder: '0400 000 000' },
+  { name: 'Nova Zelândia',      iso: 'nz', dial: '+64',  placeholder: '021 000 0000' },
+  { name: 'África do Sul',      iso: 'za', dial: '+27',  placeholder: '071 000 0000' }
+];
+
+var d8SelectedCountry = D8_COUNTRIES[0];
+var d8BtnCountry = document.getElementById('d8-phone-country-btn');
+var d8PhoneFlag  = document.getElementById('d8-phone-flag');
+var d8PhoneDial  = document.getElementById('d8-phone-dial');
+var d8PhoneInput = document.getElementById('d8-whatsapp');
+var d8Dropdown   = document.getElementById('d8-phone-dropdown');
+var d8PhoneList  = document.getElementById('d8-phone-list');
+var d8PhoneSearch = document.getElementById('d8-phone-search');
+var d8DropdownOpen = false;
+
+function formatarTelefoneD8(rawDigits, country) {
+  var d = String(rawDigits || '').replace(/\D/g, '');
+  if (country.iso === 'br') {
+    d = d.slice(0, 11);
+    if (d.length <= 2) return d.length ? '(' + d : '';
+    if (d.length <= 6) return '(' + d.slice(0, 2) + ') ' + d.slice(2);
+    if (d.length <= 10) return '(' + d.slice(0, 2) + ') ' + d.slice(2, 6) + '-' + d.slice(6);
+    return '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7);
+  }
+  if (country.dial === '+1') {
+    d = d.slice(0, 10);
+    if (d.length <= 3) return d.length ? '(' + d : '';
+    if (d.length <= 6) return '(' + d.slice(0, 3) + ') ' + d.slice(3);
+    return '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6);
+  }
+  return d.slice(0, 15).replace(/(\d{3})(?=\d)/g, '$1 ').trim();
+}
+
+function d8SelectCountry(c) {
+  d8SelectedCountry = c;
+  if (d8PhoneFlag) {
+    d8PhoneFlag.innerHTML = '';
+    var img = document.createElement('img');
+    img.src = 'https://flagcdn.com/w40/' + c.iso + '.png';
+    img.alt = c.iso.toUpperCase();
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    d8PhoneFlag.appendChild(img);
+  }
+  if (d8PhoneDial) d8PhoneDial.textContent = c.dial;
+  if (d8PhoneInput) {
+    d8PhoneInput.placeholder = c.placeholder;
+    d8PhoneInput.value = '';
+    d8PhoneInput.focus();
+  }
+  d8CloseDropdown();
+}
+
+function d8RenderCountryList(filter) {
+  if (!d8PhoneList) return;
+  var f = (filter || '').toLowerCase();
+  d8PhoneList.innerHTML = '';
+  var count = 0;
+  D8_COUNTRIES.forEach(function(c) {
+    if (f && c.name.toLowerCase().indexOf(f) === -1 && c.dial.indexOf(f) === -1) return;
+    count++;
+    var li = document.createElement('li');
+    var img = document.createElement('img');
+    img.src = 'https://flagcdn.com/w40/' + c.iso + '.png';
+    img.alt = c.iso.toUpperCase();
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    var nameSpan = document.createElement('span');
+    nameSpan.textContent = c.name;
+    var dialSpan = document.createElement('span');
+    dialSpan.style.color = '#6B7280';
+    dialSpan.style.marginLeft = 'auto';
+    dialSpan.textContent = c.dial;
+    li.appendChild(img);
+    li.appendChild(nameSpan);
+    li.appendChild(dialSpan);
+    li.addEventListener('click', function() { d8SelectCountry(c); });
+    d8PhoneList.appendChild(li);
+  });
+  if (!count) {
+    var empty = document.createElement('li');
+    empty.style.color = '#6B7280';
+    empty.textContent = 'Nenhum resultado';
+    d8PhoneList.appendChild(empty);
+  }
+}
+
+function d8CloseDropdown() { d8DropdownOpen = false; if (d8Dropdown) d8Dropdown.classList.remove('open'); }
+
+if (d8BtnCountry) {
+  d8BtnCountry.addEventListener('click', function(e) {
+    e.preventDefault();
+    d8DropdownOpen = !d8DropdownOpen;
+    if (d8DropdownOpen && d8Dropdown) {
+      d8Dropdown.classList.add('open');
+      if (d8PhoneSearch) { d8PhoneSearch.value = ''; d8PhoneSearch.focus(); }
+      d8RenderCountryList('');
+    } else { d8CloseDropdown(); }
+  });
+}
+if (d8PhoneSearch) d8PhoneSearch.addEventListener('input', function() { d8RenderCountryList(this.value); });
+document.addEventListener('click', function(e) {
+  if (d8DropdownOpen && d8BtnCountry && d8Dropdown && !d8BtnCountry.contains(e.target) && !d8Dropdown.contains(e.target)) d8CloseDropdown();
+});
+if (d8PhoneInput) {
+  d8PhoneInput.addEventListener('input', function() {
+    this.value = formatarTelefoneD8(this.value, d8SelectedCountry);
+  });
+}
+d8RenderCountryList('');
+
 // ── Submit ──
 function submitForm() {
   var valid = true;
@@ -770,11 +980,13 @@ function submitForm() {
 
   var nome = document.getElementById('d8-nome').value.trim();
   var email = document.getElementById('d8-email').value.trim();
-  var whatsapp = document.getElementById('d8-whatsapp').value.trim();
+  var phoneDigits = (document.getElementById('d8-whatsapp').value || '').replace(/\D/g, '');
+  var ddi = d8SelectedCountry.dial.replace('+', '');
+  var whatsapp = ddi + phoneDigits;
 
   if (!nome) { document.getElementById('err-d8n').classList.add('show'); valid = false; }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { document.getElementById('err-d8e').classList.add('show'); valid = false; }
-  if (whatsapp.length < 8) { document.getElementById('err-d8w').classList.add('show'); valid = false; }
+  if (phoneDigits.length < 8) { document.getElementById('err-d8w').classList.add('show'); valid = false; }
   if (!document.getElementById('agree-privacy').checked || !document.getElementById('agree-contact').checked) {
     document.getElementById('err-agree').classList.add('show'); valid = false;
   }
