@@ -354,7 +354,7 @@
       <div class="icon">✅</div>
       <h2>Aplicação recebida!</h2>
       <p>
-        Obrigado, <span class="highlight" id="conf-nome"></span>.<br>
+        <span id="conf-saudacao">Obrigado pela sua aplicação.</span><br>
         Vou analisar pessoalmente suas respostas.
       </p>
       <p>
@@ -524,7 +524,20 @@
       // Show confirmation — esconde header e progress
       document.querySelector('.app-header').style.display = 'none';
       document.querySelector('.progress-wrap').style.display = 'none';
-      document.getElementById('conf-nome').textContent = leadNome.split(' ')[0] || 'amigo(a)';
+      var saudacaoEl = document.getElementById('conf-saudacao');
+      var primeiroNome = leadNome.trim().split(/\s+/)[0] || '';
+      if (saudacaoEl) {
+        if (primeiroNome) {
+          saudacaoEl.textContent = 'Obrigado, ';
+          var nomeSpan = document.createElement('span');
+          nomeSpan.className = 'highlight';
+          nomeSpan.textContent = primeiroNome;
+          saudacaoEl.appendChild(nomeSpan);
+          saudacaoEl.appendChild(document.createTextNode('.'));
+        } else {
+          saudacaoEl.textContent = 'Obrigado pela sua aplicação.';
+        }
+      }
       currentStep = 9;
       showStep(9);
 
