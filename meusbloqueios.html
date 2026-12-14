@@ -51,9 +51,10 @@
     }
     body::before {
       content: ''; position: fixed; inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-      pointer-events: none; z-index: 0; opacity: .5;
+      background: radial-gradient(circle at 50% 0%, rgba(212,175,55,.035) 0%, transparent 55%);
+      pointer-events: none; z-index: 0;
     }
+    a, button, summary, input, label, select, textarea { touch-action: manipulation; }
     header, main, footer { position: relative; z-index: 1; }
     ::-webkit-scrollbar { width: 4px; }
     ::-webkit-scrollbar-track { background: #000; }
@@ -106,10 +107,10 @@
     .btn-gold:disabled { opacity: .6; cursor: default; transform: none; box-shadow: none; }
 
     .nav-blur {
-      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-      background: rgba(0,0,0,.82); border-bottom: 1px solid rgba(212,175,55,.1);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      background: rgba(0,0,0,.92); border-bottom: 1px solid rgba(212,175,55,.1);
       padding: 1rem 1.5rem; display: flex; align-items: center; justify-content: space-between;
-      position: sticky; top: 0; z-index: 50;
+      position: sticky; top: 0; z-index: 50; transform: translateZ(0);
     }
     .logo { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 1rem; letter-spacing: .15em; color: #fff; text-decoration: none; }
     .logo span { color: #D4AF37; }
@@ -118,7 +119,7 @@
 
     /* Hero */
     .hero { padding: 4rem 0 3rem; }
-    .hero-glow { position: absolute; width: 460px; height: 460px; border-radius: 50%; background: #6b5410; opacity: .12; filter: blur(120px); top: -100px; right: -100px; pointer-events: none; z-index: 0; }
+    .hero-glow { position: absolute; width: 460px; height: 460px; border-radius: 50%; background: radial-gradient(circle, rgba(107,84,16,.2) 0%, transparent 70%); top: -100px; right: -100px; pointer-events: none; z-index: 0; }
     .hero-flex { display: flex; flex-direction: column; align-items: center; gap: 2.5rem; position: relative; }
     @media (min-width: 860px) { .hero-flex { flex-direction: row; text-align: left; } }
 
@@ -341,20 +342,22 @@
     <div class="wrap">
       <div class="hero-flex">
 
-        <picture class="reveal">
-          <source srcset="ebook-mockup.webp" type="image/webp" />
-          <img src="ebook-mockup.png"
-               alt="Ebook Quebrando Bloqueios Emocionais Financeiros em 30 Minutos — Phillip Souza, capa e mockup em Kindle"
-               class="ebook-mock-img"
-               width="900" height="653"
-               loading="eager" fetchpriority="high" decoding="async" />
-        </picture>
+        <a href="#form-section" class="reveal" style="display:block;" aria-label="Ir para o formulário do Ebook Gratuito">
+          <picture>
+            <source srcset="ebook-mockup.webp" type="image/webp" />
+            <img src="ebook-mockup.png"
+                 alt="Ebook Quebrando Bloqueios Emocionais Financeiros em 30 Minutos — Phillip Souza, capa e mockup em Kindle"
+                 class="ebook-mock-img"
+                 width="900" height="653"
+                 loading="eager" fetchpriority="high" decoding="async" />
+          </picture>
+        </a>
 
         <div class="reveal" style="transition-delay:.05s;">
-          <span class="eyebrow">
+          <a href="#form-section" class="eyebrow" style="text-decoration:none;">
             <svg width="8" height="8" viewBox="0 0 8 8" fill="#D4AF37" aria-hidden="true"><circle cx="4" cy="4" r="4"/></svg>
             Ebook Gratuito
-          </span>
+          </a>
           <h1 class="h1" style="margin-top:1.25rem;">
             Quebrando Bloqueios Emocionais<br class="hide-mobile" />
             Financeiros em <span class="text-gold">30 Minutos</span>
@@ -455,7 +458,7 @@
             <div class="phone-dropdown-wrap">
               <div class="phone-row">
                 <button type="button" class="phone-country-btn" id="phone-country-btn" aria-label="Selecionar país">
-                  <span class="flag" id="phone-flag"><img src="https://flagcdn.com/w40/br.png" alt="BR" / loading="lazy" decoding="async"></span>
+                  <span class="flag" id="phone-flag"><img src="https://flagcdn.com/w40/br.png" alt="BR" width="20" height="14" loading="lazy" decoding="async" /></span>
                   <span class="code" id="phone-code">+55</span>
                   <span class="arrow">▾</span>
                 </button>
@@ -598,21 +601,21 @@
   var phoneList   = document.getElementById('phone-list');
   var phoneInput  = document.getElementById('f-whatsapp');
 
+  var listRendered = false;
+
   function flagImg(iso) {
-    return '<img src="https://flagcdn.com/w40/' + iso + '.png" alt="' + iso.toUpperCase() + '" / loading="lazy" decoding="async">';
+    return '<img src="https://flagcdn.com/w40/' + iso + '.png" alt="' + iso.toUpperCase() + '" width="20" height="14" loading="lazy" decoding="async" />';
   }
 
   function renderCountryList(filter) {
     var f = (filter || '').toLowerCase();
-    phoneList.innerHTML = '';
-    COUNTRIES.forEach(function(c) {
+    var html = '';
+    COUNTRIES.forEach(function(c, idx) {
       if (f && c.name.toLowerCase().indexOf(f) === -1 && c.dial.indexOf(f) === -1) return;
-      var item = document.createElement('div');
-      item.className = 'phone-dropdown-item';
-      item.innerHTML = '<span class="flag">' + flagImg(c.iso) + '</span><span class="name">' + c.name + '</span><span class="dial">' + c.dial + '</span>';
-      item.onclick = function() { selectCountry(c); };
-      phoneList.appendChild(item);
+      html += '<div class="phone-dropdown-item" data-idx="' + idx + '"><span class="flag">' + flagImg(c.iso) + '</span><span class="name">' + c.name + '</span><span class="dial">' + c.dial + '</span></div>';
     });
+    phoneList.innerHTML = html;
+    listRendered = !f;
   }
 
   function selectCountry(c) {
@@ -621,16 +624,18 @@
     phoneCode.textContent = c.dial;
     phoneInput.placeholder = c.placeholder;
     closeDropdown();
-    phoneInput.focus();
+    requestAnimationFrame(function() { phoneInput.focus(); });
   }
 
   function toggleDropdown() {
     dropdownOpen = !dropdownOpen;
     if (dropdownOpen) {
       dropdown.classList.add('open');
-      phoneSearch.value = '';
-      renderCountryList('');
-      phoneSearch.focus();
+      if (phoneSearch.value !== '' || !listRendered) {
+        phoneSearch.value = '';
+        renderCountryList('');
+      }
+      requestAnimationFrame(function() { phoneSearch.focus(); });
     } else {
       closeDropdown();
     }
@@ -640,6 +645,13 @@
     dropdownOpen = false;
     dropdown.classList.remove('open');
   }
+
+  phoneList.addEventListener('click', function(e) {
+    var item = e.target.closest('.phone-dropdown-item[data-idx]');
+    if (!item) return;
+    var c = COUNTRIES[Number(item.getAttribute('data-idx'))];
+    if (c) selectCountry(c);
+  });
 
   btnCountry.addEventListener('click', function(e) { e.preventDefault(); toggleDropdown(); });
   phoneSearch.addEventListener('input', function() { renderCountryList(this.value); });

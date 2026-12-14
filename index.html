@@ -246,8 +246,9 @@
   }
   </script>
 
-  <!-- ─── FONTS — display=swap sem bloqueio tardio de LCP ────────── -->
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <!-- ─── FONTS — carregamento assíncrono sem bloquear LCP ────────── -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" /></noscript>
 
   <!-- ─── TAILWIND COMPILADO (CSS purgado — ~18KB vs 400KB CDN) ── -->
   <!-- Gerado com: tailwindcss --content index.html --minify        -->
@@ -278,6 +279,7 @@
       font-family: 'Inter', sans-serif;
       -webkit-font-smoothing: antialiased;
     }
+    a, button, summary, input, label, select, textarea { touch-action: manipulation; }
 
     /* Gold shimmer text */
     .text-shimmer {
@@ -289,15 +291,14 @@
       animation: shimmer 3s linear infinite;
     }
 
-    /* Noise texture overlay */
+    /* Ambient dark atmosphere (sem feTurbulence SVG fixo p/ não onerar INP/GPU) */
     body::before {
       content: '';
       position: fixed;
       inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      background: radial-gradient(circle at 50% 0%, rgba(212,175,55,.04) 0%, transparent 55%);
       pointer-events: none;
       z-index: 1;
-      opacity: .6;
     }
 
     /* All content above noise */
@@ -331,12 +332,13 @@
     }
     .ornament-rule::after { background: linear-gradient(90deg, #D4AF37, transparent); }
 
-    /* Floating nav blur */
+    /* Floating nav (camada GPU isolada, blur leve para baixo INP) */
     .nav-blur {
-      backdrop-filter: blur(20px) saturate(140%);
-      -webkit-backdrop-filter: blur(20px) saturate(140%);
-      background: rgba(0,0,0,.82);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      background: rgba(0,0,0,.92);
       border-bottom: 1px solid rgba(212,175,55,.12);
+      transform: translateZ(0);
     }
 
     /* Buttons */
@@ -354,14 +356,13 @@
       text-transform: uppercase;
       border: none;
       cursor: pointer;
+      box-shadow: 0 4px 20px rgba(212,175,55,.18);
       transition: background-position .4s ease, transform .2s ease, box-shadow .3s ease;
-      animation: pulseGold 2.5s ease-in-out infinite;
     }
     .btn-gold:hover {
       background-position: right center;
       transform: translateY(-2px);
       box-shadow: 0 12px 36px rgba(212,175,55,.4);
-      animation: none;
     }
     .btn-gold:active { transform: translateY(0); }
 
@@ -395,15 +396,14 @@
       vertical-align: middle;
     }
 
-    /* Card surface */
+    /* Card surface (fundo sólido GPU-barato, sem múltiplos backdrop-filter empilhados) */
     .card-dark {
-      background: rgba(10,15,26,.7);
-      border: 1px solid rgba(212,175,55,.12);
-      backdrop-filter: blur(8px);
+      background: rgba(10,15,26,.92);
+      border: 1px solid rgba(212,175,55,.14);
     }
 
     /* Scroll reveal — elements start hidden */
-    .reveal { opacity: 0; transform: translateY(32px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .5s ease, transform .5s ease; }
     .reveal.visible { opacity: 1; transform: translateY(0); }
 
     /* Modal */
@@ -411,8 +411,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,.88);
-      backdrop-filter: blur(6px);
+      background: rgba(0,0,0,.92);
       z-index: 9999;
       align-items: center;
       justify-content: center;
@@ -421,7 +420,7 @@
     }
     #modal-overlay.open { display: flex; }
     #modal-box {
-      animation: fadeUp .4s ease forwards;
+      animation: fadeUp .25s ease forwards;
       max-height: calc(100vh - 2rem);
       overflow-y: auto;
       width: 100%;
@@ -467,7 +466,6 @@
       position: fixed;
       inset: 0;
       background: rgba(0,0,0,.95);
-      backdrop-filter: blur(8px);
       z-index: 9998;
       align-items: flex-start;
       justify-content: center;
@@ -475,7 +473,7 @@
       overflow-y: auto;
     }
     #carta-overlay.open { display: flex; }
-    #carta-box { animation: fadeUp .45s ease forwards; }
+    #carta-box { animation: fadeUp .25s ease forwards; }
 
     /* Scroll fade hint on carta */
     .carta-body { scrollbar-width: thin; scrollbar-color: rgba(212,175,55,.3) transparent; }
@@ -501,11 +499,10 @@
       border-top: 3px solid #D4AF37;
       border-radius: 12px;
       padding: 2rem;
-      transition: border-color .3s, transform .3s;
+      transition: border-color .3s;
     }
     .usp-card:hover {
-      border-color: rgba(212,175,55,.45);
-      transform: translateY(-4px);
+      border-color: rgba(212,175,55,.35);
     }
     .usp-large-number {
       font-family: 'Montserrat', sans-serif;
@@ -718,11 +715,11 @@
       <p class="text-xs text-gray-600 mt-4 font-light tracking-wide">Vagas extremamente limitadas · Processo seletivo</p>
     </div>
 
-    <!-- Scroll indicator -->
-    <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-30">
+    <!-- Scroll indicator (link real para #metodo evita dead click) -->
+    <a href="#metodo" aria-label="Rolar para O Diagnóstico" class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-40 hover:opacity-80 transition-opacity no-underline">
       <span class="text-xs text-gold tracking-widest uppercase font-heading">Rolar</span>
       <div class="w-px h-10 bg-gradient-to-b from-gold to-transparent"></div>
-    </div>
+    </a>
 
   </div>
 </section>
@@ -803,7 +800,7 @@
       <div class="flex-shrink-0 flex flex-col items-center gap-5 reveal">
         <div class="relative">
           <!-- Gold ring -->
-          <div class="absolute inset-[-6px] rounded-full border border-gold opacity-30 animate-pulse-gold"></div>
+          <div class="absolute inset-[-6px] rounded-full border border-gold opacity-30"></div>
           <div class="absolute inset-[-14px] rounded-full border border-gold opacity-10"></div>
           <picture>
             <source srcset="perfil.webp" type="image/webp" />
@@ -812,19 +809,18 @@
               alt="Phillip Souza — Planejador e Psicoterapeuta Financeiro em Belo Horizonte"
               width="280"
               height="280"
-              loading="eager"
-              fetchpriority="high"
-              decoding="sync"
+              loading="lazy"
+              decoding="async"
             class="rounded-full object-cover gold-glow"
             style="border: 2px solid rgba(212,175,55,.5);"
           />
           </picture>
         </div>
-        <!-- Social proof badge -->
-        <div class="card-dark rounded-full px-5 py-2 flex items-center gap-2">
+        <!-- Social proof badge (link real para #psicoterapia evita dead click) -->
+        <a href="#psicoterapia" class="card-dark rounded-full px-5 py-2 flex items-center gap-2 no-underline hover:border-gold transition-colors">
           <span class="w-2 h-2 bg-gold rounded-full inline-block"></span>
           <span class="text-xs text-gray-300 font-heading tracking-widest uppercase">Psicoterapeuta Financeiro</span>
-        </div>
+        </a>
       </div>
 
       <!-- Bio -->
@@ -1426,7 +1422,7 @@
 ════════════════════════════════════════════════════════════════ -->
 <div id="carta-overlay" role="dialog" aria-modal="true" aria-labelledby="carta-title" onclick="handleCartaClick(event)">
 
-  <div id="carta-box" class="w-full max-w-2xl my-8" style="animation: fadeUp .45s ease forwards;">
+  <div id="carta-box" class="w-full max-w-2xl my-8">
 
     <!-- Card -->
     <div class="card-dark rounded-2xl relative overflow-hidden" style="border-color: rgba(212,175,55,.25);">
@@ -1618,7 +1614,7 @@
           <div class="app-phone-dropdown-wrap">
             <div class="app-phone-row">
               <button type="button" class="app-phone-country-btn" id="app-phone-country-btn" aria-label="Selecionar país">
-                <span class="app-phone-flag" id="app-phone-flag"><img src="https://flagcdn.com/w40/br.png" alt="BR" / loading="lazy" decoding="async"></span>
+                <span class="app-phone-flag" id="app-phone-flag"><img src="https://flagcdn.com/w40/br.png" alt="BR" width="20" height="14" loading="lazy" decoding="async" /></span>
                 <span class="app-phone-dial" id="app-phone-dial">+55</span>
                 <span class="app-phone-arrow">▾</span>
               </button>
@@ -1647,16 +1643,16 @@
           Declaração de Consentimento <span class="text-gold">*</span>
         </p>
 
-        <div class="flex items-start gap-3 mb-3">
+        <div class="flex items-start gap-3 mb-3 py-1">
           <input
             type="checkbox"
             id="app-agree-privacy"
             name="lgpd_privacidade"
             value="concordo-politica-privacidade-termos-uso"
             class="mt-0.5 flex-shrink-0 accent-yellow-500"
-            style="width:16px; height:16px; cursor:pointer;"
+            style="width:20px; height:20px; min-width:20px; cursor:pointer;"
           />
-          <label for="app-agree-privacy" class="text-xs text-gray-400 leading-relaxed cursor-pointer">
+          <label for="app-agree-privacy" class="text-xs text-gray-400 leading-relaxed cursor-pointer flex-1">
             Li e concordo com a
             <a href="privacidade.html" target="_blank" rel="noopener noreferrer" class="text-gold hover:underline">Política de Privacidade</a>
             e os
@@ -1665,16 +1661,16 @@
           </label>
         </div>
 
-        <div class="flex items-start gap-3">
+        <div class="flex items-start gap-3 py-1">
           <input
             type="checkbox"
             id="app-agree-contact"
             name="lgpd_contato"
             value="autorizo-contato-whatsapp-email"
             class="mt-0.5 flex-shrink-0 accent-yellow-500"
-            style="width:16px; height:16px; cursor:pointer;"
+            style="width:20px; height:20px; min-width:20px; cursor:pointer;"
           />
-          <label for="app-agree-contact" class="text-xs text-gray-400 leading-relaxed cursor-pointer">
+          <label for="app-agree-contact" class="text-xs text-gray-400 leading-relaxed cursor-pointer flex-1">
             Autorizo Phillip Souza e sua equipe a me contatarem pelo
             <strong class="text-gray-300">WhatsApp</strong> e
             <strong class="text-gray-300">e-mail</strong>
@@ -1762,38 +1758,50 @@
   var appPhoneSearch = document.getElementById('app-phone-search');
   var appDropdownOpen = false;
 
+  var appListRendered = false;
+
   function appSelectCountry(c) {
     appSelectedCountry = c;
-    appPhoneFlag.innerHTML = '<img src="https://flagcdn.com/w40/' + c.iso + '.png" alt="' + c.iso.toUpperCase() + '" / loading="lazy" decoding="async">';
+    appPhoneFlag.innerHTML = '<img src="https://flagcdn.com/w40/' + c.iso + '.png" alt="' + c.iso.toUpperCase() + '" width="20" height="14" loading="lazy" decoding="async" />';
     appPhoneDial.textContent = c.dial;
     appPhoneInput.placeholder = c.placeholder;
     appPhoneInput.value = '';
     appCloseDropdown();
-    appPhoneInput.focus();
+    requestAnimationFrame(function() { appPhoneInput.focus(); });
   }
 
   function appRenderCountryList(filter) {
     var html = '';
     var f = (filter || '').toLowerCase();
-    APP_COUNTRIES.forEach(function(c) {
+    APP_COUNTRIES.forEach(function(c, idx) {
       if (f && c.name.toLowerCase().indexOf(f) === -1 && c.dial.indexOf(f) === -1) return;
-      html += '<li onclick="appSelectCountry(APP_COUNTRIES[' + APP_COUNTRIES.indexOf(c) + '])">' +
-        '<img src="https://flagcdn.com/w40/' + c.iso + '.png" alt="' + c.iso.toUpperCase() + '" / loading="lazy" decoding="async"> ' +
+      html += '<li data-idx="' + idx + '">' +
+        '<img src="https://flagcdn.com/w40/' + c.iso + '.png" alt="' + c.iso.toUpperCase() + '" width="20" height="14" loading="lazy" decoding="async" /> ' +
         '<span>' + c.name + '</span> <span style="color:#6B7280;margin-left:auto">' + c.dial + '</span></li>';
     });
     appPhoneList.innerHTML = html || '<li style="color:#6B7280">Nenhum resultado</li>';
+    appListRendered = !f;
   }
 
   function appCloseDropdown() { appDropdownOpen = false; appDropdown.classList.remove('open'); }
+
+  appPhoneList.addEventListener('click', function(e) {
+    var li = e.target.closest('li[data-idx]');
+    if (!li) return;
+    var c = APP_COUNTRIES[Number(li.getAttribute('data-idx'))];
+    if (c) appSelectCountry(c);
+  });
 
   appBtnCountry.addEventListener('click', function(e) {
     e.preventDefault();
     appDropdownOpen = !appDropdownOpen;
     if (appDropdownOpen) {
       appDropdown.classList.add('open');
-      appPhoneSearch.value = '';
-      appRenderCountryList('');
-      appPhoneSearch.focus();
+      if (appPhoneSearch.value !== '' || !appListRendered) {
+        appPhoneSearch.value = '';
+        appRenderCountryList('');
+      }
+      requestAnimationFrame(function() { appPhoneSearch.focus(); });
     } else { appCloseDropdown(); }
   });
   appPhoneSearch.addEventListener('input', function() { appRenderCountryList(this.value); });
@@ -1902,11 +1910,9 @@
   }
 
 
-  /* ── Auto-abre modal se URL contiver #aplicar (link da bio do Instagram) ── */
+  /* ── Auto-abre modal imediato se URL contiver #aplicar (evita dead clicks antes do load) ── */
   if (window.location.hash === '#aplicar') {
-    window.addEventListener('load', function() {
-      setTimeout(openCarta, 600);
-    });
+    requestAnimationFrame(openCarta);
   }
 
 
@@ -1920,10 +1926,10 @@
   function openModal() {
     overlay.classList.add('open');
     document.body.style.overflow = 'hidden';
-    setTimeout(() => {
+    requestAnimationFrame(() => {
       const first = modalBox.querySelector('input');
       if (first) first.focus();
-    }, 120);
+    });
   }
 
   function closeModal() {
@@ -1939,13 +1945,12 @@
   function openCarta() {
     cartaOv.classList.add('open');
     document.body.style.overflow = 'hidden';
-    // Rolar carta até o topo cada vez que abre
     const body = cartaOv.querySelector('.carta-body');
     if (body) body.scrollTop = 0;
-    setTimeout(() => {
+    requestAnimationFrame(() => {
       const closeBtn = cartaBox.querySelector('button[aria-label="Fechar carta"]');
       if (closeBtn) closeBtn.focus();
-    }, 120);
+    });
   }
 
   function closeCarta() {
