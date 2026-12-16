@@ -700,6 +700,9 @@
               <label for="f-email">E-mail</label>
               <input type="email" id="f-email" placeholder="seu@email.com" autocomplete="email" required />
             </div>
+            <div style="position:absolute;left:-9999px;top:-9999px;opacity:0;pointer-events:none;" aria-hidden="true">
+              <input type="text" name="website" id="hp-tempo" tabindex="-1" autocomplete="off" value="" />
+            </div>
             <button type="submit" class="btn-red" id="btn-submit" style="width:100%;">
               Quero Minha Linha do Tempo
             </button>
@@ -771,18 +774,41 @@
 <script>
   var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbypwfu8bNpvjZEy8bhxoRUwZqFDQWwAkDi8miWfJ2bEO1BqHV8xzWNU46uZrmj55Q27uQ/exec';
 
+  var formInitTime = Date.now();
+  function isBotSubmission(nomeVal, emailVal, hpVal) {
+    if (hpVal) return true;
+    var parts = String(emailVal || '').toLowerCase().split('@');
+    if (parts.length === 2 && (parts[1] === 'gmail.com' || parts[1] === 'googlemail.com')) {
+      var seg = parts[0].split('.');
+      if (seg.length - 1 >= 5 || (seg.length - 1 >= 3 && seg.some(function(s) { return s.length === 1; }))) return true;
+    }
+    var n = String(nomeVal || '').trim();
+    if (n && n.indexOf(' ') === -1 && /^[A-Za-z0-9]{12,}$/.test(n)) {
+      if ((n.match(/[a-z][A-Z]/g) || []).length >= 2 || !/[aeiou]/i.test(n) || /[bcdfghjklmnpqrstvwxyz]{6,}/i.test(n)) return true;
+    }
+    return false;
+  }
+
   function submitLead(evt) {
     evt.preventDefault();
 
     var nome  = document.getElementById('f-nome').value.trim();
     var email = document.getElementById('f-email').value.trim();
+    var hpEl  = document.getElementById('hp-tempo');
+    var hpVal = hpEl ? hpEl.value : '';
     if (!nome || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return false;
+
+    if (isBotSubmission(nome, email, hpVal)) {
+      document.getElementById('form-state').style.display = 'none';
+      document.getElementById('success-state').style.display = 'block';
+      return false;
+    }
 
     var btn = document.getElementById('btn-submit');
     btn.disabled = true;
     btn.innerHTML = '<span class="spinner"></span>Enviando...';
 
-    var payload = { nome: nome, email: email, funil: 'linha-do-tempo' };
+    var payload = { nome: nome, email: email, funil: 'linha-do-tempo', website: hpVal, t: Date.now() - formInitTime };
 
     var done = false;
     function onDone() {
