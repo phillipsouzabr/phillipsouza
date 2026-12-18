@@ -720,9 +720,9 @@
         const accessToken = session.token.access_token;
         const mode = getMode();
         const totalSize = selectedFile.size;
-        const DEFAULT_CHUNK = 5 * 1024 * 1024;
-        const chunkSize = totalSize <= DEFAULT_CHUNK ? totalSize : DEFAULT_CHUNK;
-        const totalChunkCount = totalSize <= chunkSize ? 1 : Math.floor(totalSize / chunkSize);
+        const BASE_CHUNK = 5 * 1024 * 1024;
+        const totalChunkCount = totalSize < BASE_CHUNK * 2 ? 1 : Math.floor(totalSize / BASE_CHUNK);
+        const chunkSize = totalChunkCount === 1 ? totalSize : BASE_CHUNK;
 
         els.submitBtn.disabled = true;
         setProgress('Initializing upload with TikTok API...', 8);
