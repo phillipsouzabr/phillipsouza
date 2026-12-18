@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TikTok OAuth Callback — OpenSquad Studio</title>
+  <meta name="description" content="OAuth 2.0 PKCE callback endpoint for OpenSquad Studio." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="canonical" href="https://phillipsouza.com/callback" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg: #000000; --card: #0A0F1A; --gold: #D4AF37; --border: rgba(255,255,255,0.12); }
+    body { margin: 0; background: radial-gradient(circle at top, #101726 0%, #000000 65%); color: #fff; font-family: 'Inter', sans-serif; min-height: 100vh; display: flex; flex-direction: column; }
+    h1, h2 { font-family: 'Montserrat', sans-serif; }
+  </style>
+</head>
+<body>
+  <main class="flex-1 flex items-center justify-center px-5 py-12">
+    <div class="w-full max-w-lg rounded-2xl border border-white/10 bg-[#0A0F1A] p-8 shadow-2xl">
+      <div class="flex items-center justify-between gap-3 mb-5">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#D4AF37]">OpenSquad Studio</span>
+        <span id="envBadge" class="text-[11px] px-2.5 py-1 rounded-full border border-white/15 text-zinc-300">OAuth 2.0 PKCE</span>
+      </div>
+
+      <h1 id="statusTitle" class="text-2xl font-bold text-white mb-2">Verifying TikTok Authorization...</h1>
+      <p id="statusDesc" class="text-sm text-zinc-400 leading-relaxed mb-6">Checking authorization parameters returned by TikTok Login Kit.</p>
+
+      <div id="codeBox" class="hidden mb-6 rounded-xl border border-[#D4AF37]/30 bg-black/50 p-4">
+        <p class="text-xs uppercase tracking-wider text-[#D4AF37] font-semibold mb-1.5">Authorization Payload</p>
+        <pre id="codeText" class="text-xs text-zinc-300 whitespace-pre-wrap break-all font-mono"></pre>
+      </div>
+
+      <div class="flex flex-wrap gap-3">
+        <a id="studioBtn" href="studio.html" class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-[#D4AF37] text-black font-semibold text-sm hover:brightness-110 transition">
+          Open OpenSquad Studio
+        </a>
+        <a href="studio-termos.html" class="inline-flex items-center justify-center px-4 py-2.5 rounded-xl border border-white/15 text-zinc-300 text-sm hover:border-[#D4AF37]/50 hover:text-white transition">
+          Terms of Service
+        </a>
+        <a href="studio-privacidade.html" class="inline-flex items-center justify-center px-4 py-2.5 rounded-xl border border-white/15 text-zinc-300 text-sm hover:border-[#D4AF37]/50 hover:text-white transition">
+          Privacy Policy
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const GAS_EXEC_URL = 'https://script.google.com/macros/s/AKfycbzozV6vxd4kZnTJEDkMuQDjeTtkls5EEOkknQXcULuZM9nD48u36dvS8FOyKPJn3v4/exec';
+      const PKCE_KEY = 'opensquad_tiktok_pkce';
+      const SESSION_KEY = 'opensquad_tiktok_session';
+
+      const params = new URLSearchParams(window.location.search);
+      const code = params.get('code');
+      const state = params.get('state');
+      const err = params.get('error');
+      const errDesc = params.get('error_description');
+
+      const titleEl = document.getElementById('statusTitle');
+      const descEl = document.getElementById('statusDesc');
+      const envEl = document.getElementById('envBadge');
+      const codeBox = document.getElementById('codeBox');
+      const codeText = document.getElementById('codeText');
+      const studioBtn = document.getElementById('studioBtn');
+
+      function readPkceState() {
+        try {
+          const raw = sessionStorage.getItem(PKCE_KEY) || localStorage.getItem(PKCE_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      if (err) {
+        titleEl.textContent = 'Authorization Declined';
+        descEl.textContent = errDesc || ('TikTok returned error: ' + err);
+        return;
+      }
+
+      if (!code) {
+        titleEl.textContent = 'OAuth Redirect Endpoint Active';
+        descEl.textContent = 'This URL receives TikTok Login Kit OAuth 2.0 PKCE callbacks for OpenSquad Studio. Launch authorization from the Studio workspace to connect a TikTok creator account.';
+        return;
+      }
+
+      const pkce = readPkceState();
+      const targetEnv = (pkce && pkce.env === 'production') ? 'production' : 'sandbox';
+      envEl.textContent = targetEnv === 'production' ? 'Production' : 'Sandbox';
+      studioBtn.href = 'studio.html?env=' + encodeURIComponent(targetEnv);
+
+      if (!pkce || !pkce.state || pkce.state !== state) {
+        titleEl.textContent = 'State Mismatch or Expired Session';
+        descEl.textContent = 'For security, start authorization again inside OpenSquad Studio so the PKCE state matches this browser session.';
+        codeBox.classList.remove('hidden');
+        codeText.textContent = 'code=' + code + '\nstate=' + (state || '(none)');
+        return;
+      }
+
+      titleEl.textContent = 'Exchanging Authorization Code...';
+      descEl.textContent = 'Completing OAuth 2.0 PKCE handshake with OpenSquad Studio server.';
+
+      fetch(GAS_EXEC_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'exchange_token',
+          env: targetEnv,
+          code: code,
+          redirectUri: pkce.redirectUri || 'https://phillipsouza.com/callback',
+          codeVerifier: pkce.codeVerifier || ''
+        })
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          try { localStorage.removeItem(PKCE_KEY); } catch (e) {}
+          try { sessionStorage.removeItem(PKCE_KEY); } catch (e) {}
+
+          if (!res || !res.ok || !res.token) {
+            titleEl.textContent = 'Token Exchange Failed';
+            descEl.textContent = (res && res.message) ? res.message : 'Unable to exchange authorization code for a TikTok access token.';
+            codeBox.classList.remove('hidden');
+            codeText.textContent = JSON.stringify(res || { error: 'UNKNOWN' }, null, 2);
+            return;
+          }
+
+          const sessionData = {
+            env: targetEnv,
+            token: res.token,
+            user: res.user || null,
+            creatorInfo: res.creatorInfo || null,
+            connectedAt: Date.now()
+          };
+          sessionStorage.setItem(SESSION_KEY, JSON.stringify(sessionData));
+
+          const displayName = (res.user && res.user.display_name) ||
+            (res.creatorInfo && (res.creatorInfo.creator_nickname || res.creatorInfo.creator_username)) ||
+            'TikTok Creator';
+
+          titleEl.textContent = 'Connected to TikTok';
+          descEl.textContent = 'Signed in as ' + displayName + '. Redirecting back to OpenSquad Studio...';
+          studioBtn.href = 'studio.html?connected=1&env=' + encodeURIComponent(targetEnv);
+          setTimeout(function () {
+            window.location.replace(studioBtn.href);
+          }, 900);
+        })
+        .catch(function (fetchErr) {
+          titleEl.textContent = 'Backend Connection Pending';
+          descEl.textContent = 'The OAuth relay could not complete the request (' + (fetchErr && fetchErr.message ? fetchErr.message : 'network error') + '). Ensure the Apps Script Web App is authorized and publicly accessible.';
+          codeBox.classList.remove('hidden');
+          codeText.textContent = 'code=' + code + '\nstate=' + (state || '');
+        });
+    })();
+  </script>
+</body>
+</html>

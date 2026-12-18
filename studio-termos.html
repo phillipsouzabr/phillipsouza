@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms of Service — OpenSquad Studio</title>
+  <meta name="description" content="Official Terms of Service for OpenSquad Studio creator video publishing and TikTok Content Posting API integration." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="canonical" href="https://phillipsouza.com/studio-termos.html" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg: #000000; --card: #0A0F1A; --gold: #D4AF37; --text: #FFFFFF; --muted: #A1A1AA; --border: rgba(255,255,255,0.1); }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; line-height: 1.75; }
+    h1, h2, h3 { font-family: 'Montserrat', sans-serif; }
+    .container { max-width: 820px; margin: 0 auto; padding: 56px 24px 84px; }
+    .topbar { border-bottom: 1px solid var(--border); padding: 18px 24px; background: rgba(10,15,26,0.92); backdrop-filter: blur(8px); }
+    .topbar-inner { max-width: 820px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .brand { color: var(--gold); font-family: 'Montserrat', sans-serif; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.85rem; text-decoration: none; }
+    .nav-links { display: flex; gap: 18px; flex-wrap: wrap; font-size: 0.85rem; }
+    .nav-links a { color: #D1D5DB; text-decoration: none; }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+    .badge { display: inline-block; padding: 4px 12px; border: 1px solid rgba(212,175,55,0.35); border-radius: 999px; color: var(--gold); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 700; margin-bottom: 14px; }
+    h1 { font-size: clamp(1.75rem, 4vw, 2.3rem); margin: 0 0 8px; line-height: 1.2; }
+    .meta { color: var(--muted); font-size: 0.88rem; margin-bottom: 32px; }
+    section { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 26px 28px; margin-bottom: 20px; }
+    h2 { font-size: 1.1rem; color: var(--gold); margin: 0 0 10px; }
+    p, li { color: #D4D4D8; font-size: 0.95rem; margin: 0 0 12px; }
+    ul { padding-left: 20px; margin: 0 0 12px; }
+    li:last-child, p:last-child { margin-bottom: 0; }
+    a.gold { color: var(--gold); text-decoration: underline; }
+    footer { text-align: center; border-top: 1px solid var(--border); padding: 28px 20px 44px; color: var(--muted); font-size: 0.82rem; }
+    footer a { color: #E5E7EB; text-decoration: none; margin: 0 10px; }
+    footer a:hover { color: var(--gold); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="studio.html" class="brand">OpenSquad Studio</a>
+      <nav class="nav-links" aria-label="Legal navigation">
+        <a href="studio.html">Studio App</a>
+        <a href="studio-termos.html" class="active">Terms of Service</a>
+        <a href="studio-privacidade.html">Privacy Policy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <span class="badge">Legal Document · Terms of Service</span>
+    <h1>Terms of Service — OpenSquad Studio</h1>
+    <p class="meta">Effective Date: December 18, 2026 &nbsp;|&nbsp; Operator: Phillip Souza Inteligência Financeira LTDA (CNPJ 33.577.542/0001-80)</p>
+
+    <section>
+      <h2>1. Acceptance of Terms</h2>
+      <p>By accessing or using <strong>OpenSquad Studio</strong> (<a href="https://phillipsouza.com/studio.html" class="gold">https://phillipsouza.com/studio.html</a>), including authorizing social media accounts via OAuth 2.0, you agree to be bound by these Terms of Service. If you do not agree to these terms, do not connect an account or use the service.</p>
+    </section>
+
+    <section>
+      <h2>2. Description of the Service</h2>
+      <p><strong>OpenSquad Studio</strong> is an externally accessible web-based creator publishing studio operated under <a href="https://phillipsouza.com" class="gold">phillipsouza.com</a>. The application allows creators and digital teams to:</p>
+      <ul>
+        <li>Authenticate securely with supported platforms, including TikTok via <strong>Login Kit</strong> (OAuth 2.0 with PKCE).</li>
+        <li>Inspect authorized creator profile details and publishing capabilities via <strong>Content Posting API</strong>.</li>
+        <li>Prepare vertical video metadata (caption, privacy visibility, interaction settings, commercial disclosures) and transmit video files either directly to their TikTok profile (<code>video.publish</code> / Direct Post) or as a creator draft in TikTok Inbox (<code>video.upload</code>).</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>3. TikTok Integration &amp; Third-Party Terms</h2>
+      <p>When connecting a TikTok account, your use of TikTok authentication and publishing features is also governed by the <a href="https://www.tiktok.com/legal/page/row/terms-of-service/en" target="_blank" rel="noopener noreferrer" class="gold">TikTok Terms of Service</a> and Community Guidelines. OpenSquad Studio only executes publishing actions explicitly initiated and confirmed by the authenticated creator inside the Studio interface.</p>
+      <p>You may revoke OpenSquad Studio access at any time via the Studio "Disconnect" control or through TikTok account permissions settings.</p>
+    </section>
+
+    <section>
+      <h2>4. Creator Content &amp; Intellectual Property</h2>
+      <p>You retain full ownership and copyright over all videos, audio, captions, and assets you prepare and publish through OpenSquad Studio. By submitting a video for upload or direct posting, you warrant that:</p>
+      <ul>
+        <li>You own or hold all necessary licenses, music rights, and permissions for the media submitted.</li>
+        <li>Your content complies with applicable laws, copyright rules, commercial content disclosure laws, and TikTok Music Usage rules.</li>
+        <li>You will accurately enable Commercial Content Disclosure toggles whenever publishing organic brand promotions or paid third-party partnerships.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>5. Prohibited Uses</h2>
+      <p>You agree not to use OpenSquad Studio to upload spam, automated deceptive content, malware, unlawful material, infringing media, or to circumvent rate limits, privacy settings, or security mechanisms of connected APIs.</p>
+    </section>
+
+    <section>
+      <h2>6. Availability, Disclaimers &amp; Liability</h2>
+      <p>OpenSquad Studio is provided on an "as is" and "as available" basis. Publishing delivery, processing latency, and final visibility depend on the connected third-party platform APIs (such as TikTok Creator Info quotas and moderation pipelines). To the fullest extent permitted by law, the operator shall not be liable for indirect or consequential damages resulting from API downtime, platform moderation actions, or network interruptions.</p>
+    </section>
+
+    <section>
+      <h2>7. Privacy &amp; Data Handling</h2>
+      <p>Data collection, OAuth token handling, and statutory privacy rights are governed strictly by our standalone <a href="studio-privacidade.html" class="gold">OpenSquad Studio Privacy Policy</a>.</p>
+    </section>
+
+    <section>
+      <h2>8. Governing Law &amp; Contact</h2>
+      <p>These Terms are governed by the laws of the Federative Republic of Brazil. Questions, takedown requests, or legal notices may be directed to <a href="mailto:contato@phillipsouza.com" class="gold">contato@phillipsouza.com</a>.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>OpenSquad Studio · Phillip Souza Inteligência Financeira LTDA · CNPJ 33.577.542/0001-80</p>
+    <p style="margin-top:8px;">
+      <a href="studio.html">OpenSquad Studio</a>
+      <a href="studio-termos.html">Terms of Service</a>
+      <a href="studio-privacidade.html">Privacy Policy</a>
+      <a href="mailto:contato@phillipsouza.com">contato@phillipsouza.com</a>
+    </p>
+  </footer>
+</body>
+</html>

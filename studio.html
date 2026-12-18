@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenSquad Studio — Creator Video Publishing Platform</title>
+  <meta name="description" content="Externally facing creator video publishing studio integrated with TikTok Login Kit and Content Posting API (Direct Post &amp; Inbox Draft)." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="canonical" href="https://phillipsouza.com/studio.html" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg: #000000; --card: #0A0F1A; --gold: #D4AF37; --border: rgba(255,255,255,0.1); }
+    body { margin: 0; background: radial-gradient(circle at top center, #0e1628 0%, #000000 60%); color: #fff; font-family: 'Inter', sans-serif; min-height: 100vh; display: flex; flex-direction: column; }
+    h1, h2, h3 { font-family: 'Montserrat', sans-serif; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; }
+    .gold-btn { background: linear-gradient(135deg, #E5C158 0%, #D4AF37 55%, #B89124 100%); color: #050505; font-weight: 700; }
+    .gold-btn:disabled { opacity: 0.4; cursor: not-allowed; filter: grayscale(0.4); }
+    .input-dark { background: rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.14); color: #fff; border-radius: 10px; }
+    .input-dark:focus { outline: none; border-color: #D4AF37; box-shadow: 0 0 0 2px rgba(212,175,55,0.2); }
+    select.input-dark option { background: #0A0F1A; color: #fff; }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="border-b border-white/10 bg-black/75 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-5 py-4 flex items-center justify-between gap-4 flex-wrap">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#D4AF37]/25 to-black border border-[#D4AF37]/50 flex items-center justify-center text-[#D4AF37] font-extrabold text-sm">
+          OS
+        </div>
+        <div>
+          <p class="font-bold text-sm tracking-wide text-white leading-none" style="font-family:'Montserrat',sans-serif;">OpenSquad Studio</p>
+          <p class="text-[11px] text-zinc-400 mt-1">Creator Video Publishing &amp; API Workflow Platform</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-4 flex-wrap text-xs">
+        <div class="inline-flex rounded-lg border border-white/15 bg-black/50 p-0.5" role="group" aria-label="API Environment">
+          <button type="button" id="envSandboxBtn" class="px-3 py-1.5 rounded-md font-semibold transition">Sandbox</button>
+          <button type="button" id="envProdBtn" class="px-3 py-1.5 rounded-md font-semibold transition">Production</button>
+        </div>
+        <a href="studio-termos.html" class="text-zinc-300 hover:text-[#D4AF37] transition">Terms of Service</a>
+        <a href="studio-privacidade.html" class="text-zinc-300 hover:text-[#D4AF37] transition">Privacy Policy</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-5 py-8 space-y-6">
+    <!-- Hero Banner -->
+    <section class="card p-6 md:p-7 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+      <div class="max-w-2xl">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider border border-[#D4AF37]/35 bg-[#D4AF37]/10 text-[#D4AF37] mb-3">
+          TikTok Login Kit + Content Posting API
+        </span>
+        <h1 class="text-2xl md:text-3xl font-extrabold text-white tracking-tight">Publish Vertical Videos Directly to TikTok</h1>
+        <p class="text-sm text-zinc-400 mt-2 leading-relaxed">
+          Connect your TikTok creator account via OAuth 2.0 PKCE, inspect creator privacy and interaction capabilities in real time, preview vertical video renders, and publish either directly (<code>video.publish</code>) or to your TikTok Inbox Drafts (<code>video.upload</code>).
+        </p>
+      </div>
+
+      <!-- Connection Box -->
+      <div class="w-full md:w-80 shrink-0 rounded-xl border border-white/10 bg-black/55 p-4">
+        <div id="disconnectedView">
+          <div class="flex items-center justify-between text-xs text-zinc-400 mb-3">
+            <span>Status: <strong class="text-zinc-200">Not Connected</strong></span>
+            <span id="activeEnvLabel" class="text-[#D4AF37] font-semibold uppercase">Sandbox</span>
+          </div>
+          <button type="button" id="connectBtn" class="w-full flex items-center justify-center gap-2.5 py-3 px-4 rounded-xl bg-white text-black font-bold text-sm hover:bg-zinc-200 transition shadow-lg">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15.2a6.34 6.34 0 0 0 10.86 4.43v-7.15a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-.81-.07 4.83 4.83 0 0 1 .62-3.84z"/>
+            </svg>
+            Continue with TikTok
+          </button>
+          <p class="text-[11px] text-zinc-500 mt-2.5 text-center">
+            Requests scopes: <code>user.info.basic</code>, <code>video.upload</code>, <code>video.publish</code>
+          </p>
+        </div>
+
+        <div id="connectedView" class="hidden space-y-3">
+          <div class="flex items-center gap-3">
+            <img id="creatorAvatar" src="" alt="Creator avatar" class="w-11 h-11 rounded-full object-cover border border-[#D4AF37]/60 bg-zinc-900" />
+            <div class="min-w-0 flex-1">
+              <p id="creatorDisplayName" class="text-sm font-bold text-white truncate">TikTok Creator</p>
+              <p id="creatorHandle" class="text-xs text-zinc-400 truncate">@creator</p>
+            </div>
+            <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-[10px] font-bold uppercase">Connected</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5 text-[10px]">
+            <span class="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-zinc-300">user.info.basic</span>
+            <span class="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-zinc-300">video.upload</span>
+            <span class="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-zinc-300">video.publish</span>
+          </div>
+          <div class="flex items-center gap-2 pt-1">
+            <button type="button" id="refreshCreatorBtn" class="flex-1 py-2 px-3 rounded-lg border border-white/15 text-xs font-medium text-zinc-200 hover:border-[#D4AF37]/50 transition">
+              Refresh Creator Info
+            </button>
+            <button type="button" id="disconnectBtn" class="py-2 px-3 rounded-lg border border-red-500/30 text-xs font-medium text-red-300 hover:bg-red-500/10 transition">
+              Disconnect
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Backend Status Notice (only if backend reports missing secret or error) -->
+    <div id="backendNotice" class="hidden rounded-xl border border-amber-500/35 bg-amber-500/10 px-5 py-3.5 text-xs text-amber-200"></div>
+
+    <!-- Main 2-Column Studio Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Left Column: Video & Post Settings -->
+      <section class="lg:col-span-7 card p-6 space-y-6">
+        <!-- Step 1: Select Video File -->
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="text-base font-bold text-white">1. Select Video File</h2>
+            <span id="maxDurationNote" class="text-xs text-zinc-400">MP4 / MOV · 9:16 recommended</span>
+          </div>
+
+          <label for="videoInput" class="block rounded-xl border border-dashed border-white/20 hover:border-[#D4AF37]/60 bg-black/40 p-5 text-center cursor-pointer transition">
+            <input type="file" id="videoInput" accept="video/mp4,video/quicktime,video/webm,.mp4,.mov,.webm" class="hidden" />
+            <p class="text-sm font-medium text-zinc-200" id="fileLabel">Click to choose a local video file (.mp4 or .mov)</p>
+            <p class="text-xs text-zinc-500 mt-1" id="fileMeta">No permanent storage: chunks stream directly to TikTok Content Posting API.</p>
+          </label>
+        </div>
+
+        <!-- Step 2: Delivery Mode -->
+        <div>
+          <h2 class="text-base font-bold text-white mb-2.5">2. Delivery Mode</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="flex items-start gap-3 p-3.5 rounded-xl border border-white/15 bg-black/40 cursor-pointer has-[:checked]:border-[#D4AF37] has-[:checked]:bg-[#D4AF37]/10 transition">
+              <input type="radio" name="publishMode" value="direct" checked class="mt-1 accent-[#D4AF37]" />
+              <div>
+                <p class="text-sm font-semibold text-white">Direct Post</p>
+                <p class="text-xs text-zinc-400">Publish directly via <code>video.publish</code> with creator privacy and interaction controls.</p>
+              </div>
+            </label>
+            <label class="flex items-start gap-3 p-3.5 rounded-xl border border-white/15 bg-black/40 cursor-pointer has-[:checked]:border-[#D4AF37] has-[:checked]:bg-[#D4AF37]/10 transition">
+              <input type="radio" name="publishMode" value="draft" class="mt-1 accent-[#D4AF37]" />
+              <div>
+                <p class="text-sm font-semibold text-white">Inbox Draft Upload</p>
+                <p class="text-xs text-zinc-400">Send to TikTok Creator Inbox via <code>video.upload</code> for final edits inside TikTok.</p>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Step 3: Direct Post Compliance Fields -->
+        <div id="directPostFields" class="space-y-5">
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="captionInput" class="text-sm font-semibold text-white">Caption &amp; Hashtags</label>
+              <span id="captionCount" class="text-xs text-zinc-400">0 / 2200</span>
+            </div>
+            <textarea id="captionInput" rows="3" maxlength="2200" placeholder="Write your TikTok caption, context, and hashtags..." class="w-full input-dark px-3.5 py-2.5 text-sm"></textarea>
+          </div>
+
+          <div>
+            <label for="privacySelect" class="block text-sm font-semibold text-white mb-1.5">
+              Who Can Watch This Video <span class="text-[#D4AF37]">*</span>
+            </label>
+            <select id="privacySelect" class="w-full input-dark px-3.5 py-2.5 text-sm">
+              <option value="" selected>Select privacy level (required)...</option>
+            </select>
+            <p class="text-[11px] text-zinc-400 mt-1.5" id="privacyHint">
+              Privacy options are loaded dynamically from <code>creator_info/query</code> with no pre-selected default.
+            </p>
+          </div>
+
+          <!-- Interaction Controls (Unchecked by default per TikTok Direct Post UX Guidelines) -->
+          <div>
+            <p class="text-sm font-semibold text-white mb-2">Allow Users To</p>
+            <div class="grid grid-cols-3 gap-3">
+              <label class="flex items-center gap-2.5 p-3 rounded-xl border border-white/10 bg-black/40 text-sm cursor-pointer">
+                <input type="checkbox" id="allowComment" class="w-4 h-4 accent-[#D4AF37]" />
+                <span>Comment</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-3 rounded-xl border border-white/10 bg-black/40 text-sm cursor-pointer">
+                <input type="checkbox" id="allowDuet" class="w-4 h-4 accent-[#D4AF37]" />
+                <span>Duet</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-3 rounded-xl border border-white/10 bg-black/40 text-sm cursor-pointer">
+                <input type="checkbox" id="allowStitch" class="w-4 h-4 accent-[#D4AF37]" />
+                <span>Stitch</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Commercial Content Disclosure (Off by default) -->
+          <div class="rounded-xl border border-white/10 bg-black/40 p-4 space-y-3">
+            <div class="flex items-center justify-between gap-4">
+              <div>
+                <p class="text-sm font-semibold text-white">Disclose Video Content</p>
+                <p class="text-xs text-zinc-400">Turn on if this video promotes yourself, a brand, product, or service.</p>
+              </div>
+              <input type="checkbox" id="commercialToggle" class="w-5 h-5 accent-[#D4AF37] cursor-pointer" />
+            </div>
+
+            <div id="commercialOptions" class="hidden pt-2 border-t border-white/10 space-y-2.5">
+              <label class="flex items-start gap-2.5 text-xs text-zinc-200 cursor-pointer">
+                <input type="checkbox" id="brandOrganicCheck" class="mt-0.5 w-4 h-4 accent-[#D4AF37]" />
+                <span><strong>Your brand</strong> — You are promoting yourself or your own business (labeled "Promotional content").</span>
+              </label>
+              <label class="flex items-start gap-2.5 text-xs text-zinc-200 cursor-pointer">
+                <input type="checkbox" id="brandContentCheck" class="mt-0.5 w-4 h-4 accent-[#D4AF37]" />
+                <span><strong>Branded content</strong> — You are promoting a third-party brand for compensation (labeled "Paid partnership"; private visibility is disabled).</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div id="draftNotice" class="hidden rounded-xl border border-[#D4AF37]/30 bg-[#D4AF37]/10 p-4 text-xs text-zinc-200 leading-relaxed">
+          <strong>Inbox Draft Mode (<code>video.upload</code>):</strong> Your video file will upload directly to your TikTok account notifications/inbox as a private draft so you can add sounds, stickers, caption, and publish inside the TikTok mobile app.
+        </div>
+
+        <!-- Music Usage Confirmation & Submit -->
+        <div class="pt-2 border-t border-white/10 space-y-4">
+          <p class="text-xs text-zinc-400 leading-relaxed">
+            By clicking publish, you agree to <a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener noreferrer" class="text-[#D4AF37] underline">TikTok's Music Usage Confirmation</a> and confirm this post complies with our <a href="studio-termos.html" class="text-[#D4AF37] underline">Terms of Service</a>.
+          </p>
+
+          <button type="button" id="submitBtn" class="w-full py-3.5 px-6 rounded-xl gold-btn text-sm tracking-wide transition shadow-lg">
+            Connect TikTok Account to Publish
+          </button>
+
+          <!-- Progress Bar -->
+          <div id="progressWrap" class="hidden space-y-1.5">
+            <div class="flex items-center justify-between text-xs">
+              <span id="progressLabel" class="text-zinc-300 font-medium">Preparing upload...</span>
+              <span id="progressPct" class="text-[#D4AF37] font-mono">0%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+              <div id="progressBar" class="h-full bg-[#D4AF37] transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Vertical Video Preview + Live API Log -->
+      <aside class="lg:col-span-5 space-y-6">
+        <div class="card p-6">
+          <h2 class="text-base font-bold text-white mb-4">Creator Feed Preview</h2>
+          <div class="mx-auto w-full max-w-[270px] aspect-[9/16] rounded-2xl border border-white/15 bg-black relative overflow-hidden flex items-center justify-center">
+            <video id="videoPreview" controls playsinline class="hidden w-full h-full object-cover"></video>
+            <div id="previewPlaceholder" class="text-center px-6">
+              <div class="w-12 h-12 mx-auto rounded-full border border-[#D4AF37]/40 bg-[#D4AF37]/10 flex items-center justify-center text-[#D4AF37] mb-3">
+                ▶
+              </div>
+              <p class="text-xs font-semibold text-zinc-300">9:16 Video Preview</p>
+              <p class="text-[11px] text-zinc-500 mt-1">Select a video on the left to inspect framing and caption overlay.</p>
+            </div>
+            <div class="pointer-events-none absolute inset-x-0 bottom-0 p-3.5 bg-gradient-to-t from-black/90 via-black/40 to-transparent">
+              <p id="previewHandle" class="text-xs font-bold text-white">@creator</p>
+              <p id="previewCaption" class="text-[11px] text-zinc-200 mt-0.5 line-clamp-2">Your video caption appears here.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card p-5">
+          <div class="flex items-center justify-between mb-2.5">
+            <h2 class="text-sm font-bold text-white">API Activity &amp; Publish Status</h2>
+            <button type="button" id="clearLogBtn" class="text-[11px] text-zinc-400 hover:text-white">Clear</button>
+          </div>
+          <pre id="activityLog" class="h-44 overflow-y-auto rounded-xl bg-black/60 border border-white/10 p-3 text-[11px] text-zinc-300 font-mono whitespace-pre-wrap leading-relaxed"></pre>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 py-6 px-5 text-center text-xs text-zinc-500">
+    <p>OpenSquad Studio · Operated by Phillip Souza Inteligência Financeira LTDA · CNPJ 33.577.542/0001-80</p>
+    <p class="mt-2 space-x-4">
+      <a href="studio-termos.html" class="text-zinc-300 hover:text-[#D4AF37]">Terms of Service</a>
+      <a href="studio-privacidade.html" class="text-zinc-300 hover:text-[#D4AF37]">Privacy Policy</a>
+      <a href="mailto:contato@phillipsouza.com" class="text-zinc-300 hover:text-[#D4AF37]">contato@phillipsouza.com</a>
+    </p>
+  </footer>
+
+  <script>
+    (function () {
+      const GAS_EXEC_URL = 'https://script.google.com/macros/s/AKfycbzozV6vxd4kZnTJEDkMuQDjeTtkls5EEOkknQXcULuZM9nD48u36dvS8FOyKPJn3v4/exec';
+      const REDIRECT_URI = 'https://phillipsouza.com/callback';
+      const CLIENT_KEYS = {
+        sandbox: 'sbawu2khvzt8uxefif',
+        production: 'awhoiwrakgg8eei8'
+      };
+      const PKCE_KEY = 'opensquad_tiktok_pkce';
+      const SESSION_KEY = 'opensquad_tiktok_session';
+      const DEFAULT_PRIVACY_OPTIONS = ['PUBLIC_TO_EVERYONE', 'MUTUAL_FOLLOW_FRIENDS', 'FOLLOWER_OF_CREATOR', 'SELF_ONLY'];
+      const PRIVACY_LABELS = {
+        PUBLIC_TO_EVERYONE: 'Everyone (Public)',
+        MUTUAL_FOLLOW_FRIENDS: 'Friends (Mutual followers)',
+        FOLLOWER_OF_CREATOR: 'Followers',
+        SELF_ONLY: 'Only Me (Private)'
+      };
+
+      const urlParams = new URLSearchParams(window.location.search);
+      let currentEnv = (urlParams.get('env') || '').toLowerCase() === 'production' ? 'production' : 'sandbox';
+      let session = readSession();
+      if (session && session.env) {
+        currentEnv = session.env;
+      }
+
+      let selectedFile = null;
+      let videoDurationSec = 0;
+
+      const els = {
+        envSandboxBtn: document.getElementById('envSandboxBtn'),
+        envProdBtn: document.getElementById('envProdBtn'),
+        activeEnvLabel: document.getElementById('activeEnvLabel'),
+        backendNotice: document.getElementById('backendNotice'),
+        disconnectedView: document.getElementById('disconnectedView'),
+        connectedView: document.getElementById('connectedView'),
+        connectBtn: document.getElementById('connectBtn'),
+        disconnectBtn: document.getElementById('disconnectBtn'),
+        refreshCreatorBtn: document.getElementById('refreshCreatorBtn'),
+        creatorAvatar: document.getElementById('creatorAvatar'),
+        creatorDisplayName: document.getElementById('creatorDisplayName'),
+        creatorHandle: document.getElementById('creatorHandle'),
+        videoInput: document.getElementById('videoInput'),
+        fileLabel: document.getElementById('fileLabel'),
+        fileMeta: document.getElementById('fileMeta'),
+        videoPreview: document.getElementById('videoPreview'),
+        previewPlaceholder: document.getElementById('previewPlaceholder'),
+        previewHandle: document.getElementById('previewHandle'),
+        previewCaption: document.getElementById('previewCaption'),
+        maxDurationNote: document.getElementById('maxDurationNote'),
+        captionInput: document.getElementById('captionInput'),
+        captionCount: document.getElementById('captionCount'),
+        privacySelect: document.getElementById('privacySelect'),
+        privacyHint: document.getElementById('privacyHint'),
+        allowComment: document.getElementById('allowComment'),
+        allowDuet: document.getElementById('allowDuet'),
+        allowStitch: document.getElementById('allowStitch'),
+        commercialToggle: document.getElementById('commercialToggle'),
+        commercialOptions: document.getElementById('commercialOptions'),
+        brandOrganicCheck: document.getElementById('brandOrganicCheck'),
+        brandContentCheck: document.getElementById('brandContentCheck'),
+        directPostFields: document.getElementById('directPostFields'),
+        draftNotice: document.getElementById('draftNotice'),
+        submitBtn: document.getElementById('submitBtn'),
+        progressWrap: document.getElementById('progressWrap'),
+        progressLabel: document.getElementById('progressLabel'),
+        progressPct: document.getElementById('progressPct'),
+        progressBar: document.getElementById('progressBar'),
+        activityLog: document.getElementById('activityLog'),
+        clearLogBtn: document.getElementById('clearLogBtn')
+      };
+
+      function log(msg) {
+        const ts = new Date().toLocaleTimeString();
+        els.activityLog.textContent += '[' + ts + '] ' + msg + '\n';
+        els.activityLog.scrollTop = els.activityLog.scrollHeight;
+      }
+
+      function readSession() {
+        try {
+          const raw = sessionStorage.getItem(SESSION_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function saveSession(next) {
+        session = next;
+        if (next) {
+          sessionStorage.setItem(SESSION_KEY, JSON.stringify(next));
+        } else {
+          sessionStorage.removeItem(SESSION_KEY);
+        }
+      }
+
+      function callGas(payload) {
+        return fetch(GAS_EXEC_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        }).then(function (r) {
+          if (!r.ok) {
+            throw new Error('HTTP ' + r.status);
+          }
+          return r.json();
+        });
+      }
+
+      function base64UrlEncode(bytes) {
+        let str = '';
+        for (let i = 0; i < bytes.length; i++) {
+          str += String.fromCharCode(bytes[i]);
+        }
+        return btoa(str).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      }
+
+      function randomString(len) {
+        const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~';
+        const arr = new Uint8Array(len);
+        crypto.getRandomValues(arr);
+        let out = '';
+        for (let i = 0; i < len; i++) {
+          out += chars[arr[i] % chars.length];
+        }
+        return out;
+      }
+
+      function computePkceChallenge(verifier) {
+        const enc = new TextEncoder().encode(verifier);
+        return crypto.subtle.digest('SHA-256', enc).then(function (buf) {
+          return base64UrlEncode(new Uint8Array(buf));
+        });
+      }
+
+      function arrayBufferToBase64(buffer) {
+        const bytes = new Uint8Array(buffer);
+        const chunk = 0x8000;
+        let binary = '';
+        for (let i = 0; i < bytes.length; i += chunk) {
+          binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+        }
+        return btoa(binary);
+      }
+
+      function renderEnvButtons() {
+        const isProd = currentEnv === 'production';
+        els.envSandboxBtn.className = 'px-3 py-1.5 rounded-md font-semibold transition ' + (!isProd ? 'bg-[#D4AF37] text-black' : 'text-zinc-300 hover:text-white');
+        els.envProdBtn.className = 'px-3 py-1.5 rounded-md font-semibold transition ' + (isProd ? 'bg-[#D4AF37] text-black' : 'text-zinc-300 hover:text-white');
+        els.activeEnvLabel.textContent = isProd ? 'Production' : 'Sandbox';
+      }
+
+      function populatePrivacyOptions() {
+        const ci = (session && session.creatorInfo) || {};
+        const options = Array.isArray(ci.privacy_level_options) && ci.privacy_level_options.length
+          ? ci.privacy_level_options
+          : DEFAULT_PRIVACY_OPTIONS;
+        const previousVal = els.privacySelect.value;
+        const brandedOnly = els.commercialToggle.checked && els.brandContentCheck.checked;
+
+        els.privacySelect.innerHTML = '<option value="">Select privacy level (required)...</option>';
+        options.forEach(function (opt) {
+          const o = document.createElement('option');
+          o.value = opt;
+          o.textContent = PRIVACY_LABELS[opt] || opt;
+          if (brandedOnly && opt === 'SELF_ONLY') {
+            o.disabled = true;
+            o.textContent += ' (Unavailable for Branded Content)';
+          }
+          els.privacySelect.appendChild(o);
+        });
+
+        if (previousVal && (!brandedOnly || previousVal !== 'SELF_ONLY')) {
+          els.privacySelect.value = previousVal;
+        }
+      }
+
+      function applyCreatorCapabilities() {
+        const ci = (session && session.creatorInfo) || {};
+        const user = (session && session.user) || {};
+        const hasSession = Boolean(session && session.token && session.token.access_token);
+
+        if (hasSession) {
+          els.disconnectedView.classList.add('hidden');
+          els.connectedView.classList.remove('hidden');
+
+          const displayName = user.display_name || ci.creator_nickname || 'TikTok Creator';
+          const username = ci.creator_username ? '@' + ci.creator_username.replace(/^@/, '') : (user.open_id ? 'id:' + user.open_id.slice(0, 10) : '@creator');
+          const avatar = user.avatar_url || ci.creator_avatar_url || '';
+
+          els.creatorDisplayName.textContent = displayName;
+          els.creatorHandle.textContent = username;
+          els.previewHandle.textContent = username;
+          if (avatar) {
+            els.creatorAvatar.src = avatar;
+            els.creatorAvatar.classList.remove('hidden');
+          } else {
+            els.creatorAvatar.classList.add('hidden');
+          }
+
+          if (ci.max_video_post_duration_sec) {
+            els.maxDurationNote.textContent = 'MP4 / MOV · Max duration: ' + ci.max_video_post_duration_sec + 's';
+          }
+          if (Array.isArray(ci.privacy_level_options) && ci.privacy_level_options.length) {
+            els.privacyHint.textContent = 'Loaded live from TikTok creator_info/query (' + ci.privacy_level_options.join(', ') + '). Default stays unselected.';
+          }
+
+          els.allowComment.disabled = Boolean(ci.comment_disabled);
+          if (ci.comment_disabled) els.allowComment.checked = false;
+          els.allowDuet.disabled = Boolean(ci.duet_disabled);
+          if (ci.duet_disabled) els.allowDuet.checked = false;
+          els.allowStitch.disabled = Boolean(ci.stitch_disabled);
+          if (ci.stitch_disabled) els.allowStitch.checked = false;
+        } else {
+          els.disconnectedView.classList.remove('hidden');
+          els.connectedView.classList.add('hidden');
+          els.previewHandle.textContent = '@creator';
+        }
+
+        populatePrivacyOptions();
+        updateSubmitButtonState();
+      }
+
+      function getMode() {
+        const checked = document.querySelector('input[name="publishMode"]:checked');
+        return checked ? checked.value : 'direct';
+      }
+
+      function updateSubmitButtonState() {
+        const hasSession = Boolean(session && session.token && session.token.access_token);
+        const mode = getMode();
+
+        els.directPostFields.classList.toggle('hidden', mode === 'draft');
+        els.draftNotice.classList.toggle('hidden', mode !== 'draft');
+
+        if (!hasSession) {
+          els.submitBtn.textContent = 'Connect TikTok Account to Publish';
+          els.submitBtn.disabled = true;
+          return;
+        }
+
+        if (!selectedFile) {
+          els.submitBtn.textContent = mode === 'draft' ? 'Select Video to Upload Draft' : 'Select Video to Publish';
+          els.submitBtn.disabled = true;
+          return;
+        }
+
+        if (mode === 'direct') {
+          if (!els.privacySelect.value) {
+            els.submitBtn.textContent = 'Select Privacy Level to Continue';
+            els.submitBtn.disabled = true;
+            return;
+          }
+          if (els.commercialToggle.checked && !els.brandOrganicCheck.checked && !els.brandContentCheck.checked) {
+            els.submitBtn.textContent = 'Choose Brand Disclosure Type Above';
+            els.submitBtn.disabled = true;
+            return;
+          }
+          els.submitBtn.textContent = 'Publish Directly to TikTok';
+        } else {
+          els.submitBtn.textContent = 'Upload Draft to TikTok Inbox';
+        }
+        els.submitBtn.disabled = false;
+      }
+
+      function checkBackendHealth() {
+        callGas({ action: 'config', env: currentEnv })
+          .then(function (cfg) {
+            if (cfg && cfg.ok && !cfg.secretConfigured) {
+              els.backendNotice.classList.remove('hidden');
+              els.backendNotice.innerHTML = '<strong>Backend setup pending:</strong> Add <code>TIKTOK_' + (currentEnv === 'production' ? 'PROD' : 'SANDBOX') + '_SECRET</code> to Script Properties in OpenSquad Studio Apps Script backend before completing OAuth exchange.';
+            } else {
+              els.backendNotice.classList.add('hidden');
+            }
+            log('Backend config checked (' + currentEnv + '): secretConfigured=' + Boolean(cfg && cfg.secretConfigured));
+          })
+          .catch(function (err) {
+            els.backendNotice.classList.remove('hidden');
+            els.backendNotice.textContent = 'Apps Script Web App relay requires initial owner authorization in Script Editor (' + (err.message || err) + ').';
+            log('Backend config notice: ' + (err.message || err));
+          });
+      }
+
+      // Event Bindings
+      els.envSandboxBtn.addEventListener('click', function () {
+        if (currentEnv === 'sandbox') return;
+        saveSession(null);
+        currentEnv = 'sandbox';
+        renderEnvButtons();
+        applyCreatorCapabilities();
+        checkBackendHealth();
+        log('Switched environment to SANDBOX.');
+      });
+
+      els.envProdBtn.addEventListener('click', function () {
+        if (currentEnv === 'production') return;
+        saveSession(null);
+        currentEnv = 'production';
+        renderEnvButtons();
+        applyCreatorCapabilities();
+        checkBackendHealth();
+        log('Switched environment to PRODUCTION.');
+      });
+
+      els.connectBtn.addEventListener('click', function () {
+        const verifier = randomString(64);
+        const state = randomString(24);
+        computePkceChallenge(verifier).then(function (challenge) {
+          const pkcePayload = {
+            codeVerifier: verifier,
+            state: state,
+            env: currentEnv,
+            redirectUri: REDIRECT_URI,
+            createdAt: Date.now()
+          };
+          sessionStorage.setItem(PKCE_KEY, JSON.stringify(pkcePayload));
+          try { localStorage.setItem(PKCE_KEY, JSON.stringify(pkcePayload)); } catch (e) {}
+
+          const params = new URLSearchParams({
+            client_key: CLIENT_KEYS[currentEnv],
+            response_type: 'code',
+            scope: 'user.info.basic,video.upload,video.publish',
+            redirect_uri: REDIRECT_URI,
+            state: state,
+            code_challenge: challenge,
+            code_challenge_method: 'S256'
+          });
+          log('Redirecting to TikTok OAuth (' + currentEnv + ')...');
+          window.location.href = 'https://www.tiktok.com/v2/auth/authorize/?' + params.toString();
+        });
+      });
+
+      els.disconnectBtn.addEventListener('click', function () {
+        saveSession(null);
+        applyCreatorCapabilities();
+        log('Creator session cleared.');
+      });
+
+      els.refreshCreatorBtn.addEventListener('click', function () {
+        if (!session || !session.token) return;
+        log('Refreshing creator_info/query & user/info...');
+        callGas({ action: 'creator_info', accessToken: session.token.access_token })
+          .then(function (res) {
+            if (!res || !res.ok) {
+              log('Creator info refresh failed: ' + ((res && res.message) || 'Unknown error'));
+              return;
+            }
+            if (res.user) session.user = res.user;
+            if (res.creatorInfo) session.creatorInfo = res.creatorInfo;
+            saveSession(session);
+            applyCreatorCapabilities();
+            log('Creator info updated successfully.');
+          })
+          .catch(function (err) {
+            log('Error refreshing creator info: ' + err.message);
+          });
+      });
+
+      els.videoInput.addEventListener('change', function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        selectedFile = file;
+        const sizeMb = (file.size / (1024 * 1024)).toFixed(2);
+        els.fileLabel.textContent = file.name;
+        els.fileMeta.textContent = sizeMb + ' MB · ' + (file.type || 'video/mp4');
+
+        const objUrl = URL.createObjectURL(file);
+        els.videoPreview.src = objUrl;
+        els.videoPreview.classList.remove('hidden');
+        els.previewPlaceholder.classList.add('hidden');
+        els.videoPreview.onloadedmetadata = function () {
+          videoDurationSec = Math.round(els.videoPreview.duration || 0);
+          els.fileMeta.textContent = sizeMb + ' MB · ' + videoDurationSec + 's · ' + els.videoPreview.videoWidth + 'x' + els.videoPreview.videoHeight;
+        };
+        updateSubmitButtonState();
+        log('Loaded local video: ' + file.name + ' (' + sizeMb + ' MB)');
+      });
+
+      document.querySelectorAll('input[name="publishMode"]').forEach(function (radio) {
+        radio.addEventListener('change', updateSubmitButtonState);
+      });
+
+      els.captionInput.addEventListener('input', function () {
+        const v = els.captionInput.value || '';
+        els.captionCount.textContent = v.length + ' / 2200';
+        els.previewCaption.textContent = v.trim() || 'Your video caption appears here.';
+      });
+
+      els.privacySelect.addEventListener('change', updateSubmitButtonState);
+
+      els.commercialToggle.addEventListener('change', function () {
+        els.commercialOptions.classList.toggle('hidden', !els.commercialToggle.checked);
+        if (!els.commercialToggle.checked) {
+          els.brandOrganicCheck.checked = false;
+          els.brandContentCheck.checked = false;
+        }
+        populatePrivacyOptions();
+        updateSubmitButtonState();
+      });
+
+      els.brandOrganicCheck.addEventListener('change', updateSubmitButtonState);
+      els.brandContentCheck.addEventListener('change', function () {
+        populatePrivacyOptions();
+        updateSubmitButtonState();
+      });
+
+      els.clearLogBtn.addEventListener('click', function () {
+        els.activityLog.textContent = '';
+      });
+
+      function setProgress(label, pct) {
+        els.progressWrap.classList.remove('hidden');
+        els.progressLabel.textContent = label;
+        els.progressPct.textContent = pct + '%';
+        els.progressBar.style.width = pct + '%';
+      }
+
+      async function pollPublishStatus(publishId, accessToken) {
+        for (let attempt = 1; attempt <= 20; attempt++) {
+          await new Promise(function (r) { setTimeout(r, 2500); });
+          const st = await callGas({ action: 'publish_status', accessToken: accessToken, publishId: publishId });
+          if (st && st.ok && st.data) {
+            const status = st.data.status || 'PROCESSING_UPLOAD';
+            log('Status check #' + attempt + ': ' + status);
+            if (status === 'PUBLISH_COMPLETE' || status === 'SEND_TO_USER_INBOX') {
+              setProgress('Completed: ' + status, 100);
+              return;
+            }
+            if (status === 'FAILED') {
+              setProgress('Failed: ' + (st.data.fail_reason || 'Unknown reason'), 100);
+              return;
+            }
+          }
+        }
+      }
+
+      els.submitBtn.addEventListener('click', async function () {
+        if (!session || !session.token || !selectedFile) return;
+
+        const accessToken = session.token.access_token;
+        const mode = getMode();
+        const totalSize = selectedFile.size;
+        const DEFAULT_CHUNK = 5 * 1024 * 1024;
+        const chunkSize = totalSize <= DEFAULT_CHUNK ? totalSize : DEFAULT_CHUNK;
+        const totalChunkCount = totalSize <= chunkSize ? 1 : Math.floor(totalSize / chunkSize);
+
+        els.submitBtn.disabled = true;
+        setProgress('Initializing upload with TikTok API...', 8);
+        log('POST ' + (mode === 'direct' ? 'video/init (Direct Post)' : 'inbox/video/init (Draft)') + ' · size=' + totalSize + ', chunks=' + totalChunkCount);
+
+        try {
+          const initRes = await callGas({
+            action: 'init_publish',
+            accessToken: accessToken,
+            mode: mode,
+            videoSize: totalSize,
+            chunkSize: chunkSize,
+            totalChunkCount: totalChunkCount,
+            title: els.captionInput.value || '',
+            privacyLevel: els.privacySelect.value,
+            disableComment: !els.allowComment.checked,
+            disableDuet: !els.allowDuet.checked,
+            disableStitch: !els.allowStitch.checked,
+            brandOrganicToggle: els.commercialToggle.checked && els.brandOrganicCheck.checked,
+            brandContentToggle: els.commercialToggle.checked && els.brandContentCheck.checked
+          });
+
+          if (!initRes || !initRes.ok || !initRes.data || !initRes.data.upload_url) {
+            throw new Error((initRes && initRes.message) || 'Upload initialization failed');
+          }
+
+          const publishId = initRes.data.publish_id;
+          const uploadUrl = initRes.data.upload_url;
+          log('Upload initialized · publish_id=' + publishId);
+
+          for (let i = 0; i < totalChunkCount; i++) {
+            const start = i * chunkSize;
+            const isLast = i === totalChunkCount - 1;
+            const endExclusive = isLast ? totalSize : (i + 1) * chunkSize;
+            const endByte = endExclusive - 1;
+
+            setProgress('Uploading chunk ' + (i + 1) + ' of ' + totalChunkCount + '...', Math.round(15 + (i / totalChunkCount) * 70));
+            const sliceBuf = await selectedFile.slice(start, endExclusive).arrayBuffer();
+            const chunkBase64 = arrayBufferToBase64(sliceBuf);
+
+            const upRes = await callGas({
+              action: 'upload_chunk',
+              uploadUrl: uploadUrl,
+              chunkBase64: chunkBase64,
+              startByte: start,
+              endByte: endByte,
+              totalSize: totalSize,
+              mimeType: selectedFile.type || 'video/mp4'
+            });
+
+            if (!upRes || !upRes.ok) {
+              throw new Error('Chunk ' + (i + 1) + ' failed (status ' + (upRes && upRes.status) + '): ' + ((upRes && upRes.body) || ''));
+            }
+            log('Uploaded chunk ' + (i + 1) + '/' + totalChunkCount + ' (bytes ' + start + '-' + endByte + '/' + totalSize + ')');
+          }
+
+          setProgress('Upload finished. Polling TikTok processing status...', 90);
+          log('All chunks uploaded! Polling publish/status/fetch for ' + publishId + '...');
+          await pollPublishStatus(publishId, accessToken);
+        } catch (err) {
+          setProgress('Error: ' + err.message, 100);
+          log('ERROR: ' + err.message);
+        } finally {
+          updateSubmitButtonState();
+        }
+      });
+
+      // Boot
+      renderEnvButtons();
+      applyCreatorCapabilities();
+      checkBackendHealth();
+      if (urlParams.get('connected') === '1' && session && session.user) {
+        log('OAuth Login Kit completed for ' + (session.user.display_name || session.user.open_id) + ' (' + currentEnv + ').');
+      } else {
+        log('OpenSquad Studio ready (' + currentEnv + ').');
+      }
+    })();
+  </script>
+</body>
+</html>
