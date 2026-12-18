@@ -746,7 +746,12 @@
           });
 
           if (!initRes || !initRes.ok || !initRes.data || !initRes.data.upload_url) {
-            throw new Error((initRes && initRes.message) || 'Upload initialization failed');
+            const errCode = (initRes && initRes.error) ? initRes.error : 'INIT_ERROR';
+            const errMsg = (initRes && initRes.message) ? initRes.message : 'Upload initialization failed';
+            if (errCode === 'unaudited_client_can_only_post_to_private_accounts') {
+              throw new Error('[' + errCode + '] Direct Post for unaudited apps requires: (1) Privacy = "Only Me (Private)" AND (2) your connected TikTok account set to Private Account in TikTok Privacy settings. Alternatively, switch Delivery Mode to "Inbox Draft Upload (video.upload)".');
+            }
+            throw new Error('[' + errCode + '] ' + errMsg);
           }
 
           const publishId = initRes.data.publish_id;
@@ -803,3 +808,4 @@
   </script>
 </body>
 </html>
+
