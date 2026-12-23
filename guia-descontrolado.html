@@ -580,6 +580,19 @@ html, body { overflow-x: hidden; }
   }
 }
 
+
+
+/* ── RODAPÉ COMPACTO: NOME JUNTO DO SUBTÍTULO + LINHA ÚNICA NO A4 ── */
+.footer { gap: 14px !important; }
+.footer-brand { margin: 0 0 2px 0 !important; line-height: 1.12 !important; }
+.footer-sub { margin: 0 !important; line-height: 1.25 !important; font-size: 10.6px !important; white-space: nowrap !important; }
+.footer-right { flex-shrink: 0 !important; }
+.footer-url { display: inline-block; margin: 0 0 2px 0 !important; line-height: 1.2 !important; }
+.footer-series { margin: 0 !important; line-height: 1.25 !important; font-size: 9.8px !important; white-space: nowrap !important; }
+@media (max-width: 680px) {
+  .footer-sub, .footer-series { white-space: normal !important; }
+}
+
 </style>
 
   <!-- Microsoft Clarity -->
