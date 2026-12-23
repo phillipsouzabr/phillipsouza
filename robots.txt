@@ -3,7 +3,6 @@ Allow: /
 Disallow: /assinatura
 Disallow: /assets/guias/
 Disallow: /artigos/
-Disallow: /assets/guias/
 
 # AI Search & Answer Engines (GEO/AEO)
 User-agent: OAI-SearchBot

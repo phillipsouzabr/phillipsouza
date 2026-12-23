@@ -341,6 +341,28 @@
       font-size: .9rem;
     }
     .result-cta a:hover { text-decoration: underline; }
+    .result-cta a.result-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #D4AF37;
+      color: #0D0D1A;
+      font-weight: 700;
+      padding: .85rem 1.6rem;
+      border-radius: 8px;
+      text-decoration: none;
+      margin-top: .25rem;
+      min-height: 44px;
+      white-space: nowrap;
+      transition: background .2s ease;
+    }
+    .result-cta a.result-cta-btn:hover { background: #E5C158; text-decoration: none; }
+    .result-cta-divider {
+      border: none;
+      border-top: 1px solid rgba(255,255,255,.08);
+      margin: 1.5rem 0 1.15rem;
+    }
+    .result-cta a.result-cta-inline { display: inline; text-decoration: underline; }
 
     /* ── Score bars ─────────────────────────────────────── */
     .score-bars { margin-top: 1.5rem; }
@@ -472,7 +494,7 @@
     {
       "@type": "Quiz",
       "name": "Quiz de Perfil Comportamental Financeiro",
-      "description": "Avaliação gratuita de 4 minutos que mapeia como você pensa, decide e reage emocionalmente com dinheiro.",
+      "description": "Avaliação comportamental de 4 minutos que mapeia como você pensa, decide e reage emocionalmente com dinheiro.",
       "provider": {
         "@id": "https://phillipsouza.com/#person"
       },
@@ -531,7 +553,7 @@
     <div class="welcome">
       <div class="welcome-badge">
         <svg width="8" height="8" viewBox="0 0 8 8" fill="#D4AF37"><circle cx="4" cy="4" r="4"/></svg>
-        Diagnóstico Gratuito
+        Teste de Perfil Financeiro
       </div>
       <h1>Qual é o Seu <span>Perfil Financeiro</span>?</h1>
       <p>Descubra como você pensa e age com dinheiro — e o que isso revela sobre seus relacionamentos.</p>
@@ -540,7 +562,7 @@
         4 minutos · 10 perguntas · resultado imediato
       </div>
       <p style="font-size:.82rem;color:#6B7280;max-width:460px;margin:0 auto 2rem;">Não existe resposta certa ou errada — apenas a sua resposta honesta. Ao final, você receberá seu perfil financeiro dominante e um guia completo por e-mail.</p>
-      <button class="btn-gold" onclick="startQuiz()" style="max-width:320px;margin:0 auto;">Começar o Diagnóstico →</button>
+      <button class="btn-gold" onclick="startQuiz()" style="max-width:320px;margin:0 auto;">Descobrir Meu Perfil →</button>
     </div>
   </div>
 
@@ -691,7 +713,7 @@ var PERGUNTAS = [
     opcoes: [
       { perfil: 'P', texto: 'Sinto um aperto no estômago. Já começo a calcular de onde vai sair, o que vai ser cortado, como isso afeta minha reserva.' },
       { perfil: 'G', texto: 'Resolvo na hora — parcelo no cartão ou uso o que tiver. A vida não para, e me sentir bloqueado é pior do que a dívida.' },
-      { perfil: 'D', texto: 'Fico paralizado(a) por um tempo. Prefiro não pensar muito nisso agora e ver o que acontece.' },
+      { perfil: 'D', texto: 'Fico paralisado(a) por um tempo. Prefiro não pensar muito nisso agora e ver o que acontece.' },
       { perfil: 'C', texto: 'Me estresso muito. Quando estou assim, acabo gastando em outras coisas para aliviar — comida, delivery, uma compra pequena que "relaxa".' },
       { perfil: 'F', texto: 'Analiso as opções: parcela com juros vs. usar reserva vs. alternativa mais barata. Preciso da melhor decisão possível antes de agir.' }
     ]
@@ -968,8 +990,12 @@ function renderResult(resultado) {
     + '  <p>No guia que você recebeu por e-mail, você encontrará ' + p.guia + '.</p>'
     + '  <p style="margin-top:.75rem;">Se seu parceiro(a) ainda não preencheu, compartilhe este link:</p>'
     + '  <a href="https://phillipsouza.com/quizz-perfil-financeiro.html" onclick="copyLink(event)">📋 Copiar link do quiz</a>'
-    + '  <p style="margin-top:1.5rem;font-size:.82rem;color:#6B7280;">Quer dar o próximo passo com acompanhamento profissional?</p>'
-    + '  <a href="https://phillipsouza.com/#aplicar" style="margin-top:.5rem;">→ Aplicar para Sessão de Diagnóstico</a>'
+    + '  <hr class="result-cta-divider" />'
+    + '  <p style="font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#D4AF37;margin-bottom:.5rem;">Próximo passo</p>'
+    + '  <p style="color:#F0EDE8;font-weight:600;margin-bottom:.5rem;">Quer aplicar isso com acompanhamento?</p>'
+    + '  <p style="font-size:.84rem;color:#9CA3AF;margin-bottom:1.1rem;">A Sessão de Diagnóstico acontece mediante aplicação, para casais e profissionais com renda acima de R$&nbsp;10&nbsp;mil. Eu analiso cada aplicação antes de confirmar.</p>'
+    + '  <a href="https://phillipsouza.com/#aplicar" class="result-cta-btn">Preencher aplicação&nbsp;&rarr;</a>'
+    + '  <p style="margin-top:1.15rem;margin-bottom:0;font-size:.8rem;color:#9CA3AF;">Se a renda da casa hoje for até R$&nbsp;10&nbsp;mil e houver dívidas para organizar, o caminho indicado é a <a href="https://phillipsouza.com/calculadora-dividas" class="result-cta-inline">Calculadora de Dívidas (R$&nbsp;67)</a>.</p>'
     + '</div>';
 }
 
