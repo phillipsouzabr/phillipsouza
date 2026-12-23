@@ -98,7 +98,7 @@ body {
   color: #FFFFFF; line-height: 1.12; margin-bottom: 8px; letter-spacing: -0.5px;
 }
 .header-title em { color: var(--gold); font-style: normal; }
-.header-sub { font-size: 14px; font-weight: 300; color: rgba(255,255,255,0.42); letter-spacing: 0.2px; }
+.header-sub { font-size: 14px; font-weight: 300; color: rgba(255,255,255,0.74); letter-spacing: 0.2px; }
 .profile-badge {
   display: inline-flex; align-items: center; gap: 10px; margin-top: 20px;
   background: rgba(212,175,55,0.10); border: 1px solid rgba(212,175,55,0.25);
@@ -240,7 +240,7 @@ strong { font-weight: 600; color: var(--text-main); }
 .cta-box { background: var(--navy); border-radius: 8px; padding: 24px; margin-top: 30px; text-align: center; }
 .cta-label { font-family: 'Montserrat', sans-serif; font-size: 9.5px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
 .cta-title { font-family: 'Montserrat', sans-serif; font-size: 19px; font-weight: 900; color: #FFF; margin-bottom: 10px; }
-.cta-text { font-size: 13.5px; line-height: 1.75; color: rgba(255,255,255,0.48); margin-bottom: 16px; }
+.cta-text { font-size: 13.5px; line-height: 1.75; color: rgba(255,255,255,0.82); margin-bottom: 16px; }
 .cta-link { display: inline-block; background: linear-gradient(135deg, var(--gold) 0%, var(--gold-mid) 50%, var(--gold) 100%); background-size: 200% auto; color: var(--navy); font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; padding: 12px 26px; border-radius: 3px; text-decoration: none; }
 
 /* ── FOOTER ────────────────────────────────────────────────── */
@@ -295,6 +295,291 @@ strong { font-weight: 600; color: var(--text-main); }
   .footer { padding: 14px 16px; flex-direction: column; gap: 8px; text-align: center; }
   .footer-right { text-align: center; }
 }
+
+/* ── ATUALIZAÇÃO 2026: BARRA DE AÇÕES, PONTE E MOBILE-FIRST ── */
+html, body { overflow-x: hidden; }
+.money { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.action-bar {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(10,15,26,0.96); backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(212,175,55,0.28);
+  padding: 10px 16px;
+}
+.action-bar-inner {
+  max-width: 210mm; margin: 0 auto;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+}
+.action-links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ab-link {
+  color: #E5E7EB; text-decoration: none; font-size: 12px; font-weight: 500;
+  padding: 5px 9px; border-radius: 5px; border: 1px solid rgba(255,255,255,0.14);
+}
+.ab-link:hover, .ab-link.active { color: #0A0F1A; background: var(--gold); border-color: var(--gold); font-weight: 700; }
+.ab-print {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 38px; padding: 8px 16px; border: none; border-radius: 6px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-mid));
+  color: var(--navy); font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 800;
+  text-transform: uppercase; letter-spacing: .06em; cursor: pointer;
+}
+.potes-note {
+  margin-top: 10px; padding: 10px 14px; border-radius: 6px;
+  background: #FBF5DC; border: 1px solid rgba(212,175,55,0.35);
+  font-size: 12.5px; line-height: 1.55; color: #374151;
+}
+.bridge-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 22px 0 18px;
+}
+.bridge-card {
+  background: #F7F5F0; border: 1px solid var(--rule); border-top: 3px solid var(--gold);
+  border-radius: 8px; padding: 16px 18px; text-align: left;
+  page-break-inside: avoid; break-inside: avoid;
+}
+.bridge-card.calc { border-top-color: var(--navy); }
+.bridge-tag {
+  font-family: 'Montserrat', sans-serif; font-size: 9px; font-weight: 800;
+  letter-spacing: 1.8px; text-transform: uppercase; color: #9A770E; margin-bottom: 6px;
+}
+.bridge-card.calc .bridge-tag { color: var(--navy); }
+.bridge-title { font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 800; color: var(--text-main); margin-bottom: 6px; line-height: 1.3; }
+.bridge-desc { font-size: 12.5px; line-height: 1.55; color: var(--text-mid); margin-bottom: 10px; }
+.bridge-link { font-size: 12.5px; font-weight: 700; color: #0A0F1A; text-decoration: underline; }
+.bridge-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.bridge-pill {
+  font-size: 11px; font-weight: 600; color: var(--navy); background: #FFFFFF;
+  border: 1px solid #D1C9B8; border-radius: 999px; padding: 4px 10px; text-decoration: none;
+}
+.bridge-pill.acordo { background: var(--gold-pale); border-color: var(--gold); font-weight: 700; }
+.footer-legal-strip {
+  background: #060911; color: rgba(255,255,255,0.68);
+  padding: 10px calc(var(--mg) + 8px);
+  font-size: 9.5px; line-height: 1.5; text-align: center;
+  border-top: 1px solid rgba(212,175,55,0.18);
+}
+.footer-legal-strip a { color: var(--gold-mid); text-decoration: underline; }
+@media print {
+  .no-print { display: none !important; }
+  .bridge-grid, .bridge-card, .potes-note, .footer-legal-strip {
+    page-break-inside: avoid !important; break-inside: avoid !important;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+}
+@media (max-width: 680px) {
+  .action-bar-inner { flex-direction: column; align-items: stretch; }
+  .ab-print { width: 100%; min-height: 44px; }
+  .bridge-grid { grid-template-columns: 1fr; }
+}
+
+
+
+/* ── ATUALIZAÇÃO V2 2026: LEGIBILIDADE, CONTRASTE E ÚLTIMA PÁGINA UNIFORME ── */
+.body > p, .section > p, .final-message p { font-size: 14.5px !important; line-height: 1.72 !important; color: #262C36; }
+.header-sub { font-size: 15px !important; color: rgba(255,255,255,0.88) !important; }
+.lead { font-size: 15px !important; color: #1F2937 !important; }
+.klontz-text { font-size: 14px !important; line-height: 1.68 !important; color: rgba(255,255,255,0.88) !important; }
+.klontz-label { font-size: 11px !important; }
+.threat-title { font-size: 12px !important; }
+.threat-desc { font-size: 13px !important; }
+.attn-text { font-size: 13.8px !important; line-height: 1.64 !important; color: #1F2937 !important; }
+.radar-card-label { font-size: 10.5px !important; }
+.dialogue-conflict { font-size: 13.5px !important; color: #4B5563 !important; }
+.dc-role { font-size: 10.5px !important; }
+.dialogue-card p { font-size: 13.8px !important; line-height: 1.66 !important; color: #1F2937 !important; }
+.tool-question { font-size: 14.5px !important; }
+.cbs-title { font-size: 14px !important; }
+.cbs-desc { font-size: 13.8px !important; color: #1F2937 !important; }
+.pote-label { font-size: 10.5px !important; color: rgba(255,255,255,0.72) !important; }
+.pote-desc { font-size: 12.5px !important; line-height: 1.56 !important; color: rgba(255,255,255,0.86) !important; }
+.potes-note { font-size: 13.5px !important; color: #1F2937 !important; }
+.ps-text { font-size: 13.8px !important; line-height: 1.66 !important; color: rgba(255,255,255,0.88) !important; }
+.final-message { margin: 0 0 22px !important; }
+.final-message p { font-size: 14.2px !important; line-height: 1.68 !important; color: #1F2937 !important; }
+.final-message-label { font-size: 10.5px !important; color: #8A6B0A !important; }
+.bridge-tag { font-size: 10px !important; color: #8A6B0A !important; }
+.bridge-desc { font-size: 13.5px !important; color: #1F2937 !important; }
+.bridge-link { font-size: 13px !important; }
+.bridge-pill { font-size: 12px !important; }
+.cta-box { margin-top: 18px !important; }
+.cta-text { font-size: 14px !important; color: rgba(255,255,255,0.90) !important; }
+.cta-box p[style] { color: rgba(255,255,255,0.88) !important; font-size: 13px !important; }
+.footer-sub { font-size: 11.5px !important; color: rgba(255,255,255,0.88) !important; }
+.footer-series { font-size: 10.5px !important; color: rgba(255,255,255,0.82) !important; }
+.footer-legal-strip { font-size: 10.5px !important; color: rgba(255,255,255,0.82) !important; }
+
+/* Força o fechamento (Mensagem Final + Pontes + CTA) junto na última página em TODOS os 5 guias */
+.end-page {
+  page-break-before: always !important;
+  break-before: page !important;
+  page-break-inside: avoid !important;
+  break-inside: avoid !important;
+}
+.end-page .final-message {
+  padding: 14px 20px !important;
+  margin: 0 0 12px !important;
+}
+.end-page .final-message p {
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+  margin-bottom: 8px !important;
+}
+.end-page .final-separator {
+  margin: 8px 0 !important;
+}
+.end-page .bridge-grid {
+  margin: 10px 0 12px !important;
+  gap: 12px !important;
+}
+.end-page .bridge-card {
+  padding: 12px 14px !important;
+}
+.end-page .bridge-desc {
+  margin-bottom: 6px !important;
+  line-height: 1.42 !important;
+}
+.end-page .cta-box {
+  padding: 16px 20px !important;
+  margin-top: 0 !important;
+}
+.end-page .cta-title {
+  margin-bottom: 6px !important;
+  font-size: 17.5px !important;
+}
+.end-page .cta-text {
+  margin-bottom: 12px !important;
+  line-height: 1.5 !important;
+}
+.footer {
+  padding: 12px calc(var(--mg) + 8px) !important;
+}
+.footer-legal-strip {
+  padding: 7px calc(var(--mg) + 8px) !important;
+  line-height: 1.38 !important;
+}
+.body:has(.end-page) {
+  padding-bottom: 16px !important;
+}
+@media print {
+  @page { size: A4; margin: 10mm 0; }
+}
+
+
+/* ── CONTRASTE GARANTIDO V3 (FUNDOS ESCUROS E CLAROS) ── */
+.series-label, .klontz-label, .protocol-box-label, .cta-label, .footer-brand, .profile-badge-text { color: #D4AF37 !important; }
+.header-title, .klontz-title, .pote-name, .cta-title { color: #FFFFFF !important; }
+.header-title em { color: #D4AF37 !important; }
+.header-sub, .klontz-text, .ps-text, .cta-text, .footer-sub { color: rgba(255,255,255,0.90) !important; }
+.ps-text strong, .pote-desc strong { color: #F0CD58 !important; }
+.pote-label { color: rgba(255,255,255,0.78) !important; }
+.pote-desc { color: rgba(255,255,255,0.88) !important; }
+.pote-1 .pote-pct { color: #D4AF37 !important; }
+.pote-2 .pote-pct { color: #66BB6A !important; }
+.pote-3 .pote-pct { color: #B39DDB !important; }
+.footer-url { color: #F0CD58 !important; }
+.footer-series, .footer-legal-strip { color: rgba(255,255,255,0.84) !important; }
+.bridge-tag, .final-message-label, .tool-box-label, .threat-label { color: #8A6B0A !important; }
+.threat-label { color: #B91C1C !important; }
+.bridge-title, .final-for, .cbs-title, .dialogue-group-title, .threat-title { color: #0F172A !important; }
+.cbs-phrase { color: #8A6B0A !important; }
+
+
+
+/* ── ATUALIZAÇÃO V4 2026: ÚLTIMA PÁGINA ESPAÇOSA + RODAPÉ COLADO EMBAIXO ── */
+@page endpage { size: A4; margin: 10mm 0 0 0; }
+
+.final-sheet {
+  page: endpage;
+  page-break-before: always !important;
+  break-before: page !important;
+  page-break-inside: avoid !important;
+  break-inside: avoid !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+}
+.final-sheet-inner {
+  padding: 20px calc(var(--mg) + 8px) 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  flex: 1;
+  justify-content: space-evenly;
+}
+.final-sheet .final-message {
+  padding: 18px 22px !important;
+  margin: 0 !important;
+}
+.final-sheet .final-message p {
+  font-size: 13.4px !important;
+  line-height: 1.56 !important;
+  margin-bottom: 8px !important;
+}
+.final-sheet .final-message p:last-child {
+  margin-bottom: 0 !important;
+}
+.final-sheet .final-separator {
+  margin: 10px 0 !important;
+}
+.final-sheet .bridge-grid {
+  margin: 0 !important;
+  gap: 14px !important;
+}
+.final-sheet .bridge-card {
+  padding: 16px 18px !important;
+}
+.final-sheet .bridge-desc {
+  margin-bottom: 8px !important;
+  line-height: 1.48 !important;
+}
+.final-sheet .cta-box {
+  padding: 22px 24px !important;
+  margin: 0 !important;
+}
+.final-sheet .cta-title {
+  margin-bottom: 8px !important;
+  font-size: 18.5px !important;
+}
+.final-sheet .cta-text {
+  margin-bottom: 14px !important;
+  line-height: 1.55 !important;
+}
+.final-sheet-footer-group {
+  margin-top: auto;
+}
+.final-sheet .footer {
+  padding: 16px calc(var(--mg) + 8px) !important;
+}
+.final-sheet .footer-legal-strip {
+  padding: 9px calc(var(--mg) + 8px) 11px !important;
+  line-height: 1.44 !important;
+}
+.body {
+  padding-bottom: 12px !important;
+}
+@media print {
+  .final-sheet {
+    height: 286mm !important;
+    min-height: 286mm !important;
+    max-height: 286mm !important;
+    overflow: hidden;
+  }
+  .final-sheet-inner {
+    padding: 16px calc(var(--mg) + 8px) 18px !important;
+    gap: 18px !important;
+  }
+  .final-sheet .footer,
+  .final-sheet .footer-legal-strip {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+@media (max-width: 680px) {
+  .final-sheet-inner {
+    padding: 20px 16px !important;
+    gap: 20px !important;
+  }
+}
+
 </style>
 
   <!-- Microsoft Clarity -->
@@ -307,6 +592,16 @@ strong { font-weight: 600; color: var(--text-main); }
   </script>
 </head>
 <body>
+  <nav class="action-bar no-print" aria-label="Ações e navegação entre guias">
+    <div class="action-bar-inner">
+      <div class="action-links">
+        <a class="ab-link" href="guia-poupador.html">Poupador</a><a class="ab-link" href="guia-gastador.html">Gastador</a><a class="ab-link active" href="guia-desligado.html">Desligado</a><a class="ab-link" href="guia-descontrolado.html">Descontrolado</a><a class="ab-link" href="guia-financista.html">Financista</a>
+        <a class="ab-link" href="acordo-de-paz.html">Acordo de Paz</a>
+      </div>
+      <button type="button" class="ab-print" onclick="window.print()">Imprimir / Salvar PDF</button>
+    </div>
+  </nav>
+
 <article class="page">
     <header class="header">
     <div class="hring"></div>
@@ -444,7 +739,11 @@ strong { font-weight: 600; color: var(--text-main); }
       </div>
     </div>
 
-    <div class="final-message">
+    </div><!-- /.body -->
+
+  <section class="final-sheet">
+    <div class="final-sheet-inner">
+      <div class="final-message">
       <p class="final-message-label">✉ Mensagem Final</p>
       <p class="final-for">Ao Desligado:</p>
       <p>A sua omissão não é um ato de confiança — é um ato de abandono. Cada vez que você se retira da conversa financeira, você deixa quem você ama em uma ilha deserta de preocupação. Reivindique o seu lugar na mesa. Não porque você precisa ser um gênio dos números, mas porque o seu parceiro precisa da sua alma presente para saber que não está lutando sozinho.</p>
@@ -454,23 +753,59 @@ strong { font-weight: 600; color: var(--text-main); }
       <div class="final-separator"></div>
       <p style="font-size:14px;font-style:italic;font-weight:700;text-align:center;color:var(--text-main);margin:0">A prosperidade de um casal não é medida pelo que acumulam, mas pela coragem de olharem juntos para a verdade — por mais desconfortável que ela seja.</p>
     </div>
-          <div class="cta-box">
+
+      <div class="bridge-grid">
+        <div class="bridge-card">
+          <p class="bridge-tag">Continue a série</p>
+          <p class="bridge-title">Próximo episódio no YouTube</p>
+          <p class="bridge-desc">Ep. 5: Por que o salário nunca chega ao fim do mês? (O Descontrolado)</p>
+          <a class="bridge-link" href="https://www.youtube.com/watch?v=cQWYPVR3tkI">Assistir agora &rarr;</a><br>
+          <a class="bridge-link" href="https://www.youtube.com/playlist?list=PLJOzmVAV5EaY" style="display:inline-block;margin-top:6px;font-weight:600;">Ver playlist completa&nbsp;&rarr;</a>
+        </div>
+        <div class="bridge-card calc">
+          <p class="bridge-tag">Outros perfis e ferramenta</p>
+          <p class="bridge-title">Explore os demais guias da série</p>
+          <p class="bridge-desc">Identifique também o perfil do seu cônjuge e fechem o primeiro acordo de uma página.</p>
+          <div class="bridge-pills">
+            <a class="bridge-pill" href="https://phillipsouza.com/guia-poupador.html">Poupador</a>
+            <a class="bridge-pill" href="https://phillipsouza.com/guia-gastador.html">Gastador</a>
+            <a class="bridge-pill" href="https://phillipsouza.com/guia-descontrolado.html">Descontrolado</a>
+            <a class="bridge-pill" href="https://phillipsouza.com/guia-financista.html">Financista</a>
+            <a class="bridge-pill acordo" href="https://phillipsouza.com/acordo-de-paz.html">Acordo de Paz (1 pág.)</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-box">
         <p class="cta-label">Próximo Passo</p>
         <p class="cta-title">Quer aplicar isso com acompanhamento?</p>
-        <p class="cta-text">A Sessão de Diagnóstico é uma conversa de 30–40 minutos por videochamada, mediante aplicação, onde mapeamos o momento financeiro, o bloqueio predominante e se a mentoria individual ou de casal faz sentido.</p>
-        <a href="https://phillipsouza.com/#aplicar" class="cta-link">Solicitar Sessão de Diagnóstico →</a>
+        <p class="cta-text">A Sessão de Diagnóstico acontece mediante aplicação, para casais e profissionais com renda acima de <span class="money">R$&nbsp;10&nbsp;mil</span>. Eu analiso cada aplicação antes de confirmar.</p>
+        <a href="https://phillipsouza.com/#aplicar" class="cta-link">Preencher aplicação &rarr;</a>
+        <div style="margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.16);">
+          <p style="font-size:13px;line-height:1.6;color:rgba(255,255,255,0.88);margin:0;">
+            Se a renda da casa hoje for até <span class="money">R$&nbsp;10&nbsp;mil</span> e houver dívidas para organizar, o caminho indicado é a
+            <a href="https://phillipsouza.com/calculadora-dividas" style="color:#F0CD58;text-decoration:underline;font-weight:600;">Calculadora de Dívidas (<span class="money">R$&nbsp;67</span>)</a>.
+          </p>
+        </div>
       </div>
-  </div>
-    <footer class="footer">
-    <div>
-      <p class="footer-brand">Phillip Souza</p>
-      <p class="footer-sub">Psicoterapeuta Financeiro · Planejador Financeiro</p>
     </div>
+    <div class="final-sheet-footer-group">
+      <footer class="footer">
+    <div style="display:flex;align-items:center;gap:12px;"><svg class="ps-logo-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="36" height="36" aria-hidden="true" style="flex-shrink:0;display:block;border-radius:8px;"><defs><linearGradient id="bgBFtr" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0E1525"/><stop offset="55%" stop-color="#080B12"/><stop offset="100%" stop-color="#040508"/></linearGradient><linearGradient id="goldBFtr" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#F7E7AE"/><stop offset="48%" stop-color="#D4AF37"/><stop offset="100%" stop-color="#A17B1C"/></linearGradient></defs><rect width="512" height="512" rx="108" fill="url(#bgBFtr)"/><rect x="20" y="20" width="472" height="472" rx="92" fill="none" stroke="url(#goldBFtr)" stroke-width="5"/><path fill="#FFFFFF" d="M92 128 H186 C226 128 250 154 250 196 C250 238 226 264 186 264 H136 V366 H92 V128 Z M136 164 V228 H180 C200 228 212 216 212 196 C212 176 200 164 180 164 H136 Z"/><path fill="url(#goldBFtr)" d="M408 174 C394 142 368 124 334 124 C290 124 264 150 264 186 C264 222 290 240 330 250 L352 256 C374 262 384 272 384 290 C384 312 364 328 334 328 C306 328 286 314 278 292 L244 312 C258 348 292 368 336 368 C388 368 424 336 424 288 C424 248 398 228 352 216 L328 210 C308 205 302 196 302 184 C302 170 314 160 334 160 C352 160 366 170 374 188 Z"/><rect x="92" y="392" width="328" height="10" rx="5" fill="url(#goldBFtr)" fill-opacity="0.9"/></svg><div>
+      <p class="footer-brand">Phillip Souza</p>
+      <p class="footer-sub">Mentoria financeira para casais. Psicoterapia financeira sem ilusão.</p>
+    </div></div>
     <div class="footer-right">
       <a href="https://phillipsouza.com/" class="footer-url">phillipsouza.com</a>
-      <p class="footer-series">Guerra Fria Financeira · Guia do Desligado</p>
+      <p class="footer-series">Guerra Fria Financeira &middot; Guia do Desligado &middot; 2026</p>
     </div>
   </footer>
+  <div class="footer-legal-strip">
+    CNPJ 33.577.542/0001-80 &middot; <a href="https://phillipsouza.com/privacidade.html">Política de Privacidade</a> &middot; <a href="https://phillipsouza.com/termos.html">Termos de Uso</a><br>
+    Conteúdo de caráter exclusivamente educativo e informativo. Não constitui recomendação de investimento regulamentada pela CVM.
+  </div>
+    </div>
+  </section>
 </article>
 </body>
 </html>

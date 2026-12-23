@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZZ3QL2RJGM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-ZZ3QL2RJGM');
+  </script>
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "xmvs6zp648");
+  </script>
+
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <title>Rascunho do Acordo de Paz | Phillip Souza</title>
+  <meta name="description" content="Ferramenta prática de uma página imprimível para casais transformarem conflito financeiro em parceria." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<style>
+:root {
+  --gold: #D4AF37;
+  --gold-mid: #F0CD58;
+  --gold-deep: #8A6B0A;
+  --gold-pale: #FBF5DC;
+  --gold-border: rgba(212,175,55,0.34);
+  --navy: #0A0F1A;
+  --body-bg: #EEF0F4;
+  --card-bg: #FFFFFF;
+  --text-main: #0F172A;
+  --text-mid: #1F2937;
+  --text-light: #4B5563;
+  --rule: #DFD8C8;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { overflow-x: hidden; }
+body {
+  background: var(--body-bg);
+  font-family: 'Inter', Arial, sans-serif;
+  color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.32;
+}
+.money { white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* ── BARRA DE AÇÕES (APENAS TELA) ── */
+.action-bar {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(10,15,26,0.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(212,175,55,0.28);
+  padding: 10px 16px;
+}
+.action-bar-inner {
+  max-width: 210mm; margin: 0 auto;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+}
+.action-links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ab-link {
+  color: #E5E7EB; text-decoration: none; font-size: 12px; font-weight: 500;
+  padding: 5px 9px; border-radius: 5px; border: 1px solid rgba(255,255,255,0.16);
+}
+.ab-link:hover, .ab-link.active { color: #0A0F1A; background: var(--gold); border-color: var(--gold); font-weight: 700; }
+.ab-print {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 38px; padding: 8px 16px; border: none; border-radius: 6px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-mid));
+  color: var(--navy); font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 800;
+  text-transform: uppercase; letter-spacing: .05em; cursor: pointer;
+}
+
+/* ── FOLHA A4 EXATA (1 PÁGINA — ALTA LEGIBILIDADE) ── */
+.page {
+  width: 210mm;
+  min-height: 296mm;
+  margin: 18px auto 28px;
+  background: var(--card-bg);
+  box-shadow: 0 14px 48px rgba(0,0,0,0.18);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.page::before {
+  content: '';
+  position: absolute; top: 0; left: 0; bottom: 0; width: 4px;
+  background: linear-gradient(180deg, var(--gold), var(--gold-mid), var(--gold));
+  z-index: 2;
+}
+
+.header {
+  background: var(--navy);
+  color: #FFFFFF;
+  padding: 10px 11mm 9px 13mm;
+  display: flex; justify-content: space-between; align-items: center; gap: 14px;
+  border-bottom: 3px solid var(--gold);
+}
+.series-label {
+  font-family: 'Montserrat', sans-serif; font-size: 9px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 3px;
+}
+.header-title {
+  font-family: 'Montserrat', sans-serif; font-size: 24px; font-weight: 900;
+  line-height: 1.08; letter-spacing: -0.4px; color: #FFFFFF;
+}
+.header-title em { color: var(--gold); font-style: normal; }
+.header-sub { font-size: 11.5px; color: rgba(255,255,255,0.88); margin-top: 3px; }
+.header-badge {
+  flex-shrink: 0; text-align: right;
+  background: rgba(212,175,55,0.14); border: 1px solid rgba(212,175,55,0.42);
+  border-radius: 5px; padding: 7px 11px;
+}
+.hb-top { font-family: 'Montserrat', sans-serif; font-size: 9px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; color: var(--gold); }
+.hb-sub { font-size: 9.5px; color: rgba(255,255,255,0.90); margin-top: 2px; }
+
+.body {
+  padding: 8px 11mm 7px 13mm;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.lead {
+  font-size: 11px; line-height: 1.42; color: var(--text-mid); font-style: italic;
+  border-left: 3px solid var(--gold); padding: 2px 0 2px 10px;
+}
+
+.section { break-inside: avoid; page-break-inside: avoid; }
+.section-header {
+  display: flex; align-items: center; gap: 8px;
+  border-bottom: 1.5px solid var(--gold-border);
+  padding-bottom: 4px; margin-bottom: 6px;
+}
+.section-number {
+  width: 23px; height: 23px; flex-shrink: 0;
+  background: var(--navy); color: var(--gold);
+  font-family: 'Montserrat', sans-serif; font-size: 11.5px; font-weight: 800;
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+}
+.section-title {
+  font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 800; color: var(--text-main);
+}
+.section-title span { color: var(--gold-deep); }
+
+/* Seção I */
+.vision-box {
+  background: #FDFBF7; border: 1px solid var(--rule); border-top: 2.5px solid var(--gold);
+  border-radius: 6px; padding: 8px 12px 8px;
+}
+.q-label { font-size: 11px; font-weight: 700; color: var(--text-main); display: block; margin-bottom: 2px; line-height: 1.3; }
+.q-hint { font-size: 9.5px; color: var(--text-light); font-style: italic; display: block; margin-bottom: 2px; }
+.line { display: block; border-bottom: 1.2px solid #9CA3AF; height: 19px; margin-bottom: 2px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 5px; }
+.pride-box {
+  background: var(--gold-pale); border: 1px solid var(--gold-border);
+  border-radius: 5px; padding: 6px 10px 6px; margin-top: 6px;
+}
+
+/* Seção II */
+.rules-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.rule-card {
+  background: #F7F5F0; border: 1px solid var(--rule); border-radius: 6px;
+  padding: 7px 11px; break-inside: avoid;
+}
+.rule-card-full { grid-column: 1 / -1; }
+.rule-tag {
+  font-family: 'Montserrat', sans-serif; font-size: 9px; font-weight: 800;
+  letter-spacing: 1.2px; text-transform: uppercase; color: var(--gold-deep); margin-bottom: 3px;
+}
+.rule-card p { font-size: 10.8px; line-height: 1.48; color: var(--text-mid); }
+.fill-inline { display: inline-block; border-bottom: 1.2px solid #6B7280; height: 13px; vertical-align: baseline; margin: 0 2px; }
+.fi-sm { width: 38px; }
+.fi-md { width: 68px; }
+.fi-lg { width: 88px; }
+.commit-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 5px; }
+
+/* Seção III */
+.protocol-box {
+  background: #FDFBF7; border: 1px solid var(--rule); border-top: 2.5px solid var(--navy);
+  border-radius: 6px; padding: 9px 12px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 9px 14px;
+}
+.p-step { display: flex; gap: 8px; align-items: flex-start; }
+.ps-num {
+  width: 21px; height: 21px; flex-shrink: 0; border-radius: 50%;
+  background: var(--navy); color: var(--gold);
+  font-family: 'Montserrat', sans-serif; font-size: 10.5px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center; margin-top: 1px;
+}
+.ps-tag {
+  font-family: 'Montserrat', sans-serif; font-size: 9px; font-weight: 800;
+  text-transform: uppercase; letter-spacing: 0.9px; color: var(--gold-deep); margin-bottom: 2px;
+}
+.ps-text { font-size: 10.2px; line-height: 1.38; color: var(--text-mid); }
+
+/* Assinatura */
+.sig-box {
+  background: #F7F5F0; border: 1px solid var(--rule); border-radius: 6px;
+  padding: 7px 12px; break-inside: avoid;
+}
+.sig-grid { display: grid; grid-template-columns: 1fr 1fr 0.85fr; gap: 14px; margin-top: 3px; }
+.sig-line { display: block; border-bottom: 1.2px solid #6B7280; height: 22px; }
+.sig-sub { display: block; font-size: 9.2px; color: var(--text-light); margin-top: 3px; }
+
+/* Ponte / CTA */
+.bridge-box {
+  background: var(--navy); color: #FFFFFF; border-radius: 6px;
+  padding: 9px 13px;
+  display: grid; grid-template-columns: 1.3fr 1fr; gap: 14px; align-items: center;
+  border: 1px solid rgba(212,175,55,0.40);
+}
+.br-label {
+  font-family: 'Montserrat', sans-serif; font-size: 8.5px; font-weight: 800;
+  letter-spacing: 1.4px; text-transform: uppercase; color: var(--gold); margin-bottom: 3px;
+}
+.br-title { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 800; color: #FFFFFF; margin-bottom: 4px; line-height: 1.22; }
+.br-text { font-size: 9.8px; line-height: 1.4; color: rgba(255,255,255,0.90); margin-bottom: 7px; }
+.br-cta {
+  display: inline-block; background: linear-gradient(135deg, var(--gold), var(--gold-mid));
+  color: var(--navy); font-family: 'Montserrat', sans-serif; font-size: 9.5px; font-weight: 800;
+  text-transform: uppercase; letter-spacing: .06em; text-decoration: none;
+  padding: 6px 13px; border-radius: 4px;
+}
+.br-right {
+  border-left: 1px solid rgba(212,175,55,0.32); padding-left: 12px;
+  font-size: 9.5px; line-height: 1.5; color: rgba(255,255,255,0.90);
+}
+.br-right a { color: var(--gold-mid); text-decoration: underline; }
+.br-right strong { color: #FFFFFF; }
+
+/* Rodapé */
+.footer {
+  background: #060911; color: rgba(255,255,255,0.86);
+  padding: 8px 11mm 8px 13mm;
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  font-size: 8.8px; line-height: 1.38;
+}
+.f-brand { font-family: 'Montserrat', sans-serif; font-size: 11.5px; font-weight: 800; color: var(--gold); }
+.f-right { text-align: right; }
+.f-right a { color: var(--gold-mid); text-decoration: none; }
+.f-legal { color: rgba(255,255,255,0.72); font-size: 8px; margin-top: 2px; }
+
+/* ── PRINT A4 — EXATAMENTE 1 PÁGINA ── */
+@media print {
+  @page { size: A4 portrait; margin: 0; }
+  html, body { background: #FFFFFF; width: 210mm; height: 297mm; }
+  .no-print { display: none !important; }
+  .page {
+    width: 210mm; height: 296.5mm; min-height: 296.5mm;
+    margin: 0; box-shadow: none; page-break-after: avoid;
+  }
+  .header, .bridge-box, .footer, .section-number, .ps-num,
+  .vision-box, .pride-box, .rule-card, .protocol-box, .sig-box {
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+}
+
+/* ── MOBILE ── */
+@media (max-width: 720px) {
+  .action-bar-inner { flex-direction: column; align-items: stretch; }
+  .ab-print { width: 100%; min-height: 44px; }
+  .page { width: 100%; min-height: auto; margin: 0; box-shadow: none; }
+  .header { flex-direction: column; align-items: flex-start; padding: 18px 16px; }
+  .header-badge { text-align: left; }
+  .body { padding: 16px; gap: 16px; justify-content: flex-start; }
+  .grid-2, .rules-grid, .commit-row, .protocol-box, .sig-grid, .bridge-box { grid-template-columns: 1fr; }
+  .br-right { border-left: none; border-top: 1px solid rgba(212,175,55,0.32); padding-left: 0; padding-top: 10px; }
+  .footer { flex-direction: column; align-items: flex-start; padding: 12px 16px; }
+  .f-right { text-align: left; }
+  .line { height: 28px; }
+  .lead, .q-label, .rule-card p, .ps-text, .br-text, .br-right { font-size: 14px; line-height: 1.5; }
+}
+</style>
+</head>
+<body>
+
+  <nav class="action-bar no-print" aria-label="Ações e outros guias">
+    <div class="action-bar-inner">
+      <div class="action-links">
+        <a class="ab-link" href="guias/acordo-de-paz.html">Página do Guia</a>
+        <a class="ab-link" href="guia-poupador.html">Poupador</a>
+        <a class="ab-link" href="guia-gastador.html">Gastador</a>
+        <a class="ab-link" href="guia-desligado.html">Desligado</a>
+        <a class="ab-link" href="guia-descontrolado.html">Descontrolado</a>
+        <a class="ab-link" href="guia-financista.html">Financista</a>
+        <a class="ab-link active" href="acordo-de-paz.html">Acordo de Paz</a>
+      </div>
+      <button type="button" class="ab-print" onclick="window.print()">Imprimir / Salvar PDF (1 página)</button>
+    </div>
+  </nav>
+
+  <article class="page">
+    <header class="header">
+      <div>
+        <p class="series-label">Guerra Fria Financeira &middot; Folha Imprimível</p>
+        <h1 class="header-title">Rascunho do <em>Acordo de Paz</em></h1>
+        <p class="header-sub">Uma página prática para o primeiro alinhamento financeiro do casal</p>
+      </div>
+      <div class="header-badge">
+        <p class="hb-top">3 Pilares</p>
+        <p class="hb-sub">Diagnóstico &middot; Direção &middot; Desenvolvimento</p>
+      </div>
+    </header>
+
+    <main class="body">
+      <p class="lead">Não é um contrato rígido: é um rascunho. Preencham juntos, com calma, para construir o <strong>primeiro acordo</strong> da casa.</p>
+
+      <!-- SEÇÃO I -->
+      <section class="section">
+        <div class="section-header">
+          <div class="section-number">I</div>
+          <h2 class="section-title">Nossa <span>Visão</span> (Objetivo de Orgulho &middot; 12 meses)</h2>
+        </div>
+        <div class="vision-box">
+          <span class="q-label">Daqui a um ano, qual única conquista nos faria sentir orgulho do time que nos tornamos?</span>
+          <span class="q-hint">Foquem nos próximos 12 meses (ex.: viagem paga à vista ou quitar o cartão). Cheguem numa versão comum.</span>
+          <span class="line"></span>
+          <span class="line"></span>
+          <div class="grid-2">
+            <div>
+              <span class="q-label">Parceiro(a) 1 vê nisso: <span style="font-weight:400;color:#4B5563;">(segurança / proteção)</span></span>
+              <span class="line"></span>
+            </div>
+            <div>
+              <span class="q-label">Parceiro(a) 2 vê nisso: <span style="font-weight:400;color:#4B5563;">(prazer / liberdade)</span></span>
+              <span class="line"></span>
+            </div>
+          </div>
+          <div class="pride-box">
+            <span class="q-label">Em uma frase curta &mdash; <em>“Nós queremos...”</em></span>
+            <span class="line"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO II -->
+      <section class="section">
+        <div class="section-header">
+          <div class="section-number">II</div>
+          <h2 class="section-title">Nossas <span>Regras</span> (Os limites que libertam)</h2>
+        </div>
+        <div class="rules-grid">
+          <div class="rule-card">
+            <p class="rule-tag">Pote da Liberdade</p>
+            <p>Cada um tem <span class="fill-inline fi-lg"></span> por mês para gastar como quiser, sem justificativa ou permissão.</p>
+          </div>
+          <div class="rule-card">
+            <p class="rule-tag">Decisão Conjunta</p>
+            <p>Qualquer gasto fora do Pote acima de <span class="fill-inline fi-md"></span> exige conversa <strong>antes</strong> da compra.</p>
+          </div>
+          <div class="rule-card">
+            <p class="rule-tag">Ritual Semanal</p>
+            <p>Todo(a) <span class="fill-inline fi-md"></span>, às <span class="fill-inline fi-sm"></span>, temos 15 min de alinhamento fixo na agenda.</p>
+          </div>
+          <div class="rule-card">
+            <p class="rule-tag">O Inegociável</p>
+            <p>Destinamos <span class="fill-inline fi-sm"></span>% da renda ao Objetivo de Orgulho <strong>antes</strong> dos gastos variáveis.</p>
+          </div>
+          <div class="rule-card rule-card-full">
+            <p class="rule-tag">O Acordo do Perfil &mdash; Um gesto concreto de respeito mútuo</p>
+            <div class="commit-row">
+              <div>
+                <span class="q-label">Parceiro(a) 1 se compromete a:</span>
+                <span class="line"></span>
+              </div>
+              <div>
+                <span class="q-label">Parceiro(a) 2 se compromete a:</span>
+                <span class="line"></span>
+              </div>
+            </div>
+            <p style="font-size:9px;color:#4B5563;font-style:italic;margin-top:3px;">Ex.: “Não questionar compras dentro do Pote” / “Não usar a reserva sem avisar antes”.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO III -->
+      <section class="section">
+        <div class="section-header">
+          <div class="section-number">III</div>
+          <h2 class="section-title">Nosso <span>Protocolo</span> (Quando a guerra ameaçar voltar)</h2>
+        </div>
+        <div class="protocol-box">
+          <div class="p-step">
+            <div class="ps-num">0</div>
+            <div>
+              <p class="ps-tag">Palavra de Segurança</p>
+              <p class="ps-text">Quando um disser <span class="fill-inline fi-md"></span>, a briga para. Retomamos em <span class="fill-inline fi-sm"></span> h.</p>
+            </div>
+          </div>
+          <div class="p-step">
+            <div class="ps-num">1</div>
+            <div>
+              <p class="ps-tag">1ª Posição &mdash; Eu</p>
+              <p class="ps-text">Protejo o futuro do casal ou meu conforto imediato? O que meu perfil ativou?</p>
+            </div>
+          </div>
+          <div class="p-step">
+            <div class="ps-num">2</div>
+            <div>
+              <p class="ps-tag">2ª Posição &mdash; O Outro</p>
+              <p class="ps-text">No lugar do meu parceiro(a), o que eu sentiria e precisaria ouvir para confiar?</p>
+            </div>
+          </div>
+          <div class="p-step">
+            <div class="ps-num">3</div>
+            <div>
+              <p class="ps-tag">3ª Posição &mdash; O Sistema</p>
+              <p class="ps-text">O que o casal precisa agora que nenhum dos dois enxerga dentro da briga?</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ASSINATURA -->
+      <section class="sig-box">
+        <p class="rule-tag" style="margin-bottom:2px;">Assinatura do Tratado &mdash; Leiam em voz alta antes de assinar (revisão a cada 90 dias)</p>
+        <div class="sig-grid">
+          <div>
+            <span class="sig-line"></span>
+            <span class="sig-sub">Parceiro(a) 1 &middot; Perfil: _______________</span>
+          </div>
+          <div>
+            <span class="sig-line"></span>
+            <span class="sig-sub">Parceiro(a) 2 &middot; Perfil: _______________</span>
+          </div>
+          <div>
+            <span class="sig-line"></span>
+            <span class="sig-sub">Data &amp; próxima revisão</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- PONTE E CTAs -->
+      <section class="bridge-box">
+        <div>
+          <p class="br-label">Próximo Passo com Acompanhamento</p>
+          <p class="br-title">Quer aplicar esse acordo na vida real do casal?</p>
+          <p class="br-text">A Sessão de Diagnóstico acontece mediante aplicação, para casais e profissionais com renda acima de <span class="money">R$&nbsp;10&nbsp;mil</span>. Eu analiso cada aplicação antes de confirmar.</p>
+          <a class="br-cta" href="https://phillipsouza.com/#aplicar">Preencher aplicação &rarr;</a>
+        </div>
+        <div class="br-right">
+          <p><strong>Continue a série:</strong><br>
+            <a href="https://www.youtube.com/watch?v=1SODYBlsLbg">Ep. 1: os 4 padrões</a> &middot; <a href="https://www.youtube.com/playlist?list=PLJOzmVAV5EaY">Playlist completa</a></p>
+          <p style="margin-top:5px;"><strong>Renda até <span class="money">R$&nbsp;10&nbsp;mil</span> com dívidas?</strong><br>
+            <a href="https://phillipsouza.com/calculadora-dividas">Calculadora de Dívidas (<span class="money">R$&nbsp;67</span>)</a></p>
+          <p style="margin-top:5px;"><strong>Guias por perfil:</strong>
+            <a href="https://phillipsouza.com/guia-poupador.html">Poupador</a> &middot;
+            <a href="https://phillipsouza.com/guia-gastador.html">Gastador</a> &middot;
+            <a href="https://phillipsouza.com/guia-desligado.html">Desligado</a> &middot;
+            <a href="https://phillipsouza.com/guia-descontrolado.html">Descontrolado</a> &middot;
+            <a href="https://phillipsouza.com/guia-financista.html">Financista</a></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div style="display:flex;align-items:center;gap:10px;"><svg class="ps-logo-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="32" height="32" aria-hidden="true" style="flex-shrink:0;display:block;border-radius:7px;"><defs><linearGradient id="bgBAcordoFtr" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0E1525"/><stop offset="55%" stop-color="#080B12"/><stop offset="100%" stop-color="#040508"/></linearGradient><linearGradient id="goldBAcordoFtr" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#F7E7AE"/><stop offset="48%" stop-color="#D4AF37"/><stop offset="100%" stop-color="#A17B1C"/></linearGradient></defs><rect width="512" height="512" rx="108" fill="url(#bgBAcordoFtr)"/><rect x="20" y="20" width="472" height="472" rx="92" fill="none" stroke="url(#goldBAcordoFtr)" stroke-width="5"/><path fill="#FFFFFF" d="M92 128 H186 C226 128 250 154 250 196 C250 238 226 264 186 264 H136 V366 H92 V128 Z M136 164 V228 H180 C200 228 212 216 212 196 C212 176 200 164 180 164 H136 Z"/><path fill="url(#goldBAcordoFtr)" d="M408 174 C394 142 368 124 334 124 C290 124 264 150 264 186 C264 222 290 240 330 250 L352 256 C374 262 384 272 384 290 C384 312 364 328 334 328 C306 328 286 314 278 292 L244 312 C258 348 292 368 336 368 C388 368 424 336 424 288 C424 248 398 228 352 216 L328 210 C308 205 302 196 302 184 C302 170 314 160 334 160 C352 160 366 170 374 188 Z"/><rect x="92" y="392" width="328" height="10" rx="5" fill="url(#goldBAcordoFtr)" fill-opacity="0.9"/></svg><div>
+        <p class="f-brand">Phillip Souza</p>
+        <p>Mentoria financeira para casais. Psicoterapia financeira sem ilusão.</p>
+        <p class="f-legal">Conteúdo exclusivamente educativo e informativo. Não constitui recomendação de investimento regulamentada pela CVM.</p>
+      </div></div>
+      <div class="f-right">
+        <a href="https://phillipsouza.com/">phillipsouza.com</a> &middot; 2026<br>
+        CNPJ 33.577.542/0001-80<br>
+        <a href="https://phillipsouza.com/privacidade.html">Privacidade</a> &middot; <a href="https://phillipsouza.com/termos.html">Termos</a>
+      </div>
+    </footer>
+  </article>
+
+</body>
+</html>

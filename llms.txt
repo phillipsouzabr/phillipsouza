@@ -5,7 +5,7 @@
 ## Sobre
 - **Especialidade:** Mentoria Financeira para Casais e Individual (psicoterapia financeira e planejamento comportamental como método) e Palestras Corporativas (SIPAT, empresas, associações).
 - **Modelo:** Atuação independente e isenta de conflito de interesse (educação e planejamento puro; não comercializa produtos bancários no palco).
-- **Capacidade atual 1:1:** 12 de 15 vagas disponíveis · **Contato direto:** contato@phillipsouza.com
+- **Capacidade atual 1:1:** 11 de 15 vagas disponíveis · **Contato direto:** contato@phillipsouza.com
 
 ## Páginas Principais
 - [Home — Mentoria & Psicoterapia Financeira](https://phillipsouza.com/): Mentoria financeira online para casais e individual. Baseado em Belo Horizonte (MG), atendimento online para todo o Brasil.
@@ -23,6 +23,12 @@
 
 ## Outras Páginas Indexáveis
 - [estrategico-dividas.html](https://phillipsouza.com/estrategico-dividas.html) — Interativa / Quiz
+- [guias/acordo-de-paz.html](https://phillipsouza.com/guias/acordo-de-paz.html) — Captura / Triagem
+- [guias/descontrolado.html](https://phillipsouza.com/guias/descontrolado.html) — Captura / Triagem
+- [guias/desligado.html](https://phillipsouza.com/guias/desligado.html) — Captura / Triagem
+- [guias/financista.html](https://phillipsouza.com/guias/financista.html) — Captura / Triagem
+- [guias/gastador.html](https://phillipsouza.com/guias/gastador.html) — Captura / Triagem
+- [guias/poupador.html](https://phillipsouza.com/guias/poupador.html) — Captura / Triagem
 - [meusbloqueios.html](https://phillipsouza.com/meusbloqueios.html) — Interativa / Quiz
 - [tempo-dividas.html](https://phillipsouza.com/tempo-dividas.html) — Interativa / Quiz
 
@@ -31,4 +37,4 @@
 - [Política de Privacidade](https://phillipsouza.com/privacidade.html)
 - [Termos de Uso](https://phillipsouza.com/termos.html)
 
-_Atualizado automaticamente em 2026-12-09._
+_Atualizado automaticamente em 2026-12-22._
