@@ -1104,8 +1104,12 @@
       .pr-preview-scroll .pr-table-wrap { overflow-x: auto; }
     }
 
-    @page { size: A4 portrait; margin: 8mm 10mm; }
+    @page { size: A4 portrait; margin: 9mm 10mm; }
     @media print {
+      *, *::before, *::after {
+        backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+        filter: none !important; clip-path: none !important; box-shadow: none !important;
+      }
       html, body, body.modal-open {
         background: #FFFFFF !important; color: #000000 !important;
         position: static !important; top: auto !important; left: auto !important; right: auto !important;
@@ -1118,28 +1122,28 @@
       }
       #modal-print-preview, #modal-print-preview.active {
         display: block !important; position: static !important; inset: auto !important;
-        background: none !important; backdrop-filter: none !important; padding: 0 !important;
+        background: #FFFFFF !important; padding: 0 !important;
         overflow: visible !important; z-index: auto !important;
       }
       .pr-preview-shell {
         max-width: none !important; max-height: none !important; width: 100% !important;
-        border: none !important; border-radius: 0 !important; box-shadow: none !important;
+        border: none !important; border-radius: 0 !important;
         background: #FFFFFF !important; overflow: visible !important; display: block !important;
       }
       .pr-preview-scroll {
         padding: 0 !important; overflow: visible !important; background: #FFFFFF !important;
       }
       .print-report {
-        display: block !important; width: 100% !important; gap: 0 !important;
+        display: block !important; width: 100% !important; gap: 0 !important; background: #FFFFFF !important;
       }
       .pr-sheet {
-        width: 100% !important; min-height: 277mm !important; height: 277mm !important;
-        padding: 0 !important; margin: 0 !important; border-radius: 0 !important; box-shadow: none !important;
-        page-break-after: always; break-after: page; overflow: hidden;
+        width: 100% !important; min-height: 266mm !important; height: auto !important;
+        padding: 2px 2px 0 !important; margin: 0 !important; border-radius: 0 !important;
+        background: #FFFFFF !important; overflow: visible !important;
       }
-      .pr-sheet:last-child { page-break-after: auto; break-after: auto; }
-      .pr-sheet.pr-sheet-flow { height: auto !important; min-height: 277mm !important; overflow: visible; }
-      .pr-sheet.pr-sheet-flow .pr-table-wrap { overflow: visible !important; }
+      .pr-sheet + .pr-sheet { page-break-before: always; break-before: page; }
+      .pr-sheet .pr-table-wrap { overflow: visible !important; }
+      .pr-logo { background: #FFFFFF !important; padding-left: 1px; }
       .pr-kpis { grid-template-columns: repeat(4, 1fr) !important; }
       .pr-charts-2 { grid-template-columns: 1fr 1fr !important; }
     }
@@ -1908,7 +1912,7 @@
       }
 
       schedule.push({
-        month: m, date: dateBR, snowballPool: pool, flake: flake,
+        month: m, date: dateBR, snowballPool: round2(pool - rem), availablePool: pool, flake: flake,
         interestMonth: mInt, principalMonth: mPrin, totalBalanceAfter: mBal,
         paidOffNow: paidOffNow, totalPaySum: round2(totalPay.reduce(function(a, b){ return a + b; }, 0))
       });
@@ -3207,12 +3211,12 @@
             var sameMonthFreed = active.perCreditor
               .filter(function(x){ return !x.exceeds120 && x.monthsToPay === c.monthsToPay; })
               .reduce(function(a, x){ return a + x.minPayment; }, 0);
-            var hasExtraPartial = curSched && (nextSched.snowballPool > curSched.snowballPool + sameMonthFreed + 15);
+            var hasExtraPartial = curSched && ((nextSched.availablePool || nextSched.snowballPool) > (curSched.availablePool || curSched.snowballPool) + sameMonthFreed + 15);
             var tipPartial = hasExtraPartial ? ' <button type="button" class="tip-btn" style="width:18px;height:18px;font-size:.66rem;margin-left:3px;" data-tip="No mês ' + (c.monthsToPay + 1) + ' também entra a sobra de outra dívida com última parcela menor (veja os valores exatos no Calendário abaixo).">?</button>' : '';
             var prefix = quitBeforeTarget
               ? '↳ Acabou pela parcela · Mês ' + (c.monthsToPay + 1) + ': <span style="color:var(--ok);font-weight:700;">+ ' + freedTxt + '</span>'
               : '↳ Mês ' + (c.monthsToPay + 1) + ': <span style="color:var(--ok);font-weight:700;">+ ' + freedTxt + '</span> na Bola&#8209;de&#8209;Neve';
-            stepHtml = '<div class="timeline-step">' + prefix + ' → total <strong class="money">' + fmtMoney(nextSched.snowballPool, true) + '</strong> vai p/ <strong>' + esc(nextTarget.name) + '</strong> (' + nextTarget.attackRank + 'º Alvo).' + tipPartial + '</div>';
+            stepHtml = '<div class="timeline-step">' + prefix + ' → total <strong class="money">' + fmtMoney((nextSched.availablePool || nextSched.snowballPool), true) + '</strong> vai p/ <strong>' + esc(nextTarget.name) + '</strong> (' + nextTarget.attackRank + 'º Alvo).' + tipPartial + '</div>';
           } else {
             stepHtml = '<div class="timeline-step" style="color:var(--ok);font-weight:600;">✓ Última dívida! 100% livre em ' + c.payoffDate + '.</div>';
           }
@@ -3349,8 +3353,10 @@
       if (i < actLen) {
         barLabels.push(lbl);
         var fl = Number(ra.flake) || 0;
-        sSnowBase.push(Math.max(0, round2((Number(ra.snowballPool) || 0) - fl)));
-        sFlake.push(fl);
+        var applied = Number(ra.snowballPool) || 0;
+        var flApplied = Math.min(fl, applied);
+        sSnowBase.push(Math.max(0, round2(applied - flApplied)));
+        sFlake.push(flApplied);
         sInt.push(Number(ra.interestMonth) || 0);
         sPrin.push(Number(ra.principalMonth) || 0);
         barMilestones.push(ra.paidOffNow ? ra.paidOffNow : []);
@@ -3769,7 +3775,7 @@
   }
 
   async function injectNativeOoxmlCharts(zip, lineEndRow, barEndRow) {
-    var calSheet = "'Calendario Mensal'";
+    var calSheet = "'Calendário Mensal'";
     var catLine = calSheet + '!$B$2:$B$' + lineEndRow;
     var catBar = calSheet + '!$B$2:$B$' + barEndRow;
     var skipLine = Math.max(1, Math.round((lineEndRow - 1) / 10));
@@ -3831,7 +3837,7 @@
       '</Relationships>';
     zip.file('xl/drawings/_rels/drawing1.xml.rels', drawingRels);
 
-    // Localizar dinamicamente o XML da aba "Painel Visual e Graficos"
+    // Localizar dinamicamente o XML da aba "Painel Visual e Gráficos"
     var wbXml = await zip.file('xl/workbook.xml').async('string');
     if (wbXml.indexOf('<calcPr') > -1) {
       wbXml = wbXml.replace(/<calcPr([^>]*)\/>/, function(_, attrs){
@@ -3844,7 +3850,7 @@
     zip.file('xl/workbook.xml', wbXml);
 
     var wbRels = await zip.file('xl/_rels/workbook.xml.rels').async('string');
-    var sheetMatch = wbXml.match(/<sheet[^>]*name="Painel Visual e Graficos"[^>]*r:id="([^"]+)"/);
+    var sheetMatch = wbXml.match(/<sheet[^>]*name="Painel Visual e Gr[áa]ficos"[^>]*r:id="([^"]+)"/);
     var sheetPath = 'xl/worksheets/sheet1.xml';
     if (sheetMatch) {
       var relRe = new RegExp('<Relationship[^>]*Id="' + sheetMatch[1] + '"[^>]*Target="([^"]+)"');
@@ -3929,10 +3935,16 @@
     var R_TOT = 8 + N;
     var M_LAST = 9 + N;
 
-    var sDash = wb.addWorksheet('Painel Visual e Graficos', { views: [{ showGridLines: false }] });
+    function brDateToUtc(dStr) {
+      var m = String(dStr || '').match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+      if (!m) return null;
+      return new Date(Date.UTC(Number(m[3]), Number(m[2]) - 1, Number(m[1])));
+    }
+
+    var sDash = wb.addWorksheet('Painel Visual e Gráficos', { views: [{ showGridLines: false }] });
     var sCred = wb.addWorksheet('Meus Credores');
-    var sComp = wb.addWorksheet('Comparativo 6 Estrategias');
-    var sCal  = wb.addWorksheet('Calendario Mensal');
+    var sComp = wb.addWorksheet('Comparativo 6 Estratégias');
+    var sCal  = wb.addWorksheet('Calendário Mensal');
     var sEng  = wb.addWorksheet('Motor_Calculo', { state: 'hidden' });
 
     // ─── Aba 5 (oculta): Motor_Calculo ───
@@ -4082,9 +4094,9 @@
         }
 
         if (hasSnow) {
-          sEng.getCell(cPlL + rm).value = { formula: 'IF(' + cBalL + pv + '<=0,0,ROUND(MAX(0,N(\'Meus Credores\'!$B$4)-SUM(' + firstPL + rm + ':' + lastPL + rm + '))+N(\'Calendario Mensal\'!$C' + calRow + '),2))' };
+          sEng.getCell(cPlL + rm).value = { formula: 'IF(' + cBalL + pv + '<=0,0,ROUND(MAX(0,N(\'Meus Credores\'!$B$4)-SUM(' + firstPL + rm + ':' + lastPL + rm + '))+N(\'Calendário Mensal\'!$C' + calRow + '),2))' };
         } else {
-          sEng.getCell(cPlL + rm).value = { formula: 'IF(' + cBalL + pv + '<=0,0,ROUND(N(\'Calendario Mensal\'!$C' + calRow + '),2))' };
+          sEng.getCell(cPlL + rm).value = { formula: 'IF(' + cBalL + pv + '<=0,0,ROUND(N(\'Calendário Mensal\'!$C' + calRow + '),2))' };
         }
 
         var marcoParts = [];
@@ -4118,7 +4130,7 @@
     ];
     sCred.mergeCells('A1:L1');
     var hCred = sCred.getCell('A1');
-    hCred.value = 'MEUS CREDORES — EDITE AS CELULAS AMARELAS (TROQUE A ESTRATEGIA EM B5 PARA RECALCULAR TUDO AO VIVO)';
+    hCred.value = 'MEUS CREDORES — EDITE AS CÉLULAS AMARELAS (TROQUE A ESTRATÉGIA EM B5 PARA RECALCULAR TUDO AO VIVO)';
     hCred.font = { bold: true, size: 12, color: { argb: 'FFEFB810' } };
     hCred.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF0A0F1A' } };
     hCred.alignment = { horizontal: 'center', vertical: 'middle' };
@@ -4149,7 +4161,7 @@
     sCred.getCell('B4').protection = { locked: false };
     sCred.getCell('C4').protection = { locked: false };
 
-    sCred.getCell('A5').value = 'Estrategia:';
+    sCred.getCell('A5').value = 'Estratégia:';
     sCred.getCell('B5').value = activeLabel;
     sCred.getCell('B5').alignment = { horizontal: 'center', vertical: 'middle', wrapText: true };
     sCred.getCell('B5').fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFFFBEB' } };
@@ -4170,12 +4182,20 @@
     sCred.getCell('B6').border = thinBorder;
     sCred.getCell('C6').border = thinBorder;
 
+    // Valores cacheados para visualizadores que não executam fórmulas
+    var actOver = activeRes.anyExceeds || activeRes.maxMonths > H;
+    var pasOver = passiveRes.anyExceeds || passiveRes.maxMonths > H;
+    var actSavVal = (!actOver && !pasOver) ? Math.max(0, round2(passiveRes.totalInterest - activeRes.totalInterest)) : 0;
+    var actIntCache = actOver ? ('> ' + H + 'm') : activeRes.totalInterest;
+    var actTermCache = actOver ? ('> ' + H) : activeRes.maxMonths;
+    var actDateCache = brDateToUtc(activeRes.debtFreeDate) || activeRes.debtFreeDate;
+
     // Mini-KPIs vivos ao lado de B3:B5
     var miniKpis = [
-      { r1: 'E3:F3', r2: 'E4:F5', lbl: 'TOTAL DE JUROS', f: "='Painel Visual e Graficos'!B6", fmt: '"R$" #,##0.00', bg: 'FFFEE2E2', fg: 'FF991B1B' },
-      { r1: 'G3:H3', r2: 'G4:H5', lbl: 'ECONOMIA VS SEM METODO', f: "='Painel Visual e Graficos'!C6", fmt: '"R$" #,##0.00', bg: 'FFDCFCE7', fg: 'FF166534' },
-      { r1: 'I3:J3', r2: 'I4:J5', lbl: 'PRAZO TOTAL', f: "='Painel Visual e Graficos'!D6", fmt: '@', bg: 'FFFEF9C3', fg: 'FF854D0E' },
-      { r1: 'K3:L3', r2: 'K4:L5', lbl: 'DATA LIVRE DE DIVIDAS', f: "='Painel Visual e Graficos'!E6", fmt: 'dd/mm/yyyy', bg: 'FFE0F2FE', fg: 'FF075985' }
+      { r1: 'E3:F3', r2: 'E4:F5', lbl: 'TOTAL DE JUROS', f: "='Painel Visual e Gráficos'!B6", res: actIntCache, fmt: '"R$" #,##0.00', bg: 'FFFEE2E2', fg: 'FF991B1B' },
+      { r1: 'G3:H3', r2: 'G4:H5', lbl: 'ECONOMIA VS. SEM MÉTODO', f: "='Painel Visual e Gráficos'!C6", res: actSavVal, fmt: '"R$" #,##0.00', bg: 'FFDCFCE7', fg: 'FF166534' },
+      { r1: 'I3:J3', r2: 'I4:J5', lbl: 'PRAZO TOTAL', f: "='Painel Visual e Gráficos'!D6", res: actOver ? ('> ' + H) : (activeRes.maxMonths + ' meses'), fmt: '@', bg: 'FFFEF9C3', fg: 'FF854D0E' },
+      { r1: 'K3:L3', r2: 'K4:L5', lbl: 'DATA LIVRE DE DÍVIDAS', f: "='Painel Visual e Gráficos'!E6", res: actDateCache, fmt: 'dd/mm/yyyy', bg: 'FFE0F2FE', fg: 'FF075985' }
     ];
     miniKpis.forEach(function(mk){
       sCred.mergeCells(mk.r1);
@@ -4187,7 +4207,7 @@
       lc.alignment = { horizontal: 'center', vertical: 'middle' };
       lc.border = thinBorder;
       var vc = sCred.getCell(mk.r2.split(':')[0]);
-      vc.value = { formula: mk.f.replace(/^=/, '') };
+      vc.value = { formula: mk.f.replace(/^=/, ''), result: mk.res };
       if (mk.fmt !== '@') vc.numFmt = mk.fmt;
       vc.font = { size: 13, bold: true, color: { argb: mk.fg } };
       vc.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: mk.bg } };
@@ -4195,7 +4215,7 @@
       vc.border = { bottom: { style: 'medium', color: { argb: mk.fg } }, left: thinBorder.left, right: thinBorder.right };
     });
 
-    var credHeaders = ['Credor', 'Sistema', 'Saldo Hoje', 'Taxa Mensal', 'Taxa Anual (Auto)', 'Parcela 1º Mes', 'Ordem Manual', 'Juros 1º Mes', 'Ordem Ataque', 'Juros Totais', 'Prazo (Meses)', 'Quitada em'];
+    var credHeaders = ['Credor', 'Sistema', 'Saldo Hoje', 'Taxa Mensal', 'Taxa Anual (Auto)', 'Parcela 1º Mês', 'Ordem Manual', 'Juros 1º Mês', 'Ordem Ataque', 'Juros Totais', 'Prazo (Meses)', 'Quitada em'];
     var hr = sCred.getRow(7);
     hr.values = credHeaders;
     hr.height = 28;
@@ -4235,7 +4255,7 @@
       row.getCell(10).numFmt = '"R$" #,##0.00';
       row.getCell(11).value = { formula: 'Motor_Calculo!AB' + mr, result: origInfo ? (cOver ? '> ' + H : origInfo.monthsToPay) : 0 };
       row.getCell(11).alignment = { horizontal: 'center', vertical: 'middle' };
-      row.getCell(12).value = { formula: 'Motor_Calculo!AC' + mr };
+      row.getCell(12).value = { formula: 'Motor_Calculo!AC' + mr, result: origInfo ? (brDateToUtc(origInfo.payoffDate) || origInfo.payoffDate) : '-' };
       row.getCell(12).numFmt = 'dd/mm/yyyy';
       row.getCell(12).alignment = { horizontal: 'center', vertical: 'middle' };
 
@@ -4246,17 +4266,19 @@
       });
     });
 
+    var totBalVal = round2(activeCreds.reduce(function(a, c){ return a + (Number(c.balance) || 0); }, 0));
+    var totOiVal = round2(activeCreds.reduce(function(a, c){ return a + onlyInterest(Number(c.balance) || 0, Number(c.monthlyRate) || 0); }, 0));
     var totRow = sCred.getRow(R_TOT);
     totRow.getCell(1).value = 'TOTAIS';
-    totRow.getCell(3).value = { formula: 'SUM(C8:C' + R_LAST + ')' };
+    totRow.getCell(3).value = { formula: 'SUM(C8:C' + R_LAST + ')', result: totBalVal };
     totRow.getCell(3).numFmt = '"R$" #,##0.00';
-    totRow.getCell(6).value = { formula: 'SUM(F8:F' + R_LAST + ')' };
+    totRow.getCell(6).value = { formula: 'SUM(F8:F' + R_LAST + ')', result: round2(totMinVal) };
     totRow.getCell(6).numFmt = '"R$" #,##0.00';
-    totRow.getCell(8).value = { formula: 'SUM(H8:H' + R_LAST + ')' };
+    totRow.getCell(8).value = { formula: 'SUM(H8:H' + R_LAST + ')', result: totOiVal };
     totRow.getCell(8).numFmt = '"R$" #,##0.00';
-    totRow.getCell(10).value = { formula: 'IF(COUNTIF(J8:J' + R_LAST + ',"> ' + H + 'm")>0,"> ' + H + 'm",SUM(J8:J' + R_LAST + '))' };
+    totRow.getCell(10).value = { formula: 'IF(COUNTIF(J8:J' + R_LAST + ',"> ' + H + 'm")>0,"> ' + H + 'm",SUM(J8:J' + R_LAST + '))', result: actIntCache };
     totRow.getCell(10).numFmt = '"R$" #,##0.00';
-    totRow.getCell(11).value = { formula: 'IF(COUNTIF(K8:K' + R_LAST + ',"> ' + H + '")>0,"> ' + H + '",MAX(K8:K' + R_LAST + '))' };
+    totRow.getCell(11).value = { formula: 'IF(COUNTIF(K8:K' + R_LAST + ',"> ' + H + '")>0,"> ' + H + '",MAX(K8:K' + R_LAST + '))', result: actTermCache };
     totRow.getCell(11).alignment = { horizontal: 'center', vertical: 'middle' };
     for (var tc = 1; tc <= 12; tc++) {
       totRow.getCell(tc).font = { bold: true };
@@ -4267,7 +4289,7 @@
     // ─── Aba 3: Comparativo 6 Estratégias (100% Fórmulas) ───
     sComp.columns = [{ width: 42 }, { width: 18 }, { width: 22 }, { width: 13 }, { width: 16 }, { width: 14 }];
     var ch = sComp.getRow(1);
-    ch.values = ['Estrategia', 'Juros Totais', 'Economia vs Sem Metodo', 'Meses', 'Livre em', 'Status'];
+    ch.values = ['Estratégia', 'Juros Totais', 'Economia vs. Sem Método', 'Meses', 'Livre em', 'Status'];
     ch.height = 26;
     ch.eachCell(function(cell){
       cell.font = { bold: true, color: { argb: 'FFFFFFFF' } };
@@ -4292,7 +4314,7 @@
       row.getCell(3).numFmt = '"R$" #,##0.00';
       row.getCell(4).value = { formula: 'Motor_Calculo!' + colLetter(bmObj.cAm) + '23', result: rOver ? '> ' + H : rRes.maxMonths };
       row.getCell(4).alignment = { horizontal: 'center', vertical: 'middle' };
-      row.getCell(5).value = { formula: 'Motor_Calculo!' + colLetter(bmObj.cDt) + '23' };
+      row.getCell(5).value = { formula: 'Motor_Calculo!' + colLetter(bmObj.cDt) + '23', result: brDateToUtc(rRes.debtFreeDate) || rRes.debtFreeDate };
       row.getCell(5).numFmt = 'dd/mm/yyyy';
       row.getCell(5).alignment = { horizontal: 'center', vertical: 'middle' };
       row.getCell(6).value = { formula: 'IF(A' + rowNum + '=\'Meus Credores\'!$B$5,"★ ATIVA","")', result: k === activeKey ? '★ ATIVA' : '' };
@@ -4304,10 +4326,10 @@
       rules: [{ type: 'expression', formulae: ['$A2=\'Meus Credores\'!$B$5'], style: { fill: { type: 'pattern', pattern: 'solid', bgColor: { argb: 'FFFEF9C3' } }, font: { bold: true } } }]
     });
 
-    // ─── Aba 4: Calendario Mensal (1..H meses 100% Fórmulas + Floco Extra editável) ───
+    // ─── Aba 4: Calendário Mensal (1..H meses 100% Fórmulas + Floco Extra editável) ───
     sCal.columns = [{ width: 9 }, { width: 14 }, { width: 16 }, { width: 16 }, { width: 16 }, { width: 16 }, { width: 18 }, { width: 18 }, { width: 32 }];
     var calH = sCal.getRow(1);
-    calH.values = ['Mes', 'Data', 'Floco Extra', 'Bola-de-Neve', 'Juros', 'Amortizacao', 'Saldo Estrategia', 'Saldo So Minimos', 'Marco'];
+    calH.values = ['Mês', 'Data', 'Floco Extra', 'Bola-de-Neve', 'Juros', 'Amortização', 'Saldo Estratégia', 'Saldo Só Mínimos', 'Marco'];
     calH.height = 26;
     calH.eachCell(function(cell){
       cell.font = { bold: true, color: { argb: 'FFFFFFFF' } };
@@ -4321,31 +4343,35 @@
       var cr = m2 + 1;
       var srEng = 27 + m2;
       var flk = Number((st.extraFlakes && st.extraFlakes[String(m2)]) || 0);
+      var actRowObj = activeRes.schedule[m2 - 1];
+      var pasRowObj = passiveRes.schedule[m2 - 1];
+      var dtCached = new Date(Date.UTC(balDateObj.getUTCFullYear(), balDateObj.getUTCMonth() + m2, 1));
+      var mkCached = actRowObj && actRowObj.paidOffNow && actRowObj.paidOffNow.length ? ('Quitou: ' + actRowObj.paidOffNow.join('  ')) : '';
       var rowC = sCal.getRow(cr);
       rowC.getCell(1).value = m2;
       rowC.getCell(1).alignment = { horizontal: 'center', vertical: 'middle' };
-      rowC.getCell(2).value = { formula: 'DATE(YEAR(\'Meus Credores\'!$B$3),MONTH(\'Meus Credores\'!$B$3)+A' + cr + ',1)' };
+      rowC.getCell(2).value = { formula: 'DATE(YEAR(\'Meus Credores\'!$B$3),MONTH(\'Meus Credores\'!$B$3)+A' + cr + ',1)', result: dtCached };
       rowC.getCell(2).numFmt = 'dd/mm/yyyy';
       rowC.getCell(2).alignment = { horizontal: 'center', vertical: 'middle' };
       rowC.getCell(3).value = flk;
       rowC.getCell(3).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFFFBEB' } };
       rowC.getCell(3).protection = { locked: false };
-      rowC.getCell(4).value = { formula: 'CHOOSE(Motor_Calculo!$B$2,' + blockMeta.map(function(b){ return 'Motor_Calculo!' + colLetter(b.cPl) + srEng; }).join(',') + ')' };
-      rowC.getCell(5).value = { formula: 'CHOOSE(Motor_Calculo!$B$2,' + blockMeta.map(function(b){ return 'Motor_Calculo!' + colLetter(b.cInt) + srEng; }).join(',') + ')' };
-      rowC.getCell(6).value = { formula: 'CHOOSE(Motor_Calculo!$B$2,' + blockMeta.map(function(b){ return 'Motor_Calculo!' + colLetter(b.cAm) + srEng; }).join(',') + ')' };
-      rowC.getCell(7).value = { formula: 'CHOOSE(Motor_Calculo!$B$2,' + blockMeta.map(function(b){ return 'Motor_Calculo!' + colLetter(b.cBal) + srEng; }).join(',') + ')' };
-      rowC.getCell(8).value = { formula: 'Motor_Calculo!' + colLetter(passiveBM.cBal) + srEng };
-      rowC.getCell(9).value = { formula: 'CHOOSE(Motor_Calculo!$B$2,' + blockMeta.map(function(b){ return 'Motor_Calculo!' + colLetter(b.cMk) + srEng; }).join(',') + ')' };
+      rowC.getCell(4).value = { formula: 'CHOOSE(Motor_Calculo!$B$2,' + blockMeta.map(function(b){ return 'SUM(Motor_Calculo!' + colLetter(b.cE(1)) + srEng + ':' + colLetter(b.cE(N)) + srEng + ')'; }).join(',') + ')', result: actRowObj ? actRowObj.snowballPool : 0 };
+      rowC.getCell(5).value = { formula: 'CHOOSE(Motor_Calculo!$B$2,' + blockMeta.map(function(b){ return 'Motor_Calculo!' + colLetter(b.cInt) + srEng; }).join(',') + ')', result: actRowObj ? actRowObj.interestMonth : 0 };
+      rowC.getCell(6).value = { formula: 'CHOOSE(Motor_Calculo!$B$2,' + blockMeta.map(function(b){ return 'Motor_Calculo!' + colLetter(b.cAm) + srEng; }).join(',') + ')', result: actRowObj ? actRowObj.principalMonth : 0 };
+      rowC.getCell(7).value = { formula: 'CHOOSE(Motor_Calculo!$B$2,' + blockMeta.map(function(b){ return 'Motor_Calculo!' + colLetter(b.cBal) + srEng; }).join(',') + ')', result: actRowObj ? actRowObj.totalBalanceAfter : 0 };
+      rowC.getCell(8).value = { formula: 'Motor_Calculo!' + colLetter(passiveBM.cBal) + srEng, result: pasRowObj ? pasRowObj.totalBalanceAfter : 0 };
+      rowC.getCell(9).value = { formula: 'CHOOSE(Motor_Calculo!$B$2,' + blockMeta.map(function(b){ return 'Motor_Calculo!' + colLetter(b.cMk) + srEng; }).join(',') + ')', result: mkCached };
 
       for (var cIdx = 3; cIdx <= 8; cIdx++) rowC.getCell(cIdx).numFmt = '"R$" #,##0.00';
       for (var bc2 = 1; bc2 <= 9; bc2++) rowC.getCell(bc2).border = thinBorder;
     }
 
-    // ─── Aba 1: Painel Visual e Graficos (100% Fórmulas + 3 Gráficos Nativos OOXML) ───
+    // ─── Aba 1: Painel Visual e Gráficos (100% Fórmulas + 3 Gráficos Nativos OOXML) ───
     sDash.columns = [{ width: 3 }, { width: 27 }, { width: 27 }, { width: 27 }, { width: 27 }, { width: 3 }];
     sDash.mergeCells('B2:E2');
     var tCell = sDash.getCell('B2');
-    tCell.value = 'PHILLIP SOUZA  |  PLANO ESTRATEGICO DE QUITACAO DE DIVIDAS';
+    tCell.value = 'PHILLIP SOUZA  |  PLANO ESTRATÉGICO DE QUITAÇÃO DE DÍVIDAS';
     tCell.font = { name: 'Calibri', size: 16, bold: true, color: { argb: 'FFEFB810' } };
     tCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF0A0F1A' } };
     tCell.alignment = { horizontal: 'center', vertical: 'middle' };
@@ -4353,7 +4379,7 @@
 
     sDash.mergeCells('B3:D3');
     var subCell = sDash.getCell('B3');
-    subCell.value = { formula: '"Estratégia Ativa: " & \'Meus Credores\'!B5' };
+    subCell.value = { formula: '"Estratégia Ativa: " & \'Meus Credores\'!B5', result: 'Estratégia Ativa: ' + activeLabel };
     subCell.font = { name: 'Calibri', size: 11, italic: true, color: { argb: 'FFFFFFFF' } };
     subCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF0F181C' } };
     subCell.alignment = { horizontal: 'center', vertical: 'middle' };
@@ -4366,10 +4392,10 @@
     sDash.getRow(3).height = 24;
 
     var dashKpis = [
-      { col: 'B', label: 'TOTAL DE JUROS', f: 'INDEX(\'Comparativo 6 Estrategias\'!B2:B7,Motor_Calculo!$B$2)', fmt: '"R$" #,##0.00', bg: 'FFFEE2E2', fg: 'FF991B1B' },
-      { col: 'C', label: 'ECONOMIA VS SEM METODO', f: 'INDEX(\'Comparativo 6 Estrategias\'!C2:C7,Motor_Calculo!$B$2)', fmt: '"R$" #,##0.00', bg: 'FFDCFCE7', fg: 'FF166534' },
-      { col: 'D', label: 'PRAZO TOTAL', f: 'IF(ISNUMBER(INDEX(\'Comparativo 6 Estrategias\'!D2:D7,Motor_Calculo!$B$2)),INDEX(\'Comparativo 6 Estrategias\'!D2:D7,Motor_Calculo!$B$2)&" meses",INDEX(\'Comparativo 6 Estrategias\'!D2:D7,Motor_Calculo!$B$2))', fmt: '@', bg: 'FFFEF9C3', fg: 'FF854D0E' },
-      { col: 'E', label: 'DATA LIVRE DE DIVIDAS', f: 'INDEX(\'Comparativo 6 Estrategias\'!E2:E7,Motor_Calculo!$B$2)', fmt: 'dd/mm/yyyy', bg: 'FFE0F2FE', fg: 'FF075985' }
+      { col: 'B', label: 'TOTAL DE JUROS', f: 'INDEX(\'Comparativo 6 Estratégias\'!B2:B7,Motor_Calculo!$B$2)', res: actIntCache, fmt: '"R$" #,##0.00', bg: 'FFFEE2E2', fg: 'FF991B1B' },
+      { col: 'C', label: 'ECONOMIA VS. SEM MÉTODO', f: 'INDEX(\'Comparativo 6 Estratégias\'!C2:C7,Motor_Calculo!$B$2)', res: actSavVal, fmt: '"R$" #,##0.00', bg: 'FFDCFCE7', fg: 'FF166534' },
+      { col: 'D', label: 'PRAZO TOTAL', f: 'IF(ISNUMBER(INDEX(\'Comparativo 6 Estratégias\'!D2:D7,Motor_Calculo!$B$2)),INDEX(\'Comparativo 6 Estratégias\'!D2:D7,Motor_Calculo!$B$2)&" meses",INDEX(\'Comparativo 6 Estratégias\'!D2:D7,Motor_Calculo!$B$2))', res: actOver ? ('> ' + H) : (activeRes.maxMonths + ' meses'), fmt: '@', bg: 'FFFEF9C3', fg: 'FF854D0E' },
+      { col: 'E', label: 'DATA LIVRE DE DÍVIDAS', f: 'INDEX(\'Comparativo 6 Estratégias\'!E2:E7,Motor_Calculo!$B$2)', res: actDateCache, fmt: 'dd/mm/yyyy', bg: 'FFE0F2FE', fg: 'FF075985' }
     ];
     dashKpis.forEach(function(k){
       var cl = sDash.getCell(k.col + '5');
@@ -4378,7 +4404,7 @@
       cl.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: k.bg } };
       cl.alignment = { horizontal: 'center', vertical: 'middle' };
       var cv = sDash.getCell(k.col + '6');
-      cv.value = { formula: k.f };
+      cv.value = { formula: k.f, result: k.res };
       if (k.fmt !== '@') cv.numFmt = k.fmt;
       cv.font = { name: 'Calibri', size: 15, bold: true, color: { argb: k.fg } };
       cv.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: k.bg } };
@@ -4512,7 +4538,7 @@
           var mRate = rateRaw > 1 ? rateRaw / 100 : rateRaw;
           if (bal > 0 || name) parsed.creditors.push({ name: name || ('Credor ' + (parsed.creditors.length + 1)), amortType: amortType, balance: bal, monthlyRate: mRate, minPayment: minP, customPriority: prio });
         }
-        var wsCal = wb.getWorksheet('Calendario Mensal') || wb.getWorksheet('Calendario 120 Meses');
+        var wsCal = wb.getWorksheet('Calendário Mensal') || wb.getWorksheet('Calendario Mensal') || wb.getWorksheet('Calendario 120 Meses');
         if (wsCal) {
           var maxCal = Math.min(wsCal.rowCount, 422);
           for (var cr = 2; cr <= maxCal; cr++) {
