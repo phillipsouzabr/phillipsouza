@@ -18,7 +18,7 @@
 - [Inventário de Scripts Financeiros (ISF)](https://phillipsouza.com/scripts-financeiros.html): Diagnóstico de padrões emocionais ligados ao dinheiro.
 - [Quiz Perfil Financeiro](https://phillipsouza.com/quizz-perfil-financeiro.html): Ferramenta educativa gratuita para mapear comportamento financeiro.
 - [Mapa dos 3 Obstáculos](https://phillipsouza.com/mapa.html): Autoavaliação rápida dos bloqueios de acumulação patrimonial.
-- [Calculadora Bola-de-Neve vs. Avalanche](https://phillipsouza.com/calculadora-dividas.html): Simulador prático para quitação estratégica de dívidas.
+- [Calculadora Bola-de-Neve vs. Avalanche](https://phillipsouza.com/calculadora-dividas.html): Sistema interativo com prévia grátis de 2 dívidas, credores ilimitados, 6 estratégias (Bola-de-Neve, Avalanche, PRICE e SAC), gráficos dinâmicos, planilha Excel dinâmica e PDF A4.
 - [Simulador de Juros Compostos](https://phillipsouza.com/simulador-juros.html): Projeção matemática clara para metas de longo prazo.
 
 ## Outras Páginas Indexáveis
@@ -37,4 +37,4 @@
 - [Política de Privacidade](https://phillipsouza.com/privacidade.html)
 - [Termos de Uso](https://phillipsouza.com/termos.html)
 
-_Atualizado automaticamente em 2026-12-22._
+_Atualizado em 2026-12-31._
