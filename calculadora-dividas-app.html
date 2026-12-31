@@ -3036,6 +3036,11 @@
   var recalcTimer = null;
   function scheduleRecalc() { clearTimeout(recalcTimer); recalcTimer = setTimeout(recalcAll, 80); }
 
+  function fmtMY(d) {
+    var s = String(d || '');
+    return /^\d{2}\/\d{2}\/\d{4}$/.test(s) ? s.slice(3) : s;
+  }
+
   function recalcAll() {
     state.balanceDate = normalizeAnyDateToISO(document.getElementById('cfg-date').value || state.balanceDate);
     state.strategy = document.getElementById('cfg-strategy').value || state.strategy;
@@ -3093,7 +3098,7 @@
     document.getElementById('kpi-interest').textContent = active.anyExceeds ? '> 480 meses' : fmtMoney(active.totalInterest, true);
     document.getElementById('kpi-savings').textContent = savingsObj.text;
     document.getElementById('kpi-months').textContent = active.anyExceeds ? '> 480 meses' : (active.maxMonths + (active.maxMonths === 1 ? ' mês' : ' meses'));
-    document.getElementById('kpi-date').textContent = active.debtFreeDate;
+    document.getElementById('kpi-date').textContent = fmtMY(active.debtFreeDate);
 
     var flakeSel = document.getElementById('flake-month');
     if (flakeSel && passive.maxMonths > flakeSel.options.length) populateFlakeMonths(passive.maxMonths + 12);
@@ -3156,7 +3161,7 @@
         '<td data-label="Juros Totais" class="money cmp-int">' + (r.anyExceeds ? '&gt; 480m' : fmtMoney(r.totalInterest, true)) + '</td>' +
         '<td data-label="Economia" class="money cmp-sav" style="color:var(--ok);">' + savInfo.text + '</td>' +
         '<td data-label="Prazo" class="cmp-term">' + (r.anyExceeds ? '&gt; 480m' : r.maxMonths + ' meses') + '</td>' +
-        '<td data-label="Livre em" class="cmp-date">' + r.debtFreeDate + '</td>' +
+        '<td data-label="Livre em" class="cmp-date">' + fmtMY(r.debtFreeDate) + '</td>' +
         '<td data-label="Ação" class="cmp-act"><button type="button" class="' + (isAct ? 'btn-gold' : 'btn-outline') + '" style="min-height:36px;padding:.3rem .75rem;font-size:.66rem;" onclick="setStrategy(\'' + k + '\')">' + (isAct ? 'Ativa' : 'Usar') + '</button></td>' +
         '</tr>';
     }).join('');
@@ -3220,7 +3225,7 @@
               : '↳ Mês ' + (c.monthsToPay + 1) + ': <span style="color:var(--ok);font-weight:700;">+ ' + freedTxt + '</span> na Bola&#8209;de&#8209;Neve';
             stepHtml = '<div class="timeline-step">' + prefix + ' → total <strong class="money">' + fmtMoney((nextSched.availablePool || nextSched.snowballPool), true) + '</strong> vai p/ <strong>' + esc(nextTarget.name) + '</strong> (' + nextTarget.attackRank + 'º Alvo).' + tipPartial + '</div>';
           } else {
-            stepHtml = '<div class="timeline-step" style="color:var(--ok);font-weight:600;">✓ Última dívida! 100% livre em ' + c.payoffDate + '.</div>';
+            stepHtml = '<div class="timeline-step" style="color:var(--ok);font-weight:600;">✓ Última dívida! 100% livre em ' + fmtMY(c.payoffDate) + '.</div>';
           }
         }
       }
@@ -3230,7 +3235,7 @@
             '<div class="tl-head"><span class="badge-target">' + c.attackRank + 'º Alvo</span><strong>' + esc(c.name) + '</strong>' + badgesHtml + '</div>' +
             '<div class="tl-sub"><span class="tl-sub-sys">' + (c.amortType === 'sac' ? 'SAC' : 'PRICE') + '</span><span>·</span><span class="money">' + fmtMoney(c.originalBalance, true) + '</span><span>·</span><span>' + fmtPct(c.monthlyRate) + '% a.m.</span></div>' +
           '</div>' +
-          '<div class="tl-stat">' + (c.exceeds120 ? '<strong style="color:#FCA5A5;">&gt; 480 meses</strong>' : ('Quitada em <strong>' + c.payoffDate + '</strong> (' + c.monthsToPay + 'm) · Juros <span class="money">' + fmtMoney(c.totalInterest, true) + '</span> · <span style="color:var(--ok);font-weight:600;">Libera ' + fmtMoney(c.minPayment, true) + (c.amortType === 'sac' ? ' (1ºm)' : '/mês') + '</span>')) + '</div>' +
+          '<div class="tl-stat">' + (c.exceeds120 ? '<strong style="color:#FCA5A5;">&gt; 480 meses</strong>' : ('Quitada em <strong>' + fmtMY(c.payoffDate) + '</strong> (' + c.monthsToPay + 'm) · Juros <span class="money">' + fmtMoney(c.totalInterest, true) + '</span> · <span style="color:var(--ok);font-weight:600;">Libera ' + fmtMoney(c.minPayment, true) + (c.amortType === 'sac' ? ' (1ºm)' : '/mês') + '</span>')) + '</div>' +
         '</div>' +
         '<div class="timeline-track"><div class="timeline-fill" style="width:' + pct + '%;"></div></div>' +
         stepHtml + '</div>';
@@ -3612,7 +3617,7 @@
         '<div class="year-body"><table class="data-table cal-table"><thead><tr><th>Mês</th><th>Data</th><th>Floco Extra</th><th>Bola-de-Neve</th><th>Juros</th><th>Amortização</th><th>Saldo Final</th><th>Marco</th></tr></thead><tbody>' +
         slice.map(function(r){
           var hasMk = r.paidOffNow.length > 0;
-          return '<tr><td data-label="Mês" class="cal-m">Mês ' + r.month + '</td><td data-label="Data" class="cal-d">' + r.date + '</td>' +
+          return '<tr><td data-label="Mês" class="cal-m">Mês ' + r.month + '</td><td data-label="Data" class="cal-d">' + fmtMY(r.date) + '</td>' +
             '<td data-label="Floco Extra" class="cal-fl"><input type="text" class="cal-flake-inp" inputmode="decimal" value="' + (r.flake > 0 ? fmtMoney(r.flake, false) : '') + '" placeholder="R$ 0,00" data-flake-m="' + r.month + '" data-clarity-mask="true" /></td>' +
             '<td data-label="Bola-de-Neve" class="money cal-sn" style="color:var(--gold);">' + fmtMoney(r.snowballPool, true) + '</td>' +
             '<td data-label="Juros" class="money cal-in" style="color:#FCA5A5;">' + fmtMoney(r.interestMonth, true) + '</td>' +
@@ -4197,7 +4202,7 @@
       { r1: 'E3:F3', r2: 'E4:F5', lbl: 'TOTAL DE JUROS', f: "='Painel Visual e Gráficos'!B6", res: actIntCache, fmt: '"R$" #,##0.00', bg: 'FFFEE2E2', fg: 'FF991B1B' },
       { r1: 'G3:H3', r2: 'G4:H5', lbl: 'ECONOMIA VS. SEM MÉTODO', f: "='Painel Visual e Gráficos'!C6", res: actSavVal, fmt: '"R$" #,##0.00', bg: 'FFDCFCE7', fg: 'FF166534' },
       { r1: 'I3:J3', r2: 'I4:J5', lbl: 'PRAZO TOTAL', f: "='Painel Visual e Gráficos'!D6", res: actOver ? ('> ' + H) : (activeRes.maxMonths + ' meses'), fmt: '@', bg: 'FFFEF9C3', fg: 'FF854D0E' },
-      { r1: 'K3:L3', r2: 'K4:L5', lbl: 'DATA LIVRE DE DÍVIDAS', f: "='Painel Visual e Gráficos'!E6", res: actDateCache, fmt: 'dd/mm/yyyy', bg: 'FFE0F2FE', fg: 'FF075985' }
+      { r1: 'K3:L3', r2: 'K4:L5', lbl: 'DATA LIVRE DE DÍVIDAS', f: "='Painel Visual e Gráficos'!E6", res: actDateCache, fmt: 'mm/yyyy', bg: 'FFE0F2FE', fg: 'FF075985' }
     ];
     miniKpis.forEach(function(mk){
       sCred.mergeCells(mk.r1);
@@ -4258,7 +4263,7 @@
       row.getCell(11).value = { formula: 'Motor_Calculo!AB' + mr, result: origInfo ? (cOver ? '> ' + H : origInfo.monthsToPay) : 0 };
       row.getCell(11).alignment = { horizontal: 'center', vertical: 'middle' };
       row.getCell(12).value = { formula: 'Motor_Calculo!AC' + mr, result: origInfo ? (brDateToUtc(origInfo.payoffDate) || origInfo.payoffDate) : '-' };
-      row.getCell(12).numFmt = 'dd/mm/yyyy';
+      row.getCell(12).numFmt = 'mm/yyyy';
       row.getCell(12).alignment = { horizontal: 'center', vertical: 'middle' };
 
       for (var bc = 1; bc <= 12; bc++) row.getCell(bc).border = thinBorder;
@@ -4317,7 +4322,7 @@
       row.getCell(4).value = { formula: 'Motor_Calculo!' + colLetter(bmObj.cAm) + '23', result: rOver ? '> ' + H : rRes.maxMonths };
       row.getCell(4).alignment = { horizontal: 'center', vertical: 'middle' };
       row.getCell(5).value = { formula: 'Motor_Calculo!' + colLetter(bmObj.cDt) + '23', result: brDateToUtc(rRes.debtFreeDate) || rRes.debtFreeDate };
-      row.getCell(5).numFmt = 'dd/mm/yyyy';
+      row.getCell(5).numFmt = 'mm/yyyy';
       row.getCell(5).alignment = { horizontal: 'center', vertical: 'middle' };
       row.getCell(6).value = { formula: 'IF(A' + rowNum + '=\'Meus Credores\'!$B$5,"★ ATIVA","")', result: k === activeKey ? '★ ATIVA' : '' };
       row.getCell(6).alignment = { horizontal: 'center', vertical: 'middle' };
@@ -4353,7 +4358,7 @@
       rowC.getCell(1).value = m2;
       rowC.getCell(1).alignment = { horizontal: 'center', vertical: 'middle' };
       rowC.getCell(2).value = { formula: 'DATE(YEAR(\'Meus Credores\'!$B$3),MONTH(\'Meus Credores\'!$B$3)+A' + cr + ',1)', result: dtCached };
-      rowC.getCell(2).numFmt = 'dd/mm/yyyy';
+      rowC.getCell(2).numFmt = 'mm/yyyy';
       rowC.getCell(2).alignment = { horizontal: 'center', vertical: 'middle' };
       rowC.getCell(3).value = flk;
       rowC.getCell(3).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFFFBEB' } };
@@ -4397,7 +4402,7 @@
       { col: 'B', label: 'TOTAL DE JUROS', f: 'INDEX(\'Comparativo 6 Estratégias\'!B2:B7,Motor_Calculo!$B$2)', res: actIntCache, fmt: '"R$" #,##0.00', bg: 'FFFEE2E2', fg: 'FF991B1B' },
       { col: 'C', label: 'ECONOMIA VS. SEM MÉTODO', f: 'INDEX(\'Comparativo 6 Estratégias\'!C2:C7,Motor_Calculo!$B$2)', res: actSavVal, fmt: '"R$" #,##0.00', bg: 'FFDCFCE7', fg: 'FF166534' },
       { col: 'D', label: 'PRAZO TOTAL', f: 'IF(ISNUMBER(INDEX(\'Comparativo 6 Estratégias\'!D2:D7,Motor_Calculo!$B$2)),INDEX(\'Comparativo 6 Estratégias\'!D2:D7,Motor_Calculo!$B$2)&" meses",INDEX(\'Comparativo 6 Estratégias\'!D2:D7,Motor_Calculo!$B$2))', res: actOver ? ('> ' + H) : (activeRes.maxMonths + ' meses'), fmt: '@', bg: 'FFFEF9C3', fg: 'FF854D0E' },
-      { col: 'E', label: 'DATA LIVRE DE DÍVIDAS', f: 'INDEX(\'Comparativo 6 Estratégias\'!E2:E7,Motor_Calculo!$B$2)', res: actDateCache, fmt: 'dd/mm/yyyy', bg: 'FFE0F2FE', fg: 'FF075985' }
+      { col: 'E', label: 'DATA LIVRE DE DÍVIDAS', f: 'INDEX(\'Comparativo 6 Estratégias\'!E2:E7,Motor_Calculo!$B$2)', res: actDateCache, fmt: 'mm/yyyy', bg: 'FFE0F2FE', fg: 'FF075985' }
     ];
     dashKpis.forEach(function(k){
       var cl = sDash.getCell(k.col + '5');
@@ -4731,13 +4736,13 @@
         '<div class="pr-kpi pr-kpi-err"><div class="pv">' + (active.anyExceeds ? '&gt; 480m' : fmtMoney(active.totalInterest, true)) + '</div><div class="pl">Total de Juros</div></div>' +
         '<div class="pr-kpi pr-kpi-ok"><div class="pv">' + savingsObj.text + '</div><div class="pl">Economia</div></div>' +
         '<div class="pr-kpi"><div class="pv">' + (active.anyExceeds ? '&gt; 480m' : active.maxMonths + ' meses') + '</div><div class="pl">Prazo</div></div>' +
-        '<div class="pr-kpi"><div class="pv">' + active.debtFreeDate + '</div><div class="pl">Livre de Dívidas</div></div>' +
+        '<div class="pr-kpi"><div class="pv">' + fmtMY(active.debtFreeDate) + '</div><div class="pl">Livre de Dívidas</div></div>' +
       '</div>' +
       '<h2>1. Ordem de Ataque por Credor</h2>' +
       (isSnow && chainTxt ? '<div class="pr-chain"><strong>Fila de ataque:</strong> ' + chainTxt + '</div>' : '') +
       '<div class="pr-table-wrap"><table class="pr-table"><thead><tr><th>#</th><th>Credor</th><th>Sistema</th><th>Saldo Hoje</th><th>% Mês</th><th>Parcela 1ºm</th><th>Juros Totais</th><th>Quitação</th></tr></thead><tbody>' +
         active.perCreditor.map(function(c, i){
-          return '<tr><td>' + (i + 1) + '</td><td>' + esc(c.name) + '</td><td>' + (c.amortType === 'sac' ? 'SAC' : 'PRICE') + '</td><td class="money">' + fmtMoney(c.originalBalance, true) + '</td><td>' + fmtPct(c.monthlyRate) + '%</td><td class="money">' + fmtMoney(c.minPayment, true) + '</td><td class="money">' + (c.exceeds120 ? '&gt;480m' : fmtMoney(c.totalInterest, true)) + '</td><td>' + (c.exceeds120 ? '&gt;480m' : c.payoffDate + ' (' + c.monthsToPay + 'm)') + '</td></tr>';
+          return '<tr><td>' + (i + 1) + '</td><td>' + esc(c.name) + '</td><td>' + (c.amortType === 'sac' ? 'SAC' : 'PRICE') + '</td><td class="money">' + fmtMoney(c.originalBalance, true) + '</td><td>' + fmtPct(c.monthlyRate) + '%</td><td class="money">' + fmtMoney(c.minPayment, true) + '</td><td class="money">' + (c.exceeds120 ? '&gt;480m' : fmtMoney(c.totalInterest, true)) + '</td><td>' + (c.exceeds120 ? '&gt;480m' : fmtMY(c.payoffDate) + ' (' + c.monthsToPay + 'm)') + '</td></tr>';
         }).join('') +
       '</tbody></table></div>' +
       '<h2>2. Comparativo das 6 Estratégias</h2>' +
@@ -4745,7 +4750,7 @@
         STRATEGY_KEYS.map(function(k){
           var r = lastResults[k];
           var savInfo = calcSavingsInfo(r, passive);
-          return '<tr class="' + (k === state.strategy ? 'pr-best' : '') + '"><td>' + STRATEGY_LABELS[k] + '</td><td class="money">' + (r.anyExceeds ? '&gt;480m' : fmtMoney(r.totalInterest, true)) + '</td><td class="money">' + savInfo.text + '</td><td>' + (r.anyExceeds ? '&gt;480m' : r.maxMonths + 'm') + '</td><td>' + r.debtFreeDate + '</td></tr>';
+          return '<tr class="' + (k === state.strategy ? 'pr-best' : '') + '"><td>' + STRATEGY_LABELS[k] + '</td><td class="money">' + (r.anyExceeds ? '&gt;480m' : fmtMoney(r.totalInterest, true)) + '</td><td class="money">' + savInfo.text + '</td><td>' + (r.anyExceeds ? '&gt;480m' : r.maxMonths + 'm') + '</td><td>' + fmtMY(r.debtFreeDate) + '</td></tr>';
         }).join('') +
       '</tbody></table></div>' +
       '<h2>3. Evolução do Saldo Devedor</h2>' + buildPrintSvg(active, passive) +
@@ -4759,7 +4764,7 @@
       '<div class="pr-table-wrap"><table class="pr-table"><thead><tr><th>Mês</th><th>Data</th>' + (hasFlakes ? '<th>Floco</th>' : '') + '<th>Bola-de-Neve</th><th>Juros</th><th>Amortização</th><th>Saldo Final</th><th>Marco</th></tr></thead><tbody>' +
         calSlice.map(function(r){
           var mk = r.paidOffNow && r.paidOffNow.length ? ('Quitou: ' + esc(r.paidOffNow.join(', '))) : '—';
-          return '<tr><td>' + r.month + '</td><td>' + r.date + '</td>' + (hasFlakes ? '<td class="money">' + (r.flake > 0 ? fmtMoney(r.flake, true) : '—') + '</td>' : '') + '<td class="money">' + fmtMoney(r.snowballPool, true) + '</td><td class="money">' + fmtMoney(r.interestMonth, true) + '</td><td class="money">' + fmtMoney(r.principalMonth, true) + '</td><td class="money">' + fmtMoney(r.totalBalanceAfter, true) + '</td><td style="font-size:7.4pt;">' + mk + '</td></tr>';
+          return '<tr><td>' + r.month + '</td><td>' + fmtMY(r.date) + '</td>' + (hasFlakes ? '<td class="money">' + (r.flake > 0 ? fmtMoney(r.flake, true) : '—') + '</td>' : '') + '<td class="money">' + fmtMoney(r.snowballPool, true) + '</td><td class="money">' + fmtMoney(r.interestMonth, true) + '</td><td class="money">' + fmtMoney(r.principalMonth, true) + '</td><td class="money">' + fmtMoney(r.totalBalanceAfter, true) + '</td><td style="font-size:7.4pt;">' + mk + '</td></tr>';
         }).join('') +
         '<tr class="pr-tot"><td colspan="2">Total do período</td>' + (hasFlakes ? '<td class="money">' + fmtMoney(sumFlake, true) + '</td>' : '') + '<td>—</td><td class="money">' + fmtMoney(sumInt, true) + '</td><td class="money">' + fmtMoney(sumPrin, true) + '</td><td>—</td><td>—</td></tr>' +
       '</tbody></table></div>' +
