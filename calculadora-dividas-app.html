@@ -1353,6 +1353,7 @@
 
       <button type="button" class="btn-add-wide" onclick="addCreditor()">+ Adicionar Outra Dívida</button>
       <div class="diag-strip" id="cred-diag"></div>
+      <div class="alert-inline" id="cred-order-warn" style="background:rgba(239,184,16,.08);border-color:rgba(239,184,16,.48);color:#FEF3C7;"></div>
     </section>
 
     <!-- Controles de Estratégia & Flocos de Neve -->
@@ -3036,6 +3037,38 @@
   var recalcTimer = null;
   function scheduleRecalc() { clearTimeout(recalcTimer); recalcTimer = setTimeout(recalcAll, 80); }
 
+  function detectManualOrderIssues(creds) {
+    if (!creds || creds.length < 2) return { hasIssue: false, msg: '' };
+    var vals = creds.map(function(c){ return Number(c.customPriority) || 0; });
+    var seen = {};
+    var dupes = [];
+    vals.forEach(function(v){
+      if (v > 0 && seen[v] && dupes.indexOf(v) === -1) dupes.push(v);
+      seen[v] = true;
+    });
+    var sorted = vals.slice().sort(function(a, b){ return a - b; });
+    var hasGapOrZero = sorted.some(function(v, i){ return v !== i + 1; });
+    if (dupes.length) {
+      return { hasIssue: true, msg: 'há número repetido (' + dupes.sort(function(a, b){ return a - b; }).join(', ') + ').' };
+    }
+    if (hasGapOrZero) {
+      return { hasIssue: true, msg: 'a sequência está com número zerado ou pulado.' };
+    }
+    return { hasIssue: false, msg: '' };
+  }
+
+  function renumberManualOrder() {
+    var indexed = state.creditors.map(function(c, i){
+      var p = Number(c.customPriority) || 0;
+      return { c: c, key: p > 0 ? p : 999999, i: i };
+    });
+    indexed.sort(function(a, b){ return (a.key - b.key) || (a.i - b.i); });
+    indexed.forEach(function(item, rank){ item.c.customPriority = rank + 1; });
+    markDirty();
+    renderCreditorsTable();
+    recalcAll();
+  }
+
   function fmtMY(d) {
     var s = String(d || '');
     return /^\d{2}\/\d{2}\/\d{4}$/.test(s) ? s.slice(3) : s;
@@ -3062,6 +3095,18 @@
         '<span class="diag-item"><span class="diag-item-lbl">Amortização no 1º mês</span><strong class="money" style="color:var(--ok);">' + fmtMoney(totPrin1, true) + '</strong></span>' +
         '<span class="diag-item"><span class="diag-item-lbl">Taxa média</span><strong>' + fmtPct(weightedM) + '% a.m.</strong><span class="diag-item-sub">(' + fmtPct(monthlyToAnnual(weightedM)) + '% a.a.)</span></span>' +
         (warnCount > 0 ? '<span class="diag-status diag-warn">⚠ ' + warnCount + ' dívida(s) abaixo dos juros do 1º&nbsp;mês</span>' : '<span class="diag-status">✓ Amortizando saldo desde o 1º&nbsp;mês</span>');
+    }
+
+    // Aviso discreto quando a coluna Ordem manual tiver número repetido, zero ou salto
+    var orderWarnEl = document.getElementById('cred-order-warn');
+    if (orderWarnEl) {
+      var orderIssues = detectManualOrderIssues(state.creditors);
+      orderWarnEl.classList.toggle('show', orderIssues.hasIssue);
+      if (orderIssues.hasIssue) {
+        orderWarnEl.innerHTML =
+          '<span><strong>Ordem manual:</strong> ' + orderIssues.msg + ' O cálculo não quebra (desempato pela tabela), mas vale padronizar para os modos Personalizados.</span>' +
+          '<button type="button" class="btn-outline" style="min-height:36px;padding:.32rem .8rem;font-size:.72rem;border-color:rgba(239,184,16,.65);color:var(--gold);" onclick="renumberManualOrder()">Renumerar 1, 2, 3...</button>';
+      }
     }
 
     var slider = document.getElementById('cfg-budget-slider');
@@ -4614,17 +4659,20 @@
       return pts.join(' ');
     }
     var areaPts = pth(active.schedule) + ' L ' + (left + (Math.min(active.schedule.length, len) / len) * w).toFixed(1) + ' ' + bot + ' L ' + left + ' ' + bot + ' Z';
-    var midVal = maxBal / 2;
     var actEndX = left + (Math.min(active.schedule.length, len) / len) * w;
     var actEndY = active.anyExceeds ? (bot - (active.schedule[active.schedule.length - 1].totalBalanceAfter / maxBal) * h) : bot;
-    var midLabel = !active.anyExceeds && active.schedule.length < len ? ('<text x="' + actEndX.toFixed(1) + '" y="182" text-anchor="middle" font-family="Arial" font-size="9.5" fill="#1D4ED8" font-weight="bold">Livre: M' + active.schedule.length + '</text>') : '';
+    var midLabel = !active.anyExceeds && active.schedule.length < len ? ('<text x="' + actEndX.toFixed(1) + '" y="185" text-anchor="middle" font-family="Arial" font-size="9.5" fill="#1D4ED8" font-weight="bold">Livre: M' + active.schedule.length + '</text>') : '';
+    var gridHtml = '';
+    for (var gi = 0; gi <= 4; gi++) {
+      var frac = gi / 4;
+      var gy = (bot - frac * h).toFixed(1);
+      var gv = maxBal * frac;
+      var gColor = gi === 0 ? '#0F2942' : '#E2E8F0';
+      gridHtml += '<line x1="' + left + '" y1="' + gy + '" x2="' + right + '" y2="' + gy + '" stroke="' + gColor + '" stroke-width="1"/>' +
+        '<text x="' + (left - 6) + '" y="' + (Number(gy) + 3).toFixed(1) + '" text-anchor="end" font-family="Arial" font-size="8.8" fill="#475569">' + fmtAxisBRL(gv) + '</text>';
+    }
     return '<svg viewBox="0 0 680 198" width="100%" style="display:block;border:1px solid #CBD5E1;background:#FFFFFF;height:auto;max-height:230px;">' +
-      '<line x1="' + left + '" y1="' + top + '" x2="' + right + '" y2="' + top + '" stroke="#E2E8F0" stroke-width="1"/>' +
-      '<line x1="' + left + '" y1="' + ((top + bot) / 2) + '" x2="' + right + '" y2="' + ((top + bot) / 2) + '" stroke="#E2E8F0" stroke-width="1"/>' +
-      '<line x1="' + left + '" y1="' + bot + '" x2="' + right + '" y2="' + bot + '" stroke="#0F2942" stroke-width="1"/>' +
-      '<text x="' + (left - 6) + '" y="' + (top + 3) + '" text-anchor="end" font-family="Arial" font-size="9" fill="#475569">' + fmtAxisBRL(maxBal) + '</text>' +
-      '<text x="' + (left - 6) + '" y="' + ((top + bot) / 2 + 3) + '" text-anchor="end" font-family="Arial" font-size="9" fill="#475569">' + fmtAxisBRL(midVal) + '</text>' +
-      '<text x="' + (left - 6) + '" y="' + (bot + 3) + '" text-anchor="end" font-family="Arial" font-size="9" fill="#475569">R$ 0</text>' +
+      gridHtml +
       '<path d="' + areaPts + '" fill="rgba(29,78,216,0.10)"/>' +
       '<path d="' + pth(passive.schedule) + '" fill="none" stroke="#AB0000" stroke-width="2" stroke-dasharray="6,4"/>' +
       '<path d="' + pth(active.schedule) + '" fill="none" stroke="#1D4ED8" stroke-width="2.8"/>' +
