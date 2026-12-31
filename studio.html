@@ -201,12 +201,13 @@
             <div id="commercialOptions" class="hidden pt-2 border-t border-white/10 space-y-2.5">
               <label class="flex items-start gap-2.5 text-xs text-zinc-200 cursor-pointer">
                 <input type="checkbox" id="brandOrganicCheck" class="mt-0.5 w-4 h-4 accent-[#D4AF37]" />
-                <span><strong>Your brand</strong> — You are promoting yourself or your own business (labeled "Promotional content").</span>
+                <span><strong>Your brand</strong> — You are promoting yourself or your own business.</span>
               </label>
-              <label class="flex items-start gap-2.5 text-xs text-zinc-200 cursor-pointer">
+              <label id="brandedContentLabel" class="flex items-start gap-2.5 text-xs text-zinc-200 cursor-pointer">
                 <input type="checkbox" id="brandContentCheck" class="mt-0.5 w-4 h-4 accent-[#D4AF37]" />
-                <span><strong>Branded content</strong> — You are promoting a third-party brand for compensation (labeled "Paid partnership"; private visibility is disabled).</span>
+                <span><strong>Branded content</strong> — You are promoting another brand or a third party.<span id="brandedPrivacyWarn" class="hidden block text-amber-300 mt-0.5">Branded content visibility cannot be set to private.</span></span>
               </label>
+              <div id="disclosureLabelNotice" class="hidden rounded-lg border px-3 py-2 text-xs leading-relaxed"></div>
             </div>
           </div>
         </div>
@@ -217,8 +218,8 @@
 
         <!-- Music Usage Confirmation & Submit -->
         <div class="pt-2 border-t border-white/10 space-y-4">
-          <p class="text-xs text-zinc-400 leading-relaxed">
-            By clicking publish, you agree to <a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener noreferrer" class="text-[#D4AF37] underline">TikTok's Music Usage Confirmation</a> and confirm this post complies with our <a href="studio-termos.html" class="text-[#D4AF37] underline">Terms of Service</a>.
+          <p id="consentDeclaration" class="text-xs text-zinc-400 leading-relaxed">
+            By posting, you agree to TikTok's <a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener noreferrer" class="text-[#D4AF37] underline">Music Usage Confirmation</a> and confirm this post complies with our <a href="studio-termos.html" class="text-[#D4AF37] underline">Terms of Service</a>.
           </p>
 
           <button type="button" id="submitBtn" class="w-full py-3.5 px-6 rounded-xl gold-btn text-sm tracking-wide transition shadow-lg">
@@ -234,6 +235,15 @@
             <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
               <div id="progressBar" class="h-full bg-[#D4AF37] transition-all duration-300" style="width: 0%"></div>
             </div>
+          </div>
+
+          <!-- Post-Publish Confirmation Card -->
+          <div id="postSuccessCard" class="hidden rounded-xl border border-emerald-500/35 bg-emerald-500/10 p-4 text-xs text-emerald-100 space-y-2.5">
+            <p id="postSuccessTitle" class="font-bold text-emerald-300 text-sm">Video submitted to TikTok</p>
+            <p id="postSuccessText" class="leading-relaxed">Your video has been sent to TikTok and may take a few minutes to process and appear on your profile.</p>
+            <a id="viewOnTikTokLink" href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-400 text-black font-semibold hover:bg-emerald-300 transition">
+              View Profile on TikTok ↗
+            </a>
           </div>
         </div>
       </section>
@@ -339,6 +349,10 @@
         commercialOptions: document.getElementById('commercialOptions'),
         brandOrganicCheck: document.getElementById('brandOrganicCheck'),
         brandContentCheck: document.getElementById('brandContentCheck'),
+        brandedContentLabel: document.getElementById('brandedContentLabel'),
+        brandedPrivacyWarn: document.getElementById('brandedPrivacyWarn'),
+        disclosureLabelNotice: document.getElementById('disclosureLabelNotice'),
+        consentDeclaration: document.getElementById('consentDeclaration'),
         directPostFields: document.getElementById('directPostFields'),
         draftNotice: document.getElementById('draftNotice'),
         submitBtn: document.getElementById('submitBtn'),
@@ -346,6 +360,10 @@
         progressLabel: document.getElementById('progressLabel'),
         progressPct: document.getElementById('progressPct'),
         progressBar: document.getElementById('progressBar'),
+        postSuccessCard: document.getElementById('postSuccessCard'),
+        postSuccessTitle: document.getElementById('postSuccessTitle'),
+        postSuccessText: document.getElementById('postSuccessText'),
+        viewOnTikTokLink: document.getElementById('viewOnTikTokLink'),
         activityLog: document.getElementById('activityLog'),
         clearLogBtn: document.getElementById('clearLogBtn')
       };
@@ -445,7 +463,7 @@
           o.textContent = PRIVACY_LABELS[opt] || opt;
           if (brandedOnly && opt === 'SELF_ONLY') {
             o.disabled = true;
-            o.textContent += ' (Unavailable for Branded Content)';
+            o.textContent += ' (Branded content visibility cannot be set to private)';
           }
           els.privacySelect.appendChild(o);
         });
@@ -506,12 +524,56 @@
         return checked ? checked.value : 'direct';
       }
 
+      function updateCommercialUx() {
+        const isDisclosed = els.commercialToggle.checked;
+        const isOrganic = els.brandOrganicCheck.checked;
+        const isBranded = els.brandContentCheck.checked;
+        const isPrivate = els.privacySelect.value === 'SELF_ONLY';
+
+        els.commercialOptions.classList.toggle('hidden', !isDisclosed);
+        els.brandContentCheck.disabled = isPrivate;
+        els.brandedContentLabel.classList.toggle('opacity-50', isPrivate);
+        els.brandedContentLabel.classList.toggle('cursor-not-allowed', isPrivate);
+        els.brandedContentLabel.title = isPrivate ? 'Branded content visibility cannot be set to private.' : '';
+        els.brandedPrivacyWarn.classList.toggle('hidden', !isPrivate);
+        if (isPrivate && isBranded) {
+          els.brandContentCheck.checked = false;
+        }
+
+        const activeBranded = els.brandContentCheck.checked;
+        if (isDisclosed) {
+          els.disclosureLabelNotice.classList.remove('hidden');
+          if (activeBranded) {
+            els.disclosureLabelNotice.className = 'rounded-lg border border-sky-400/35 bg-sky-500/10 px-3 py-2 text-xs leading-relaxed text-sky-200';
+            els.disclosureLabelNotice.innerHTML = 'Your video will be labeled as <strong>&ldquo;Paid partnership&rdquo;</strong>.';
+          } else if (isOrganic) {
+            els.disclosureLabelNotice.className = 'rounded-lg border border-[#D4AF37]/40 bg-[#D4AF37]/10 px-3 py-2 text-xs leading-relaxed text-amber-100';
+            els.disclosureLabelNotice.innerHTML = 'Your video will be labeled as <strong>&ldquo;Promotional content&rdquo;</strong>.';
+          } else {
+            els.disclosureLabelNotice.className = 'rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs leading-relaxed text-amber-200';
+            els.disclosureLabelNotice.textContent = 'You need to indicate if your content promotes yourself, a third party, or both.';
+          }
+        } else {
+          els.disclosureLabelNotice.classList.add('hidden');
+        }
+
+        if (isDisclosed && activeBranded) {
+          els.consentDeclaration.innerHTML = 'By posting, you agree to TikTok\'s <a href="https://www.tiktok.com/legal/page/global/bc-policy/en" target="_blank" rel="noopener noreferrer" class="text-[#D4AF37] underline">Branded Content Policy</a> and <a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener noreferrer" class="text-[#D4AF37] underline">Music Usage Confirmation</a>, and our <a href="studio-termos.html" class="text-[#D4AF37] underline">Terms of Service</a>.';
+        } else {
+          els.consentDeclaration.innerHTML = 'By posting, you agree to TikTok\'s <a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener noreferrer" class="text-[#D4AF37] underline">Music Usage Confirmation</a> and confirm this post complies with our <a href="studio-termos.html" class="text-[#D4AF37] underline">Terms of Service</a>.';
+        }
+      }
+
       function updateSubmitButtonState() {
         const hasSession = Boolean(session && session.token && session.token.access_token);
         const mode = getMode();
+        const ci = (session && session.creatorInfo) || {};
+        const maxDur = Number(ci.max_video_post_duration_sec || 0);
 
         els.directPostFields.classList.toggle('hidden', mode === 'draft');
         els.draftNotice.classList.toggle('hidden', mode !== 'draft');
+        updateCommercialUx();
+        els.submitBtn.title = '';
 
         if (!hasSession) {
           els.submitBtn.textContent = 'Connect TikTok Account to Publish';
@@ -525,6 +587,13 @@
           return;
         }
 
+        if (maxDur > 0 && videoDurationSec > maxDur) {
+          els.submitBtn.textContent = 'Video Exceeds Max Duration (' + maxDur + 's)';
+          els.submitBtn.title = 'Selected video (' + videoDurationSec + 's) exceeds TikTok creator limit of ' + maxDur + 's.';
+          els.submitBtn.disabled = true;
+          return;
+        }
+
         if (mode === 'direct') {
           if (!els.privacySelect.value) {
             els.submitBtn.textContent = 'Select Privacy Level to Continue';
@@ -533,6 +602,7 @@
           }
           if (els.commercialToggle.checked && !els.brandOrganicCheck.checked && !els.brandContentCheck.checked) {
             els.submitBtn.textContent = 'Choose Brand Disclosure Type Above';
+            els.submitBtn.title = 'You need to indicate if your content promotes yourself, a third party, or both.';
             els.submitBtn.disabled = true;
             return;
           }
@@ -651,6 +721,7 @@
         els.videoPreview.onloadedmetadata = function () {
           videoDurationSec = Math.round(els.videoPreview.duration || 0);
           els.fileMeta.textContent = sizeMb + ' MB · ' + videoDurationSec + 's · ' + els.videoPreview.videoWidth + 'x' + els.videoPreview.videoHeight;
+          updateSubmitButtonState();
         };
         updateSubmitButtonState();
         log('Loaded local video: ' + file.name + ' (' + sizeMb + ' MB)');
@@ -704,6 +775,15 @@
             log('Status check #' + attempt + ': ' + status);
             if (status === 'PUBLISH_COMPLETE' || status === 'SEND_TO_USER_INBOX') {
               setProgress('Completed: ' + status, 100);
+              const ci = (session && session.creatorInfo) || {};
+              const rawHandle = ci.creator_username ? ci.creator_username.replace(/^@/, '') : '';
+              els.postSuccessCard.classList.remove('hidden');
+              els.postSuccessTitle.textContent = status === 'PUBLISH_COMPLETE' ? 'Published to TikTok (processing)' : 'Sent to TikTok Inbox Drafts';
+              els.postSuccessText.textContent = status === 'PUBLISH_COMPLETE'
+                ? 'Your video has been published via Direct Post. It may take a few minutes to process and appear visibly on your TikTok profile.'
+                : 'Your draft has been delivered to your TikTok app Inbox notifications. Open TikTok to add final edits and post.';
+              els.viewOnTikTokLink.href = rawHandle ? 'https://www.tiktok.com/@' + encodeURIComponent(rawHandle) : 'https://www.tiktok.com/';
+              els.viewOnTikTokLink.textContent = rawHandle ? 'View @' + rawHandle + ' on TikTok ↗' : 'Open TikTok ↗';
               return;
             }
             if (status === 'FAILED') {
@@ -725,6 +805,7 @@
         const chunkSize = totalChunkCount === 1 ? totalSize : BASE_CHUNK;
 
         els.submitBtn.disabled = true;
+        els.postSuccessCard.classList.add('hidden');
         setProgress('Initializing upload with TikTok API...', 8);
         log('POST ' + (mode === 'direct' ? 'video/init (Direct Post)' : 'inbox/video/init (Draft)') + ' · size=' + totalSize + ', chunks=' + totalChunkCount);
 
