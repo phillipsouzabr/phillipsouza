@@ -1118,8 +1118,9 @@
         font-size: 9pt !important;
         -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;
       }
-      body::before, .no-print, #auth-screen, #app-shell, .modal-overlay:not(#modal-print-preview), #sq-tooltip, .pr-preview-bar {
-        display: none !important;
+      body::before, .no-print, #auth-screen, #app-shell, .modal-overlay:not(#modal-print-preview), #sq-tooltip, .pr-preview-bar,
+      html > *:not(body), body > *:not(#modal-print-preview), #modal-print-preview img {
+        display: none !important; visibility: hidden !important; opacity: 0 !important;
       }
       #modal-print-preview, #modal-print-preview.active {
         display: block !important; position: static !important; inset: auto !important;
