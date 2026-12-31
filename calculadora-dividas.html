@@ -1038,8 +1038,9 @@
       <h3 style="font-size:1.05rem;margin-bottom:.3rem;">Finalize seu acesso vitalício</h3>
       <p style="font-size:.8rem;color:var(--muted);margin-bottom:.85rem;">Conta: <strong id="pay-user-email" style="color:#fff;"></strong> · <strong class="money" id="pay-price-label" style="color:var(--gold);">R$&nbsp;67,00</strong></p>
 
-      <div style="margin-bottom:.85rem;">
-        <button type="button" onclick="toggleCoupon()" style="background:none;border:none;color:var(--muted);font-size:.74rem;text-decoration:underline;cursor:pointer;">Tem um código de teste / cupom?</button>
+      <!-- Cupom oculto em produção (remover display:none para reativar em campanhas) -->
+      <div style="display:none;margin-bottom:.85rem;">
+        <button type="button" onclick="toggleCoupon()" style="background:none;border:none;color:var(--muted);font-size:.74rem;text-decoration:underline;cursor:pointer;">Tem um cupom?</button>
         <div id="coupon-wrap" style="display:none;margin-top:.45rem;gap:.4rem;">
           <input type="text" id="m-coupon" placeholder="Digite o código" style="flex:1;padding:.55rem .7rem;min-height:40px;background:rgba(0,0,0,.4);border:1px solid rgba(239,184,16,.3);border-radius:4px;color:#fff;font-size:.85rem;text-transform:uppercase;" />
           <button type="button" onclick="gerarPix()" class="btn-ghost" style="min-height:40px;padding:.4rem .8rem;font-size:.74rem;">Aplicar</button>
