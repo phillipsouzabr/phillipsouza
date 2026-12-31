@@ -1219,7 +1219,8 @@
       <h2 style="font-size:1.05rem;color:var(--gold);margin-bottom:.35rem;">Desbloqueie seu acesso vitalício</h2>
       <p style="font-size:.88rem;color:var(--muted);margin-bottom:.8rem;">Conta: <strong id="pw-email" style="color:#fff;"></strong> · <strong class="money" id="pw-price" style="color:var(--gold);">R$&nbsp;67,00</strong></p>
       <div style="margin-bottom:.85rem;">
-        <button type="button" onclick="togglePaywallCoupon()" style="background:none;border:none;color:var(--muted);font-size:.78rem;text-decoration:underline;cursor:pointer;">Tem um código de teste / cupom?</button>
+        <!-- Cupom oculto em produção (trocar display:none para reativar em campanhas) -->
+      <button type="button" onclick="togglePaywallCoupon()" style="display:none;background:none;border:none;color:var(--muted);font-size:.78rem;text-decoration:underline;cursor:pointer;">Tem um cupom?</button>
         <div id="pw-coupon-wrap" style="display:none;margin-top:.45rem;gap:.4rem;justify-content:center;">
           <input type="text" id="pw-coupon" placeholder="Digite o código" style="flex:1;padding:.55rem .7rem;min-height:40px;background:rgba(0,0,0,.44);border:1px solid rgba(239,184,16,.3);border-radius:4px;color:#fff;font-size:.88rem;text-transform:uppercase;" />
           <button type="button" onclick="generatePaywallPix()" class="btn-outline" style="min-height:40px;padding:.4rem .8rem;">Aplicar</button>
